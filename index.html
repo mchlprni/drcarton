@@ -166,8 +166,11 @@
       .inquiry-bar[hidden] { display: none; }
       .inquiry-bar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
       .inquiry-bar .count { font-weight: 700; font-size: 16px; }
-      .inquiry-bar .btn { margin-left: auto; background: var(--cta); border-color: var(--cta); color: #fff; gap: 9px; }
+      .inquiry-actions { display: flex; gap: 10px; margin-left: auto; }
+      .inquiry-bar .btn { background: var(--cta); border-color: var(--cta); color: #fff; gap: 9px; text-align: center; line-height: 1.2; }
       .inquiry-bar .btn:hover { background: var(--cta-hover); }
+      .inquiry-bar .btn-email { background: #fff; border-color: #fff; color: var(--ink); }
+      .inquiry-bar .btn-email:hover { background: #f2f2f2; }
       .inquiry-bar .btn svg { width: 20px; height: 20px; flex: none; }
       body.has-inquiry { padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
       @media (max-width: 760px) {
@@ -179,8 +182,10 @@
         .lot-table th { width: 32%; }
         .lot-price strong, .lot-price span { font-size: clamp(17px, 5vw, 21px); }
         .lot-price span { margin-left: 4px; }
-        .inquiry-bar .btn { margin-left: 0; width: 100%; }
+        .inquiry-actions { margin-left: 0; width: 100%; }
+        .inquiry-bar .btn { flex: 1 1 0; min-width: 0; padding: 12px 10px; font-size: 15px; gap: 7px; }
         .inquiry-bar-inner { gap: 8px; }
+        body.has-inquiry { padding-bottom: calc(156px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
       }
 
       .faq details { border-top: 1px solid var(--line); }
@@ -681,7 +686,10 @@
     <div class="inquiry-bar" id="inquiry-bar" hidden>
       <div class="inquiry-bar-inner">
         <span class="count" id="inquiry-count"></span>
-        <a class="btn" id="inquire-together" href="https://wa.me/41783463637" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.47 6.6 2.03 12.05 2.03c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.88 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg><span id="inquire-together-label">Inquire together on WhatsApp</span></a>
+        <div class="inquiry-actions">
+        <a class="btn" id="inquire-together" href="https://wa.me/41783463637" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.47 6.6 2.03 12.05 2.03c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.88 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg><span id="inquire-together-label">Inquire via WhatsApp</span></a>
+        <a class="btn btn-email" id="inquire-together-email" href="mailto:michele@peroni.ch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span id="inquire-together-email-label">Inquire via email</span></a>
+        </div>
       </div>
     </div>
 
@@ -704,7 +712,9 @@
             inquire: "Inquire on WhatsApp",
             addInquiry: "+ Add to inquiry",
             added: "✓ Added to inquiry",
-            inquireTogether: "Inquire together on WhatsApp",
+            inquireTogether: "Inquire via WhatsApp",
+            inquireTogetherEmail: "Inquire via email",
+            subjStock: "Dr Carton — inquiry about current stock",
             selected: "{n} lot(s) selected",
             cartons: "cartons",
             dwNew: "double-wall, new",
@@ -779,7 +789,9 @@
             inquire: "Per WhatsApp anfragen",
             addInquiry: "+ Zur Anfrage hinzufügen",
             added: "✓ Zur Anfrage hinzugefügt",
-            inquireTogether: "Gemeinsam per WhatsApp anfragen",
+            inquireTogether: "Per WhatsApp anfragen",
+            inquireTogetherEmail: "Per E-Mail anfragen",
+            subjStock: "Dr Carton — Anfrage zum aktuellen Bestand",
             selected: "{n} Partie(n) ausgewählt",
             cartons: "Kartons",
             dwNew: "2-wellig, neu",
@@ -854,7 +866,9 @@
             inquire: "Demander sur WhatsApp",
             addInquiry: "+ Ajouter à la demande",
             added: "✓ Ajouté à la demande",
-            inquireTogether: "Demander ensemble sur WhatsApp",
+            inquireTogether: "Demander sur WhatsApp",
+            inquireTogetherEmail: "Demander par e-mail",
+            subjStock: "Dr Carton — demande sur le stock actuel",
             selected: "{n} lot(s) sélectionné(s)",
             cartons: "cartons",
             dwNew: "double cannelure, neuf",
@@ -929,7 +943,9 @@
             inquire: "Chiedi su WhatsApp",
             addInquiry: "+ Aggiungi alla richiesta",
             added: "✓ Aggiunto alla richiesta",
-            inquireTogether: "Chiedi insieme su WhatsApp",
+            inquireTogether: "Chiedi via WhatsApp",
+            inquireTogetherEmail: "Chiedi via email",
+            subjStock: "Dr Carton — richiesta sullo stock attuale",
             selected: "{n} lotto/i selezionato/i",
             cartons: "cartoni",
             dwNew: "doppia onda, nuovi",
@@ -1004,7 +1020,9 @@
             inquire: "Dumandar via WhatsApp",
             addInquiry: "+ Agiuntar a la dumonda",
             added: "✓ Agiuntà a la dumonda",
-            inquireTogether: "Dumandar ensemen via WhatsApp",
+            inquireTogether: "Dumandar via WhatsApp",
+            inquireTogetherEmail: "Dumandar via e-mail",
+            subjStock: "Dr Carton — dumonda davart il stock actual",
             selected: "{n} partida(s) tscherna(s)",
             cartons: "cartuns",
             dwNew: "dubla unda, novs",
@@ -1234,9 +1252,11 @@
           document.body.classList.toggle("has-inquiry", chosen.length > 0);
           el("inquiry-count").textContent = t.selected.replace("{n}", chosen.length);
           el("inquire-together-label").textContent = t.inquireTogether;
-          el("inquire-together").href = waLink(
-            [t.waIntroMany].concat(chosen.map(function (l) { return lotLine(l, t, st); })).concat(["", t.waAsk]).join("\n")
-          );
+          el("inquire-together-email-label").textContent = t.inquireTogetherEmail;
+          var inquiryText = [t.waIntroMany].concat(chosen.map(function (l) { return lotLine(l, t, st); })).concat(["", t.waAsk]).join("\n");
+          el("inquire-together").href = waLink(inquiryText);
+          el("inquire-together-email").href = "mailto:michele@peroni.ch?subject=" + encodeURIComponent(t.subjStock) +
+            "&body=" + encodeURIComponent(inquiryText);
         }
         LOTDATA.forEach(function (l) {
           document.getElementById("add-" + l.n).addEventListener("click", function () {
