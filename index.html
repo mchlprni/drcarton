@@ -156,8 +156,8 @@
       .lot-price .price-vat { color: var(--muted); font-size: 16px; white-space: nowrap; }
       .lot-total { margin: -6px 0 2px; color: #444444; font-size: 15.5px; }
       .lot-total strong { color: var(--ink); font-weight: 700; }
-      .lot-rows { border: 1.5px solid #3f3f3f; border-radius: 6px; overflow: hidden; }
-      .lot-row { display: flex; align-items: center; gap: 14px; padding: 11px 14px; font-size: 15.5px; line-height: 1.35; color: var(--ink); overflow-wrap: break-word; }
+      .lot-rows { margin: 0 -16px; }
+      .lot-row { display: flex; align-items: center; gap: 14px; padding: 11px 16px; font-size: 15.5px; line-height: 1.35; color: var(--ink); overflow-wrap: break-word; }
       .lot-row + .lot-row { border-top: 1px solid #3f3f3f; }
       .lot-row svg { width: 30px; height: 30px; flex: none; fill: none; stroke: #333333; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
       .lot-row svg.icon-wide { width: 38px; }
@@ -189,6 +189,7 @@
         .wrap { padding: 0 16px; }
         .stock-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
         .lot-body { padding: 12px; }
+        .lot-rows { margin: 0 -12px; }
         .lot-price strong { font-size: 32px; }
         .lot-price .price-from { font-size: 17px; }
         .lot-price .price-unit { font-size: 19px; }
