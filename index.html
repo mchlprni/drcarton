@@ -147,8 +147,10 @@
       .lot-table th, .lot-table td { border: 1px solid #d9d9d9; padding: 8px 10px; text-align: left; vertical-align: middle; overflow-wrap: break-word; }
       .lot-table th { width: 34%; background: #f5f5f5; font-weight: 600; color: #444444; }
       .lot-table td { color: var(--ink); min-width: 0; }
-      .lot-price strong { font-family: "Bricolage Grotesque", "Archivo", sans-serif; font-size: 24px; font-weight: 800; color: var(--cta); line-height: 1; white-space: nowrap; }
-      .lot-price span { display: inline-block; color: #888888; font-weight: 500; font-size: 13px; margin-left: 6px; }
+      .lot-price { white-space: nowrap; letter-spacing: -0.01em; }
+      .lot-price strong, .lot-price span { font-family: "Bricolage Grotesque", "Archivo", sans-serif; font-size: 24px; font-weight: 800; line-height: 1; }
+      .lot-price strong { color: var(--cta); }
+      .lot-price span { color: #777777; margin-left: 6px; }
       .lot-actions { display: grid; gap: 10px; margin-top: auto; padding-top: 8px; }
       .btn-inquire { background: var(--cta); border-color: var(--cta); color: #fff; gap: 9px; width: 100%; }
       .btn-inquire:hover { background: var(--cta-hover); }
@@ -175,8 +177,8 @@
         .lot-table { font-size: 14.5px; }
         .lot-table th, .lot-table td { padding: 8px; }
         .lot-table th { width: 32%; }
-        .lot-price strong { font-size: 21px; }
-        .lot-price span { font-size: 12px; margin-left: 4px; }
+        .lot-price strong, .lot-price span { font-size: clamp(17px, 5vw, 21px); }
+        .lot-price span { margin-left: 4px; }
         .inquiry-bar .btn { margin-left: 0; width: 100%; }
         .inquiry-bar-inner { gap: 8px; }
       }
@@ -348,7 +350,7 @@
             </figure>
             <div class="lot-body">
               <table class="lot-table">
-                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 532</strong><span id="lot1-price-sub">/ CHF 1.90 per piece</span></td></tr>
+                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 532</strong><span id="lot1-price-sub">/ 1.90 pcs</span></td></tr>
                 <tr><th scope="row" data-label="quantity">Quantity</th><td id="lot1-qty">280 cartons</td></tr>
                 <tr><th scope="row" data-label="size">Size</th><td id="lot1-size">600×400×300 mm</td></tr>
                 <tr><th scope="row" data-label="condition">Condition</th><td id="lot1-condition">New</td></tr>
@@ -396,7 +398,7 @@
             </figure>
             <div class="lot-body">
               <table class="lot-table">
-                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 608</strong><span id="lot2-price-sub">/ CHF 0.95 per piece</span></td></tr>
+                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 608</strong><span id="lot2-price-sub">/ 0.95 pcs</span></td></tr>
                 <tr><th scope="row" data-label="quantity">Quantity</th><td id="lot2-qty">~640 cartons</td></tr>
                 <tr><th scope="row" data-label="size">Size</th><td id="lot2-size">TBD</td></tr>
                 <tr><th scope="row" data-label="condition">Condition</th><td id="lot2-condition">TBD</td></tr>
@@ -440,7 +442,7 @@
             </figure>
             <div class="lot-body">
               <table class="lot-table">
-                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 1,200</strong><span id="lot3-price-sub">/ CHF 0.60 per piece</span></td></tr>
+                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 1,200</strong><span id="lot3-price-sub">/ 0.60 pcs</span></td></tr>
                 <tr><th scope="row" data-label="quantity">Quantity</th><td id="lot3-qty">2,000 cartons</td></tr>
                 <tr><th scope="row" data-label="size">Size</th><td id="lot3-size">252×248×78 mm</td></tr>
                 <tr><th scope="row" data-label="condition">Condition</th><td id="lot3-condition">New</td></tr>
@@ -484,7 +486,7 @@
             </figure>
             <div class="lot-body">
               <table class="lot-table">
-                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 2,700</strong><span id="lot4-price-sub">/ CHF 1.20 per piece</span></td></tr>
+                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 2,700</strong><span id="lot4-price-sub">/ 1.20 pcs</span></td></tr>
                 <tr><th scope="row" data-label="quantity">Quantity</th><td id="lot4-qty">2,250 cartons (5 pallets × 450)</td></tr>
                 <tr><th scope="row" data-label="size">Size</th><td id="lot4-size">585×385×120 mm</td></tr>
                 <tr><th scope="row" data-label="condition">Condition</th><td id="lot4-condition">New</td></tr>
@@ -528,7 +530,7 @@
             </figure>
             <div class="lot-body">
               <table class="lot-table">
-                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 561</strong><span id="lot5-price-sub">/ CHF 0.85 per piece</span></td></tr>
+                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 561</strong><span id="lot5-price-sub">/ 0.85 pcs</span></td></tr>
                 <tr><th scope="row" data-label="quantity">Quantity</th><td id="lot5-qty">660 cartons</td></tr>
                 <tr><th scope="row" data-label="size">Size</th><td id="lot5-size">390×290×130 mm</td></tr>
                 <tr><th scope="row" data-label="condition">Condition</th><td id="lot5-condition">New</td></tr>
@@ -572,7 +574,7 @@
             </figure>
             <div class="lot-body">
               <table class="lot-table">
-                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 1,100</strong><span id="lot6-price-sub">/ CHF 0.55 per piece</span></td></tr>
+                <tr><th scope="row" data-label="price">Price</th><td class="lot-price"><strong>CHF 1,100</strong><span id="lot6-price-sub">/ 0.55 pcs</span></td></tr>
                 <tr><th scope="row" data-label="quantity">Quantity</th><td id="lot6-qty">2,000 cartons</td></tr>
                 <tr><th scope="row" data-label="size">Size</th><td id="lot6-size">240×180×140 mm</td></tr>
                 <tr><th scope="row" data-label="condition">Condition</th><td id="lot6-condition">New</td></tr>
@@ -1170,15 +1172,15 @@
 
         var ST = {
           en: { labels: { price: "Price", quantity: "Quantity", size: "Size", condition: "Condition", location: "Location", delivery: "Delivery", type: "Type" },
-            perPiece: "per piece", condNew: "New", typeDouble: "Double-wall", pallets: "pallets" },
+            perPiece: "pcs", condNew: "New", typeDouble: "Double-wall", pallets: "pallets" },
           de: { labels: { price: "Preis", quantity: "Menge", size: "Masse", condition: "Zustand", location: "Standort", delivery: "Lieferung", type: "Typ" },
-            perPiece: "pro St\u00fcck", condNew: "Neu", typeDouble: "2-wellig", pallets: "Paletten" },
+            perPiece: "pcs", condNew: "Neu", typeDouble: "2-wellig", pallets: "Paletten" },
           fr: { labels: { price: "Prix", quantity: "Quantit\u00e9", size: "Dimensions", condition: "\u00c9tat", location: "Lieu", delivery: "Livraison", type: "Type" },
-            perPiece: "par pi\u00e8ce", condNew: "Neuf", typeDouble: "Double cannelure", pallets: "palettes" },
+            perPiece: "pcs", condNew: "Neuf", typeDouble: "Double cannelure", pallets: "palettes" },
           it: { labels: { price: "Prezzo", quantity: "Quantit\u00e0", size: "Misure", condition: "Condizione", location: "Luogo", delivery: "Consegna", type: "Tipo" },
-            perPiece: "al pezzo", condNew: "Nuovi", typeDouble: "Doppia onda", pallets: "pallet" },
+            perPiece: "pcs", condNew: "Nuovi", typeDouble: "Doppia onda", pallets: "pallet" },
           rm: { labels: { price: "Pretsch", quantity: "Quantitad", size: "Mesiras", condition: "Stadi", location: "Lieu", delivery: "Furniziun", type: "Tip" },
-            perPiece: "per toc", condNew: "Novs", typeDouble: "Dubla unda", pallets: "palettas" }
+            perPiece: "pcs", condNew: "Novs", typeDouble: "Dubla unda", pallets: "palettas" }
         };
 
         var LOTDATA = [
@@ -1199,7 +1201,7 @@
           if (l.cond === "new") parts.push(st.condNew);
           if (l.type === "double") parts.push(st.typeDouble);
           if (l.place !== "TBD") parts.push(l.place);
-          return "\u2022 " + parts.join(", ") + " \u2014 " + l.total + " / CHF " + l.per;
+          return "\u2022 " + parts.join(", ") + " \u2014 " + l.total + " / " + l.per + " pcs";
         }
         function renderStock() {
           var t = T[lang];
@@ -1210,7 +1212,7 @@
           });
           LOTDATA.forEach(function (l) {
             var n = l.n;
-            el("lot" + n + "-price-sub").textContent = "/ CHF " + l.per + " " + st.perPiece;
+            el("lot" + n + "-price-sub").textContent = "/ " + l.per + " " + st.perPiece;
             el("lot" + n + "-qty").textContent = lotQty(l, t, st);
             el("lot" + n + "-size").textContent = l.size;
             el("lot" + n + "-condition").textContent = l.cond === "new" ? st.condNew : "TBD";
