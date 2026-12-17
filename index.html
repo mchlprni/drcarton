@@ -147,35 +147,28 @@
 
       .rx { border: 2px solid var(--ink); border-radius: 24px; padding: 30px; }
       .rx h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 800; }
-      .toggle { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 8px; }
-      .toggle button {
-        font: inherit; font-weight: 600; cursor: pointer; min-height: 48px;
-        padding: 10px 20px; border-radius: 999px; border: 2px solid var(--ink);
-        background: #fff; color: var(--ink);
-      }
-      .toggle button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-      .rx label { display: block; font-weight: 600; margin: 18px 0 8px; }
-      .rx label .val { color: var(--ink); font-weight: 700; }
-      .rx input[type="range"] { width: 100%; accent-color: var(--ink); min-height: 36px; }
-      .rx input[type="text"], .rx textarea {
-        width: 100%; font: inherit; padding: 12px 16px; border-radius: 14px;
-        border: 1.5px solid var(--line); background: #fff; color: var(--ink);
-      }
-      .rx textarea { resize: vertical; min-height: 76px; }
       .rx .reply-paren { font-size: .52em; font-weight: 600; color: var(--muted); }
-      .btn-submit { width: 100%; min-height: 56px; margin-top: 26px; font-size: 17px; background: var(--cta); border-color: var(--cta); color: #fff; font-family: inherit; }
-      .btn-submit:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
-      .btn-submit[disabled] { opacity: .65; cursor: default; }
-      .form-status { margin: 14px 0 0; font-weight: 600; }
-      .form-status.ok { color: var(--cta); }
-      .form-status.err { color: #b3261e; }
-      .rx .send-block { margin-top: 28px; padding-top: 22px; border-top: 1.5px solid var(--line); }
-      .rx .send-label { font-weight: 600; color: var(--muted); margin: 0 0 12px; }
-      .rx .send-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-      .rx .send-buttons .btn { flex: 1 1 220px; min-height: 54px; font-size: 17px; }
-      .btn-mail { gap: 9px; }
-      .btn-mail svg { width: 21px; height: 21px; flex: none; }
-      .btn-mail:hover { background: #f2f2f2; }
+      .contact-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+      .choice {
+        display: flex; align-items: center; gap: 14px; min-height: 76px;
+        padding: 16px 18px; border: 2px solid var(--ink); border-radius: 18px;
+        background: #fff; color: var(--ink); text-decoration: none;
+        font-weight: 700; font-size: 18px; line-height: 1.2;
+      }
+      .choice:hover { background: #f2f2f2; }
+      .choice .choice-icon {
+        flex: none; width: 44px; height: 44px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--ink); color: #fff;
+      }
+      .choice .choice-icon svg { width: 22px; height: 22px; }
+      .choice .choice-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .choice .choice-detail { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+      .choice .choice-arrow { margin-left: auto; font-size: 20px; font-weight: 700; }
+      .choice-wa { background: var(--cta); border-color: var(--cta); color: #fff; }
+      .choice-wa:hover { background: var(--cta-hover); }
+      .choice-wa .choice-icon { background: #fff; color: var(--cta); }
+      .choice-wa .choice-detail { color: rgba(255, 255, 255, .85); }
 
       footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--muted); font-size: 15px; }
       footer a { color: var(--muted); padding: 6px 0; display: inline-block; }
@@ -185,6 +178,7 @@
         .hero-img { max-width: 380px; }
         .steps { grid-template-columns: 1fr; gap: 22px; }
         .rx { padding: 24px 20px; }
+        .contact-choices { grid-template-columns: 1fr; }
         .lang-btn { padding: 8px 12px; }
         .badge { padding: 7px 11px; border-radius: 13px; }
         .badge strong { font-size: 21px; }
@@ -305,42 +299,23 @@
       <section id="contact" aria-labelledby="rx-title">
         <div class="rx">
           <h2><span id="rx-title">Contact us</span> <span class="reply-paren" id="reply-paren">(we aim to reply within five minutes ⏰)</span></h2>
-          <form id="rx-form" action="https://formsubmit.co/michele@peroni.ch" method="POST">
-
-          <div class="toggle" id="side-toggle" role="group" aria-label="I have cartons or I need cartons">
-            <button type="button" id="side-have" aria-pressed="true">I have cartons</button>
-            <button type="button" id="side-need" aria-pressed="false">I need cartons</button>
-          </div>
-
-          <label for="pallets"><span id="pallets-word">Pallets</span> <span id="pallets-hint">available</span>: <span class="val" id="pallets-val">5</span></label>
-          <input type="range" id="pallets" name="pallets" min="1" max="50" value="5" step="1" />
-
-          <label for="company" id="company-label">Company &amp; place</label>
-          <input type="text" id="company" name="company" placeholder="Muster AG, Dietikon" autocomplete="organization" />
-
-          <label for="reply-contact" id="reply-contact-label">Your email or phone</label>
-          <input type="text" id="reply-contact" name="reply_contact" placeholder="name@company.ch / +41 …" autocomplete="email" />
-
-          <label for="notes" id="notes-label">Notes — sizes, condition, pickup timing</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="e.g. 60×40×40 cm, clean, pickup from next week…"></textarea>
-
-          <button type="submit" class="btn btn-submit" id="submit-btn">Send request</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-
-          <div class="send-block">
-            <p class="send-label" id="or-talk">Or talk to us — send your request on WhatsApp or by email</p>
-            <div class="send-buttons">
-            <a class="btn btn-wa" id="send-wa" href="https://wa.me/41783463637" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.47 6.6 2.03 12.05 2.03c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.88 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>
-              <span id="wa-label">Send on WhatsApp</span>
+          <div class="contact-choices">
+            <a class="choice choice-wa" id="send-wa" href="https://wa.me/41783463637" target="_blank" rel="noopener">
+              <span class="choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.47 6.6 2.03 12.05 2.03c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.88 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg></span>
+              <span class="choice-text"><span id="wa-label">WhatsApp</span></span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
             </a>
-            <a class="btn btn-ghost btn-mail" id="send" href="mailto:michele@peroni.ch">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-              <span id="mail-label">Send by email</span>
+            <a class="choice" id="send" href="mailto:michele@peroni.ch">
+              <span class="choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+              <span class="choice-text"><span id="mail-label">Email</span></span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
             </a>
-            </div>
+            <a class="choice" id="call-us" href="tel:+41783463637">
+              <span class="choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span class="choice-text"><span id="call-label">Call us</span><span class="choice-detail">+41 78 346 36 37</span></span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
-          </form>
         </div>
       </section>
 
@@ -385,18 +360,11 @@
             s2p: "We match your surplus with demand in a nearby area.",
             s3p: "We deliver to you directly, with no warehouse in between.",
             contact: "Contact us",
-            pallets: "Pallets", hintHave: "available", hintNeed: "needed per month",
-            company: "Company & place",
-            notesHave: "Notes — sizes, condition, pickup timing",
-            notesNeed: "Notes — sizes, condition, timing",
-            notesPhHave: "e.g. 60×40×40 cm, clean, pickup from next week…",
-            notesPhNeed: "e.g. 60×40×40 cm, clean, needed from January…",
-            notesLine: "Notes: ",
-            send: "Send by email",
-            wa: "Send on WhatsApp",
+            send: "Email",
+            wa: "WhatsApp",
+            call: "Call us",
             product: "A product of",
             brandLabel: "Dr Carton home",
-            sideLabel: "I have cartons or I need cartons",
             altHero: "Dr. Pera, a green pear in a doctor's coat with a stethoscope, giving a thumbs up from inside a cardboard box",
             alt1: "Dr. Pera on the phone taking notes while a worried warehouse worker points at a mountain of cartons on pallets",
             alt2: "Dr. Pera introducing a happy seller waving off a truck of cartons to a happy buyer with his cheap cartons",
@@ -422,21 +390,12 @@
             altT1: "Clean industrial cardboard boxes stacked on a pallet, one open in front",
             altT2: "New flat-packed cartons on a factory conveyor",
             altT3: "Assortment of small cardboard boxes with Dr. Pera giving a thumbs up",
-            subjHave: "Dr Carton — we have surplus cartons ({n} pallets)",
-            subjNeed: "Dr Carton — we need cartons ({n} pallets/month)",
+            subjHave: "Dr Carton — we have surplus cartons",
+            subjNeed: "Dr Carton — we need cartons",
             greet: "Hello Dr Carton,",
-            bodyHave: "We have about {n} pallets of surplus/used cartons.",
-            bodyNeed: "We need about {n} pallets of cartons per month.",
-            companyLine: "Company / place: ",
+            bodyHave: "We have surplus/used cartons.",
+            bodyNeed: "We need cartons.",
             reply: "(we aim to reply within five minutes ⏰)",
-            orTalk: "Or talk to us — send your request on WhatsApp or by email",
-            submit: "Send request",
-            sending: "Sending…",
-            sent: "Sent ✓ We'll reply shortly.",
-            sendError: "Couldn't send just now — please use WhatsApp or email below.",
-            needContact: "Please add your email or phone so we can reply.",
-            replyContact: "Your email or phone",
-            replyLine: "Reply to: ",
             question: "What would the price / next step be?",
             thanks: "Thanks!"
           },
@@ -451,18 +410,11 @@
             s2p: "Wir bringen Ihren Überschuss mit Nachfrage in der Nähe zusammen.",
             s3p: "Wir liefern direkt zu Ihnen, ohne Lager dazwischen.",
             contact: "Kontakt",
-            pallets: "Paletten", hintHave: "verfügbar", hintNeed: "monatlich benötigt",
-            company: "Firma & Ort",
-            notesHave: "Notizen — Masse, Zustand, Abholtermin",
-            notesNeed: "Notizen — Masse, Zustand, Termin",
-            notesPhHave: "z. B. 60×40×40 cm, sauber, Abholung ab nächster Woche…",
-            notesPhNeed: "z. B. 60×40×40 cm, sauber, Bedarf ab Januar…",
-            notesLine: "Notizen: ",
-            send: "Per E-Mail senden",
-            wa: "Per WhatsApp senden",
+            send: "E-Mail",
+            wa: "WhatsApp",
+            call: "Rufen Sie uns an",
             product: "Ein Produkt von",
             brandLabel: "Dr Carton Startseite",
-            sideLabel: "Ich habe Kartons oder ich brauche Kartons",
             altHero: "Dr. Pera, eine grüne Birne im Arztkittel mit Stethoskop, zeigt aus einer Kartonschachtel den Daumen hoch",
             alt1: "Dr. Pera am Telefon macht Notizen, während ein besorgter Lagermitarbeiter auf einen Berg Kartons auf Paletten zeigt",
             alt2: "Dr. Pera stellt einen glücklichen Verkäufer einem glücklichen Käufer mit seinen günstigen Kartons vor",
@@ -488,21 +440,12 @@
             altT1: "Saubere Industriekartons auf einer Palette gestapelt, einer offen davor",
             altT2: "Neue flach gepackte Kartons auf einem Fabrik-Förderband",
             altT3: "Auswahl kleiner Kartons, Dr. Pera zeigt den Daumen hoch",
-            subjHave: "Dr Carton — wir haben überschüssige Kartons ({n} Paletten)",
-            subjNeed: "Dr Carton — wir brauchen Kartons ({n} Paletten/Monat)",
+            subjHave: "Dr Carton — wir haben überschüssige Kartons",
+            subjNeed: "Dr Carton — wir brauchen Kartons",
             greet: "Guten Tag Dr Carton,",
-            bodyHave: "Wir haben ca. {n} Paletten überschüssige/gebrauchte Kartons.",
-            bodyNeed: "Wir brauchen ca. {n} Paletten Kartons pro Monat.",
-            companyLine: "Firma / Ort: ",
+            bodyHave: "Wir haben überschüssige/gebrauchte Kartons.",
+            bodyNeed: "Wir brauchen Kartons.",
             reply: "(wir antworten in der Regel innert fünf Minuten ⏰)",
-            orTalk: "Oder sprechen Sie mit uns — Anfrage per WhatsApp oder E-Mail senden",
-            submit: "Anfrage senden",
-            sending: "Senden…",
-            sent: "Gesendet ✓ Wir antworten in Kürze.",
-            sendError: "Senden hat nicht geklappt — bitte WhatsApp oder E-Mail unten nutzen.",
-            needContact: "Bitte E-Mail oder Telefonnummer angeben, damit wir antworten können.",
-            replyContact: "Ihre E-Mail oder Telefonnummer",
-            replyLine: "Antwort an: ",
             question: "Wie wäre der Preis / der nächste Schritt?",
             thanks: "Vielen Dank!"
           },
@@ -517,18 +460,11 @@
             s2p: "Nous mettons votre surplus en relation avec la demande à proximité.",
             s3p: "Nous livrons directement chez vous, sans entrepôt entre les deux.",
             contact: "Contactez-nous",
-            pallets: "Palettes", hintHave: "disponibles", hintNeed: "nécessaires par mois",
-            company: "Entreprise & lieu",
-            notesHave: "Notes — dimensions, état, enlèvement",
-            notesNeed: "Notes — dimensions, état, délai",
-            notesPhHave: "ex. 60×40×40 cm, propres, enlèvement dès la semaine prochaine…",
-            notesPhNeed: "ex. 60×40×40 cm, propres, besoin dès janvier…",
-            notesLine: "Notes : ",
-            send: "Envoyer par e-mail",
-            wa: "Envoyer sur WhatsApp",
+            send: "E-mail",
+            wa: "WhatsApp",
+            call: "Appelez-nous",
             product: "Un produit de",
             brandLabel: "Accueil Dr Carton",
-            sideLabel: "J'ai des cartons ou j'ai besoin de cartons",
             altHero: "Dr Pera, une poire verte en blouse de médecin avec un stéthoscope, lève le pouce depuis un carton",
             alt1: "Dr Pera au téléphone prend des notes pendant qu'un magasinier inquiet montre une montagne de cartons sur palettes",
             alt2: "Dr Pera présente un vendeur heureux à un acheteur heureux avec ses cartons bon marché",
@@ -554,21 +490,12 @@
             altT1: "Cartons industriels propres empilés sur une palette, un ouvert devant",
             altT2: "Cartons neufs à plat sur un tapis de production",
             altT3: "Assortiment de petits cartons, Dr Pera lève le pouce",
-            subjHave: "Dr Carton — nous avons des cartons en surplus ({n} palettes)",
-            subjNeed: "Dr Carton — nous avons besoin de cartons ({n} palettes/mois)",
+            subjHave: "Dr Carton — nous avons des cartons en surplus",
+            subjNeed: "Dr Carton — nous avons besoin de cartons",
             greet: "Bonjour Dr Carton,",
-            bodyHave: "Nous avons environ {n} palettes de cartons en surplus / usagés.",
-            bodyNeed: "Nous avons besoin d'environ {n} palettes de cartons par mois.",
-            companyLine: "Entreprise / lieu : ",
+            bodyHave: "Nous avons des cartons en surplus / usagés.",
+            bodyNeed: "Nous avons besoin de cartons.",
             reply: "(nous répondons en général sous cinq minutes ⏰)",
-            orTalk: "Ou parlez-nous — envoyez votre demande sur WhatsApp ou par e-mail",
-            submit: "Envoyer la demande",
-            sending: "Envoi…",
-            sent: "Envoyé ✓ Nous répondons très vite.",
-            sendError: "L'envoi a échoué — utilisez WhatsApp ou l'e-mail ci-dessous.",
-            needContact: "Ajoutez votre e-mail ou téléphone pour que nous puissions répondre.",
-            replyContact: "Votre e-mail ou téléphone",
-            replyLine: "Répondre à : ",
             question: "Quel serait le prix / la prochaine étape ?",
             thanks: "Merci !"
           },
@@ -583,18 +510,11 @@
             s2p: "Colleghiamo la vostra eccedenza con la domanda nelle vicinanze.",
             s3p: "Consegniamo direttamente da voi, senza magazzino in mezzo.",
             contact: "Contattateci",
-            pallets: "Pallet", hintHave: "disponibili", hintNeed: "necessari al mese",
-            company: "Azienda & luogo",
-            notesHave: "Note — misure, stato, ritiro",
-            notesNeed: "Note — misure, stato, tempistica",
-            notesPhHave: "es. 60×40×40 cm, puliti, ritiro dalla prossima settimana…",
-            notesPhNeed: "es. 60×40×40 cm, puliti, servono da gennaio…",
-            notesLine: "Note: ",
-            send: "Invia via e-mail",
-            wa: "Invia su WhatsApp",
+            send: "E-mail",
+            wa: "WhatsApp",
+            call: "Chiamateci",
             product: "Un prodotto di",
             brandLabel: "Home Dr Carton",
-            sideLabel: "Ho dei cartoni o mi servono cartoni",
             altHero: "Dr Pera, una pera verde con camice da medico e stetoscopio, alza il pollice da dentro uno scatolone",
             alt1: "Dr Pera al telefono prende appunti mentre un magazziniere preoccupato indica una montagna di cartoni su pallet",
             alt2: "Dr Pera presenta un venditore felice a un compratore felice con i suoi cartoni economici",
@@ -620,21 +540,12 @@
             altT1: "Scatole industriali pulite impilate su un pallet, una aperta davanti",
             altT2: "Cartoni nuovi piegati piatti su un nastro di produzione",
             altT3: "Assortimento di piccole scatole, Dr Pera alza il pollice",
-            subjHave: "Dr Carton — abbiamo cartoni in eccedenza ({n} pallet)",
-            subjNeed: "Dr Carton — ci servono cartoni ({n} pallet/mese)",
+            subjHave: "Dr Carton — abbiamo cartoni in eccedenza",
+            subjNeed: "Dr Carton — ci servono cartoni",
             greet: "Buongiorno Dr Carton,",
-            bodyHave: "Abbiamo circa {n} pallet di cartoni in eccedenza/usati.",
-            bodyNeed: "Ci servono circa {n} pallet di cartoni al mese.",
-            companyLine: "Azienda / luogo: ",
+            bodyHave: "Abbiamo cartoni in eccedenza/usati.",
+            bodyNeed: "Ci servono cartoni.",
             reply: "(di solito rispondiamo entro cinque minuti ⏰)",
-            orTalk: "Oppure parlate con noi — inviate la richiesta su WhatsApp o via e-mail",
-            submit: "Invia la richiesta",
-            sending: "Invio…",
-            sent: "Inviato ✓ Rispondiamo a breve.",
-            sendError: "Invio non riuscito — usate WhatsApp o l'e-mail qui sotto.",
-            needContact: "Aggiungete e-mail o telefono, così possiamo rispondere.",
-            replyContact: "La vostra e-mail o telefono",
-            replyLine: "Rispondere a: ",
             question: "Quale sarebbe il prezzo / il prossimo passo?",
             thanks: "Grazie!"
           },
@@ -649,18 +560,11 @@
             s2p: "Nus colliain Voss surpli cun la dumonda en vischinanza.",
             s3p: "Nus furnin directamain tar Vus, senza magazin tranteren.",
             contact: "Contactai nus",
-            pallets: "Palettas", hintHave: "disponiblas", hintNeed: "necessarias per mais",
-            company: "Interpresa & lieu",
-            notesHave: "Notizias — mesiras, stadi, retratga",
-            notesNeed: "Notizias — mesiras, stadi, termin",
-            notesPhHave: "p.ex. 60×40×40 cm, nets, retratga a partir da l'emna proxima…",
-            notesPhNeed: "p.ex. 60×40×40 cm, nets, basegn a partir da schaner…",
-            notesLine: "Notizias: ",
-            send: "Trametter per e-mail",
-            wa: "Trametter sin WhatsApp",
+            send: "E-mail",
+            wa: "WhatsApp",
+            call: "Clamai nus",
             product: "In product da",
             brandLabel: "Pagina principala Dr Carton",
-            sideLabel: "Jau hai cartuns u jau hai basegn da cartuns",
             altHero: "Dr Pera, ina paira verda en mantè da medi cun stetoscop, mussa il polisch ensi or d'in cartun",
             alt1: "Dr Pera al telefon fa notizias, entant ch'in magasinier inquiet mussa ina muntogna cartuns sin palettas",
             alt2: "Dr Pera preschenta in vendider cuntent ad in cumprader cuntent cun ses cartuns bunmartgads",
@@ -686,21 +590,12 @@
             altT1: "Cartuns industrials nets sin ina paletta, in avert davant",
             altT2: "Cartuns novs plats sin in bindel da producziun",
             altT3: "Assortiment da cartuns pitschens, Dr Pera mussa il polisch ensi",
-            subjHave: "Dr Carton — nus avain cartuns en surpli ({n} palettas)",
-            subjNeed: "Dr Carton — nus avain basegn da cartuns ({n} palettas/mais)",
+            subjHave: "Dr Carton — nus avain cartuns en surpli",
+            subjNeed: "Dr Carton — nus avain basegn da cartuns",
             greet: "Bun di Dr Carton,",
-            bodyHave: "Nus avain circa {n} palettas cartuns en surpli / duvrads.",
-            bodyNeed: "Nus avain basegn da circa {n} palettas cartuns per mais.",
-            companyLine: "Interpresa / lieu: ",
+            bodyHave: "Nus avain cartuns en surpli / duvrads.",
+            bodyNeed: "Nus avain basegn da cartuns.",
             reply: "(nus respundain per ordinari entaifer tschintg minutas ⏰)",
-            orTalk: "U discurri cun nus — tramettai Vossa dumonda sin WhatsApp u per e-mail",
-            submit: "Trametter la dumonda",
-            sending: "Trametter…",
-            sent: "Tramess ✓ Nus respundain bainbaud.",
-            sendError: "Trametter betg reussì — duvrai WhatsApp u e-mail sutvart.",
-            needContact: "Agiuntai e-mail u telefon, uschia pudain nus respunder.",
-            replyContact: "Vossa e-mail u telefon",
-            replyLine: "Respunder a: ",
             question: "Tge fiss il pretsch / il proxim pass?",
             thanks: "Grazia fitg!"
           }
@@ -708,20 +603,8 @@
 
         var side = "have";
         var lang = "en";
-        var btnHave = document.getElementById("side-have");
-        var btnNeed = document.getElementById("side-need");
-        var pallets = document.getElementById("pallets");
-        var palletsVal = document.getElementById("pallets-val");
-        var palletsHint = document.getElementById("pallets-hint");
-        var company = document.getElementById("company");
-        var notes = document.getElementById("notes");
         var send = document.getElementById("send");
         var sendWa = document.getElementById("send-wa");
-        var replyContact = document.getElementById("reply-contact");
-        var form = document.getElementById("rx-form");
-        var submitBtn = document.getElementById("submit-btn");
-        var formStatus = document.getElementById("form-status");
-        var formState = "idle";
         var langBtns = document.querySelectorAll("#langs button[data-lang]");
         var langBtn = document.getElementById("lang-btn");
         var langMenu = document.getElementById("lang-menu");
@@ -736,7 +619,6 @@
         };
 
         function el(id) { return document.getElementById(id); }
-        function fill(s) { return s.replace("{n}", pallets.value); }
 
         function detectLang() {
           var hash = (window.location.hash || "").replace("#", "").toLowerCase();
@@ -772,13 +654,9 @@
           el("step2-text").textContent = t.s2p;
           el("step3-text").textContent = t.s3p;
           el("rx-title").textContent = t.contact;
-          el("side-toggle").setAttribute("aria-label", t.sideLabel);
-          btnHave.textContent = t.have;
-          btnNeed.textContent = t.need;
-          el("pallets-word").textContent = t.pallets;
-          el("company-label").textContent = t.company;
           el("mail-label").textContent = t.send;
           el("wa-label").textContent = t.wa;
+          el("call-label").textContent = t.call;
           el("badge-cost-sub").textContent = t.badgeCost;
           el("badge-co2-sub").textContent = t.badgeCo2;
           el("badge-quality-text").textContent = t.badgeQuality;
@@ -802,11 +680,6 @@
           el("faq5-q").textContent = t.q5;
           el("faq5-a").textContent = t.fa5;
           el("reply-paren").textContent = t.reply;
-          el("or-talk").textContent = t.orTalk;
-          el("reply-contact-label").textContent = t.replyContact;
-          if (formState === "idle") submitBtn.textContent = t.submit;
-          if (formState === "sent") { submitBtn.textContent = t.sent; formStatus.textContent = t.sent; }
-          if (formState === "error") formStatus.textContent = t.sendError;
           el("footer-product").textContent = t.product;
           el("img-hero").alt = t.altHero;
           el("img-step1").alt = t.alt1;
@@ -832,103 +705,24 @@
 
         function setSide(s) {
           side = s;
-          btnHave.setAttribute("aria-pressed", s === "have" ? "true" : "false");
-          btnNeed.setAttribute("aria-pressed", s === "need" ? "true" : "false");
-          palletsHint.textContent = s === "have" ? T[lang].hintHave : T[lang].hintNeed;
-          el("notes-label").textContent = s === "have" ? T[lang].notesHave : T[lang].notesNeed;
-          notes.placeholder = s === "have" ? T[lang].notesPhHave : T[lang].notesPhNeed;
           update();
         }
         function update() {
           var t = T[lang];
-          palletsVal.textContent = pallets.value + (pallets.value === "50" ? "+" : "");
-          var subject = fill(side === "have" ? t.subjHave : t.subjNeed);
+          var subject = side === "have" ? t.subjHave : t.subjNeed;
           var lines = [
             t.greet,
             "",
-            fill(side === "have" ? t.bodyHave : t.bodyNeed)
+            side === "have" ? t.bodyHave : t.bodyNeed,
+            "",
+            t.question,
+            "",
+            t.thanks
           ];
-          if (company.value.trim()) lines.push(t.companyLine + company.value.trim());
-          if (replyContact.value.trim()) lines.push(t.replyLine + replyContact.value.trim());
-          if (notes.value.trim()) lines.push(t.notesLine + notes.value.trim());
-          lines.push("", t.question, "", t.thanks);
           send.href = "mailto:michele@peroni.ch?subject=" + encodeURIComponent(subject) +
                       "&body=" + encodeURIComponent(lines.join("\n"));
           sendWa.href = "https://wa.me/41783463637?text=" + encodeURIComponent(lines.join("\n"));
         }
-        btnHave.addEventListener("click", function () { setSide("have"); });
-        btnNeed.addEventListener("click", function () { setSide("need"); });
-        [pallets, company, notes, replyContact].forEach(function (elx) {
-          elx.addEventListener("input", function () {
-            if (formState === "sent" || formState === "error") {
-              formState = "idle";
-              submitBtn.disabled = false;
-              submitBtn.textContent = T[lang].submit;
-              formStatus.hidden = true;
-            }
-            update();
-          });
-        });
-        form.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var t = T[lang];
-          if (!replyContact.value.trim()) {
-            formStatus.textContent = t.needContact;
-            formStatus.className = "form-status err";
-            formStatus.hidden = false;
-            replyContact.focus();
-            return;
-          }
-          var subject = fill(side === "have" ? t.subjHave : t.subjNeed);
-          var lines = [t.greet, "", fill(side === "have" ? t.bodyHave : t.bodyNeed)];
-          if (company.value.trim()) lines.push(t.companyLine + company.value.trim());
-          lines.push(t.replyLine + replyContact.value.trim());
-          if (notes.value.trim()) lines.push(t.notesLine + notes.value.trim());
-          var payload = {
-            _subject: subject,
-            _template: "table",
-            _captcha: "false",
-            _honey: "",
-            request: side === "have" ? t.have : t.need,
-            pallets: pallets.value + (pallets.value === "50" ? "+" : ""),
-            company_place: company.value.trim(),
-            reply_to: replyContact.value.trim(),
-            notes: notes.value.trim(),
-            message: lines.join("\n")
-          };
-          if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(replyContact.value.trim())) {
-            payload._replyto = replyContact.value.trim();
-          }
-          formState = "sending";
-          submitBtn.disabled = true;
-          submitBtn.textContent = t.sending;
-          formStatus.hidden = true;
-          var ctrl = ("AbortController" in window) ? new AbortController() : null;
-          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
-          fetch("https://formsubmit.co/ajax/michele@peroni.ch", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify(payload),
-            signal: ctrl ? ctrl.signal : undefined
-          }).then(function (r) { if (timer) clearTimeout(timer); return r.json(); }).then(function (data) {
-            if (data && (data.success === "true" || data.success === true)) {
-              formState = "sent";
-              submitBtn.textContent = T[lang].sent;
-              formStatus.textContent = T[lang].sent;
-              formStatus.className = "form-status ok";
-              formStatus.hidden = false;
-            } else { throw new Error("not sent"); }
-          }).catch(function () {
-            if (timer) clearTimeout(timer);
-            formState = "error";
-            window.open(sendWa.href, "_blank", "noopener");
-            submitBtn.disabled = false;
-            submitBtn.textContent = T[lang].submit;
-            formStatus.textContent = T[lang].sendError;
-            formStatus.className = "form-status err";
-            formStatus.hidden = false;
-          });
-        });
         document.querySelectorAll("[data-side]").forEach(function (a) {
           a.addEventListener("click", function () { setSide(a.getAttribute("data-side")); });
         });
