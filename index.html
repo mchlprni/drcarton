@@ -155,7 +155,6 @@
       .lot-row svg { width: 30px; height: 30px; flex: none; fill: none; stroke: #333333; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
       .lot-row svg.icon-wide { width: 38px; }
       .lot-row .val { font-weight: 600; }
-      .lot-row .dot-amber { width: 18px; height: 18px; flex: none; border-radius: 50%; background: #f5a800; box-shadow: 0 0 0 4px rgba(245, 168, 0, .16); }
       .lot-actions { display: grid; gap: 10px; margin-top: auto; padding-top: 8px; }
       .btn-inquire { background: var(--cta); border-color: var(--cta); color: #fff; gap: 9px; width: 100%; }
       .btn-inquire:hover { background: var(--cta-hover); }
@@ -338,7 +337,7 @@
               <div class="lot-price"><span class="price-from" id="lot1-price-from">from</span> <strong id="lot1-price-per">CHF 1.90</strong> <span class="price-unit" id="lot1-price-unit">/ piece</span> <span class="price-vat" id="lot1-price-vat">(excl. VAT)</span></div>
               <p class="lot-total"><strong id="lot1-price-total">CHF 532</strong> <span id="lot1-price-total-label">total for the lot</span></p>
               <div class="lot-rows">
-                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot1-delivery-line">to be agreed</span></span><span class="dot-amber" aria-hidden="true"></span></div>
+                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot1-delivery-line">5–10 working days</span></span></div>
                 <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 5h14v11H3z"/><path d="M17 9h5l5 4v3H17"/><circle cx="8" cy="18.5" r="2"/><circle cx="22" cy="18.5" r="2"/></svg><span><span data-label="deliveryCost">Delivery cost</span>: <span class="val" id="lot1-delivery-cost">TBD, by location</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 7.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span><span data-label="quantity">Quantity</span>: <span class="val" id="lot1-qty">280 cartons</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="19" height="7" rx="1"/><path d="M6.5 9v3M10.5 9v4M14.5 9v3M18.5 9v4"/></svg><span><span data-label="size">Size</span>: <span class="val" id="lot1-size">Length 600 × Width 400 × Height 300 mm</span></span></div>
@@ -361,7 +360,7 @@
               <div class="lot-price"><span class="price-from" id="lot2-price-from">from</span> <strong id="lot2-price-per">CHF 0.95</strong> <span class="price-unit" id="lot2-price-unit">/ piece</span> <span class="price-vat" id="lot2-price-vat">(excl. VAT)</span></div>
               <p class="lot-total"><strong id="lot2-price-total">CHF 608</strong> <span id="lot2-price-total-label">total for the lot</span></p>
               <div class="lot-rows">
-                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot2-delivery-line">to be agreed</span></span><span class="dot-amber" aria-hidden="true"></span></div>
+                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot2-delivery-line">5–10 working days</span></span></div>
                 <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 5h14v11H3z"/><path d="M17 9h5l5 4v3H17"/><circle cx="8" cy="18.5" r="2"/><circle cx="22" cy="18.5" r="2"/></svg><span><span data-label="deliveryCost">Delivery cost</span>: <span class="val" id="lot2-delivery-cost">TBD, by location</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 7.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span><span data-label="quantity">Quantity</span>: <span class="val" id="lot2-qty">~640 cartons</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="19" height="7" rx="1"/><path d="M6.5 9v3M10.5 9v4M14.5 9v3M18.5 9v4"/></svg><span><span data-label="size">Size</span>: <span class="val" id="lot2-size">approx. Length 370 × Width 240 × Height 200 mm</span></span></div>
@@ -384,7 +383,7 @@
               <div class="lot-price"><span class="price-from" id="lot3-price-from">from</span> <strong id="lot3-price-per">CHF 0.50</strong> <span class="price-unit" id="lot3-price-unit">/ piece</span> <span class="price-vat" id="lot3-price-vat">(excl. VAT)</span></div>
               <p class="lot-total"><strong id="lot3-price-total">CHF 1,000</strong> <span id="lot3-price-total-label">total for the lot</span></p>
               <div class="lot-rows">
-                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot3-delivery-line">to be agreed</span></span><span class="dot-amber" aria-hidden="true"></span></div>
+                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot3-delivery-line">5–10 working days</span></span></div>
                 <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 5h14v11H3z"/><path d="M17 9h5l5 4v3H17"/><circle cx="8" cy="18.5" r="2"/><circle cx="22" cy="18.5" r="2"/></svg><span><span data-label="deliveryCost">Delivery cost</span>: <span class="val" id="lot3-delivery-cost">TBD, by location</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 7.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span><span data-label="quantity">Quantity</span>: <span class="val" id="lot3-qty">2,000 cartons</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="19" height="7" rx="1"/><path d="M6.5 9v3M10.5 9v4M14.5 9v3M18.5 9v4"/></svg><span><span data-label="size">Size</span>: <span class="val" id="lot3-size">Length 252 × Width 248 × Height 78 mm</span></span></div>
@@ -407,7 +406,7 @@
               <div class="lot-price"><span class="price-from" id="lot4-price-from">from</span> <strong id="lot4-price-per">CHF 1.00</strong> <span class="price-unit" id="lot4-price-unit">/ piece</span> <span class="price-vat" id="lot4-price-vat">(excl. VAT)</span></div>
               <p class="lot-total"><strong id="lot4-price-total">CHF 2,250</strong> <span id="lot4-price-total-label">total for the lot</span></p>
               <div class="lot-rows">
-                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot4-delivery-line">to be agreed</span></span><span class="dot-amber" aria-hidden="true"></span></div>
+                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot4-delivery-line">5–10 working days</span></span></div>
                 <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 5h14v11H3z"/><path d="M17 9h5l5 4v3H17"/><circle cx="8" cy="18.5" r="2"/><circle cx="22" cy="18.5" r="2"/></svg><span><span data-label="deliveryCost">Delivery cost</span>: <span class="val" id="lot4-delivery-cost">TBD, by location</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 7.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span><span data-label="quantity">Quantity</span>: <span class="val" id="lot4-qty">2,250 cartons (5 pallets × 450)</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="19" height="7" rx="1"/><path d="M6.5 9v3M10.5 9v4M14.5 9v3M18.5 9v4"/></svg><span><span data-label="size">Size</span>: <span class="val" id="lot4-size">Length 585 × Width 385 × Height 120 mm</span></span></div>
@@ -430,7 +429,7 @@
               <div class="lot-price"><span class="price-from" id="lot5-price-from">from</span> <strong id="lot5-price-per">CHF 0.65</strong> <span class="price-unit" id="lot5-price-unit">/ piece</span> <span class="price-vat" id="lot5-price-vat">(excl. VAT)</span></div>
               <p class="lot-total"><strong id="lot5-price-total">CHF 429</strong> <span id="lot5-price-total-label">total for the lot</span></p>
               <div class="lot-rows">
-                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot5-delivery-line">to be agreed</span></span><span class="dot-amber" aria-hidden="true"></span></div>
+                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot5-delivery-line">5–10 working days</span></span></div>
                 <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 5h14v11H3z"/><path d="M17 9h5l5 4v3H17"/><circle cx="8" cy="18.5" r="2"/><circle cx="22" cy="18.5" r="2"/></svg><span><span data-label="deliveryCost">Delivery cost</span>: <span class="val" id="lot5-delivery-cost">TBD, by location</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 7.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span><span data-label="quantity">Quantity</span>: <span class="val" id="lot5-qty">660 cartons</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="19" height="7" rx="1"/><path d="M6.5 9v3M10.5 9v4M14.5 9v3M18.5 9v4"/></svg><span><span data-label="size">Size</span>: <span class="val" id="lot5-size">Length 390 × Width 290 × Height 130 mm</span></span></div>
@@ -453,7 +452,7 @@
               <div class="lot-price"><span class="price-from" id="lot6-price-from">from</span> <strong id="lot6-price-per">CHF 0.55</strong> <span class="price-unit" id="lot6-price-unit">/ piece</span> <span class="price-vat" id="lot6-price-vat">(excl. VAT)</span></div>
               <p class="lot-total"><strong id="lot6-price-total">CHF 1,100</strong> <span id="lot6-price-total-label">total for the lot</span></p>
               <div class="lot-rows">
-                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot6-delivery-line">to be agreed</span></span><span class="dot-amber" aria-hidden="true"></span></div>
+                <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h6M0 11h7M2 15h5"/><path d="M10 5h10v11H10z"/><path d="M20 9h4l4 4v3h-8"/><circle cx="14" cy="18.5" r="2"/><circle cx="24" cy="18.5" r="2"/></svg><span><span data-label="deliveryTime">Delivery time</span>: <span class="val" id="lot6-delivery-line">5–10 working days</span></span></div>
                 <div class="lot-row"><svg class="icon-wide" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 5h14v11H3z"/><path d="M17 9h5l5 4v3H17"/><circle cx="8" cy="18.5" r="2"/><circle cx="22" cy="18.5" r="2"/></svg><span><span data-label="deliveryCost">Delivery cost</span>: <span class="val" id="lot6-delivery-cost">TBD, by location</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 7.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span><span data-label="quantity">Quantity</span>: <span class="val" id="lot6-qty">2,000 cartons</span></span></div>
                 <div class="lot-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="19" height="7" rx="1"/><path d="M6.5 9v3M10.5 9v4M14.5 9v3M18.5 9v4"/></svg><span><span data-label="size">Size</span>: <span class="val" id="lot6-size">Length 240 × Width 180 × Height 140 mm</span></span></div>
@@ -1066,23 +1065,23 @@
         var ST = {
           en: { labels: { quantity: "Quantity", size: "Size", condition: "Condition", location: "Location", deliveryTime: "Delivery time", deliveryCost: "Delivery cost", type: "Type" },
             fromWord: "from", perUnit: "/ piece", vatNote: "(excl. VAT)", totalForLot: "total for the lot",
-            deliveryTimeValue: "to be agreed", deliveryCostValue: "TBD, by location",
+            deliveryTimeValue: "5–10 working days", deliveryCostValue: "TBD, by location",
             perPiece: "pcs", condNew: "New", typeDouble: "Double-wall", pallets: "pallets", dimLength: "Length", dimWidth: "Width", dimHeight: "Height", dimApprox: "approx." },
           de: { labels: { quantity: "Menge", size: "Masse", condition: "Zustand", location: "Standort", deliveryTime: "Lieferzeit", deliveryCost: "Lieferkosten", type: "Typ" },
             fromWord: "ab", perUnit: "/ St\u00fcck", vatNote: "(exkl. MwSt.)", totalForLot: "gesamt f\u00fcr die Partie",
-            deliveryTimeValue: "nach Absprache", deliveryCostValue: "TBD, je nach Ort",
+            deliveryTimeValue: "5–10 Werktage", deliveryCostValue: "TBD, je nach Ort",
             perPiece: "St\u00fcck", condNew: "Neu", typeDouble: "2-wellig", pallets: "Paletten", dimLength: "L\u00e4nge", dimWidth: "Breite", dimHeight: "H\u00f6he", dimApprox: "ca." },
           fr: { labels: { quantity: "Quantit\u00e9", size: "Dimensions", condition: "\u00c9tat", location: "Lieu", deliveryTime: "D\u00e9lai de livraison", deliveryCost: "Frais de livraison", type: "Type" },
             fromWord: "d\u00e8s", perUnit: "/ pi\u00e8ce", vatNote: "(hors TVA)", totalForLot: "au total pour le lot",
-            deliveryTimeValue: "\u00e0 convenir", deliveryCostValue: "TBD, selon le lieu",
+            deliveryTimeValue: "5–10 jours ouvr\u00e9s", deliveryCostValue: "TBD, selon le lieu",
             perPiece: "pi\u00e8ce", condNew: "Neuf", typeDouble: "Double cannelure", pallets: "palettes", dimLength: "Longueur", dimWidth: "Largeur", dimHeight: "Hauteur", dimApprox: "env." },
           it: { labels: { quantity: "Quantit\u00e0", size: "Misure", condition: "Condizione", location: "Luogo", deliveryTime: "Tempi di consegna", deliveryCost: "Costo di consegna", type: "Tipo" },
             fromWord: "da", perUnit: "/ pezzo", vatNote: "(IVA esclusa)", totalForLot: "totale per il lotto",
-            deliveryTimeValue: "da concordare", deliveryCostValue: "TBD, in base al luogo",
+            deliveryTimeValue: "5–10 giorni lavorativi", deliveryCostValue: "TBD, in base al luogo",
             perPiece: "pezzo", condNew: "Nuovi", typeDouble: "Doppia onda", pallets: "pallet", dimLength: "Lunghezza", dimWidth: "Larghezza", dimHeight: "Altezza", dimApprox: "circa" },
           rm: { labels: { quantity: "Quantitad", size: "Mesiras", condition: "Stadi", location: "Lieu", deliveryTime: "Temp da furniziun", deliveryCost: "Custs da furniziun", type: "Tip" },
             fromWord: "davent", perUnit: "/ toc", vatNote: "(excl. TPV)", totalForLot: "total per la partida",
-            deliveryTimeValue: "da fixar", deliveryCostValue: "TBD, tenor il lieu",
+            deliveryTimeValue: "5–10 dis da lavur", deliveryCostValue: "TBD, tenor il lieu",
             perPiece: "toc", condNew: "Novs", typeDouble: "Dubla unda", pallets: "palettas", dimLength: "Lunghezza", dimWidth: "Larghezza", dimHeight: "Autezza", dimApprox: "ca." }
         };
 
