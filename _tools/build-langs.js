@@ -78,9 +78,10 @@ function seoBlock(code, data) {
     sku: `DC-LOT-${l.n}`,
     brand: { '@id': org },
     category: 'Cardboard boxes',
+    url: l.page ? SITE + l.page : `${url}#lot-${l.n}`,
     offers: {
       '@type': 'Offer',
-      url: `${url}#lot-${l.n}`,
+      url: l.page ? SITE + l.page : `${url}#lot-${l.n}`,
       price: l.price,
       priceCurrency: 'CHF',
       valueAddedTaxIncluded: false,
@@ -132,6 +133,7 @@ ${alternates}
     <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/json" href="/stock.json" title="Dr Carton stock feed" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Dr Carton" />
     <meta property="og:title" content="${esc(L.title)}" />
@@ -172,12 +174,14 @@ ${ogAlt}
       const t = (id) => (document.getElementById(id) || {}).textContent || '';
       const faq = [];
       for (let i = 1; document.getElementById('faq' + i + '-q'); i++) faq.push({ q: t('faq' + i + '-q').trim(), a: t('faq' + i + '-a').trim() });
+      const lotPages = [...document.querySelectorAll('footer a[href^="/bestand/karton-"]')].map((a) => a.getAttribute('href'));
       const lots = [];
       for (let n = 1; document.getElementById('lot-' + n); n++) {
         const card = document.getElementById('lot-' + n);
         const img = card.querySelector('img.lot-photo');
         lots.push({
           n,
+          page: lotPages[n - 1] || '',
           img: img ? new URL(img.src).pathname : '',
           alt: img ? img.alt : '',
           price: t('lot' + n + '-price-per').replace(/[^0-9.]/g, ''),
