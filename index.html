@@ -203,6 +203,36 @@
         body.has-inquiry { padding-bottom: calc(156px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
       }
 
+      /* Desktop: compact stock cards, 3 columns on tablets, 4 on wide screens */
+      @media (min-width: 761px) {
+        .stock-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .lot { border-radius: 18px; }
+        .lot-img { aspect-ratio: 3 / 2; }
+        .lot-body { padding: 12px 14px 14px; gap: 8px; }
+        .lot-rows { margin: 0 -14px; }
+        .lot-price { gap: 2px 5px; }
+        .lot-price strong { font-size: 24px; }
+        .lot-price .price-from { font-size: 15px; }
+        .lot-price .price-unit { font-size: 16px; }
+        .lot-price .price-vat { font-size: 12px; }
+        .lot-total { margin: -4px 0 0; font-size: 14px; }
+        .lot-row { padding: 5px 14px; gap: 9px; font-size: 13.5px; line-height: 1.3; }
+        .lot-row svg { width: 20px; height: 20px; }
+        .lot-row svg.icon-wide { width: 26px; }
+        .lot-row svg:not(.icon-wide) { margin: 0 3px; }
+        .lot-row + .lot-row { border-top-color: #d6d6d6; }
+        .lot-row-size > span { white-space: normal; }
+        .lot-row-size .val { white-space: nowrap; }
+        .lot-actions { gap: 8px; padding-top: 4px; }
+        .lot-actions .btn { min-height: 40px; padding: 8px 14px; font-size: 14.5px; }
+      }
+      @media (min-width: 1100px) {
+        .stock-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          margin-inline: calc((100% - min(1240px, 100vw - 48px)) / 2);
+        }
+      }
+
       .faq details { border-top: 1px solid var(--line); }
       .faq details:last-child { border-bottom: 1px solid var(--line); }
       .faq summary {
