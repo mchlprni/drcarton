@@ -1,0 +1,4 @@
+exclude:
+  - CLAUDE.md
+  - README.md
+  - _tools
