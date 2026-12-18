@@ -1,0 +1,111 @@
+name: Validate SEO & IndexNow
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate build script, HTML, JSON-LD, links, sitemap, AI feeds
+        run: |
+          python3 _tools/build-pages.py
+          python3 - <<'EOF'
+          import os, re, json, xml.etree.ElementTree as ET, html as htmllib
+
+          SITE = "https://drcarton.ch"
+          errors = []
+
+          sm_root = ET.fromstring(open("sitemap.xml", encoding="utf-8").read())
+          ns = {
+              "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+              "image": "http://www.google.com/schemas/sitemap-image/1.1",
+          }
+          sm_urls = [el.text for el in sm_root.findall("sm:url/sm:loc", ns)]
+          for im in [el.text for el in sm_root.findall(".//image:loc", ns)]:
+              if not os.path.exists(im.replace(SITE + "/", "")):
+                  errors.append(f"Missing sitemap image: {im}")
+
+          lots = json.load(open("data/lots.json", encoding="utf-8"))["lots"]
+          stock = json.load(open("stock.json", encoding="utf-8"))["lots"]
+          assert len(lots) == len(stock), "data/lots.json and stock.json out of sync"
+
+          llms = open("llms.txt", encoding="utf-8").read()
+          llms_full = open("llms-full.txt", encoding="utf-8").read()
+          for u in sm_urls:
+              if u not in llms: errors.append(f"Missing in llms.txt: {u}")
+              if u not in llms_full: errors.append(f"Missing in llms-full.txt: {u}")
+
+          html_files = sorted(
+              os.path.relpath(os.path.join(dp, f), ".")
+              for dp, _, fs in os.walk(".")
+              if "/.git" not in dp and "/_tools" not in dp and "/.github" not in dp
+              for f in fs if f.endswith(".html")
+          )
+          page_urls, hreflang_map = set(), {}
+          for hf in html_files:
+              raw = open(hf, encoding="utf-8").read()
+              body = re.sub(r"<script.*?</script>", "", raw, flags=re.S)
+              if re.findall(r">([^<]*\bTBD\b[^<]*)<", body):
+                  errors.append(f"[{hf}] visible TBD string found")
+              if hf == "404.html":
+                  continue
+              u = SITE + "/" + ("" if hf == "index.html" else hf.replace("/index.html", "/"))
+              page_urls.add(u)
+              hls = re.findall(r'<link[^>]*rel=["\']alternate["\'][^>]*hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)["\']', raw, re.I)
+              if hls: hreflang_map[u] = dict(hls)
+              seen_ids = set()
+              for ld in re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', raw, re.S | re.I):
+                  for node in json.loads(ld).get("@graph", []):
+                      nid = node.get("@id")
+                      if nid:
+                          if nid in seen_ids: errors.append(f"[{hf}] duplicate @id {nid}")
+                          seen_ids.add(nid)
+              for h in re.findall(r'<a[^>]*href=["\'](/[^"\'#?]*)', body):
+                  if h == "/": continue
+                  p = h.lstrip("/")
+                  if os.path.isdir(p):
+                      if not os.path.exists(os.path.join(p, "index.html")): errors.append(f"[{hf}] broken link {h}")
+                  elif not os.path.exists(p): errors.append(f"[{hf}] broken link {h}")
+              for im in re.findall(r'<img[^>]*src=["\'](/[^"\']*)', body):
+                  if not os.path.exists(im.lstrip("/")): errors.append(f"[{hf}] broken img {im}")
+
+          if page_urls != set(sm_urls):
+              errors.append(f"Sitemap mismatch: {page_urls ^ set(sm_urls)}")
+          for u, hl in hreflang_map.items():
+              for lang, target in hl.items():
+                  if lang != "x-default" and (target not in hreflang_map or u not in hreflang_map[target].values()):
+                      errors.append(f"Broken hreflang: {u} -> {lang}:{target}")
+
+          if errors:
+              raise SystemExit("\n".join(errors))
+          print(f"OK: {len(html_files)} HTML, {len(sm_urls)} sitemap URLs, {len(stock)} lots")
+          EOF
+
+      - name: Ping IndexNow on main
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          python3 - <<'EOF'
+          import json, urllib.request, xml.etree.ElementTree as ET
+          sm = ET.fromstring(open("sitemap.xml", encoding="utf-8").read())
+          urls = [el.text for el in sm.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          payload = json.dumps({
+              "host": "drcarton.ch",
+              "key": "671a451acd62886c24487c849f70c777",
+              "keyLocation": "https://drcarton.ch/671a451acd62886c24487c849f70c777.txt",
+              "urlList": urls,
+          }).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type": "application/json"})
+          with urllib.request.urlopen(req, timeout=15) as r:
+              print("IndexNow status:", r.status)
+          EOF

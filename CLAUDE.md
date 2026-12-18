@@ -1,33 +1,24 @@
 # drcarton.ch
 
-Static site on GitHub Pages (custom domain via `CNAME`). Merging to `main` = live in ~1 min.
+Static site on GitHub Pages (`CNAME` + `https_enforced: true`). Merging to `main` = live in ~1 min.
 
-## Home page and languages
-- `index.html` is the German home page **and the source** for the other languages.
-- `/en/`, `/fr/`, `/it/`, `/rm/` are generated from it: after any change to `index.html`, run
-  `node _tools/build-langs.js` (Playwright) and commit all five files.
-  The script renders each language with the page's own `applyLang` tables (`T`, `ST` in the inline script),
-  writes the SEO head between `<!-- seo:start -->` / `<!-- seo:end -->` (title, description, canonical,
-  hreflang, Open Graph, Twitter cards, alternate links to `stock.json`/`llms.txt`/`llms-full.txt`, and
-  JSON-LD with full Organization, WebSite, WebPage with speakable, Service, FAQPage, and stock lots as
-  Products/Offers with `priceValidUntil`, `priceSpecification`, `shippingDetails` and `additionalProperty`),
-  and is idempotent. Titles/descriptions per language live in `LANGS` in the script.
-- Language switcher navigates between those URLs and remembers the choice (`localStorage dc-lang`).
-  Only `/` sends a visitor to their language (old `#en` links, saved choice, browser language); crawlers stay on `/`.
-- Images live in `img/` as webp (no base64 in HTML). Stock lot photos: `img/lotN.webp`, max ~800px wide.
+## Single Source of Truth (`data/lots.json` + `python3 _tools/build-pages.py`)
+- Edit inventory, prices, dimensions, quantities, or locations in **`data/lots.json`**.
+- Run **`python3 _tools/build-pages.py`** (zero external dependencies, Python 3 stdlib only — Playwright/Chromium is **no longer required**!).
+- It writes in one linear pass:
+  - `bestand/` (hub with `OfferCatalog` + `AggregateOffer` + `DataFeed`) and one page per lot (`bestand/karton-LxBxH-place/`)
+  - `karton-preise-schweiz/`, `kartons-pro-palette/`, `kartons-lieferung-schweiz/`, `ueber-uns/`
+  - Stock tables (`<tbody>`) on all 9 landing pages that list live inventory
+  - `stock.json` (v2.0 feed), `sitemap.xml` (hreflang clusters + `<image:image>`), `llms.txt`, `llms-full.txt`
+  - Footer links on every page
+- If a lot is removed from `data/lots.json`, delete the stale folder it prints and re-run `build-pages.py`.
 
-## Other pages
-- Landing pages in `<slug>/index.html` (DE, plus EN/FR/IT ones that form an hreflang cluster with
-  `gebrauchte-kartons-kaufen-zuerich`). Their stock tables link directly to `/bestand/karton-.../` lot pages:
-  update them when the stock changes.
-- Share image: `og-image.png` (1200×630).
-- IndexNow key file: the 32-hex `.txt` file at the root (used to ping Bing/Yandex after deploys).
+## Homepages (`index.html`, `/en/`, `/fr/`, `/it/`, `/rm/`)
+- Each language URL is pre-rendered static HTML with its own full JSON-LD graph (`Organization`, `WebSite`, `WebPage` with `speakable`, `Service`, `ItemList`/`Product`/`Offer` with `priceValidUntil` + `priceSpecification` + `shippingDetails`, `FAQPage`).
+- Shared `<symbol>` / `<pattern>` SVG sprite (`data/watermark.svg` + repeated icons) uses `width="0" height="0" style="position:absolute;overflow:hidden"` (never `hidden`!) so patterns render reliably across Safari, Chrome, and Firefox.
+- Interactive JS is slimmed to **~4 KB per page** (multi-lot inquiry cart, have/need WhatsApp+email pre-fill, keyboard-accessible language switcher). Zero 5-language dictionaries shipped to browsers.
+- HTTPS is enforced at the GitHub Pages edge (`https_enforced: true`) — no inline HTTP→HTTPS `<script>` redirects needed.
 
-## Stock pages, guides, feeds & AI index (`python3 _tools/build-pages.py`)
-- Run after `build-langs.js` whenever the stock (`LOTDATA` in `index.html`) or a guide changes; then run
-  `build-langs.js` once more so the home footer/Product URLs match. Both scripts are idempotent.
-- Writes `bestand/` (hub with `OfferCatalog` + `AggregateOffer` + `DataFeed` + one page per lot, slug
-  `karton-LxBxH-place`), the guides `karton-preise-schweiz/`, `kartons-pro-palette/`,
-  `kartons-lieferung-schweiz/`, `ueber-uns/`, `stock.json` (v2.0 machine-readable feed), `sitemap.xml`
-  (with hreflang clusters and `<image:image>` tags), `llms.txt`, `llms-full.txt`, and footer links on
-  every page. It prints lot pages that are no longer in `LOTDATA`: delete those folders and rebuild.
+## CI & IndexNow
+- `.github/workflows/ci-validate.yml` runs on every PR/push: rebuilds via `build-pages.py`, validates JSON-LD/links/hreflang/`llms.txt`/`llms-full.txt`, and pings IndexNow automatically on `main`.
+- `_config.yml` excludes `CLAUDE.md`, `README.md`, `_tools`, and `data` from public GitHub Pages output (`stock.json` is the public JSON feed).

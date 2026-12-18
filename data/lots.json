@@ -1,0 +1,137 @@
+{
+  "currency": "CHF",
+  "lots": [
+    {
+      "n": 1,
+      "dims": [
+        600,
+        400,
+        300
+      ],
+      "qty": 280,
+      "approx": false,
+      "per": 2.85,
+      "total": 798,
+      "place": "Dietikon",
+      "canton": "ZH",
+      "double": true,
+      "pallets": null,
+      "img": "/img/lot1.webp",
+      "w": 403,
+      "h": 403,
+      "new_ref": 4.75,
+      "alt_de": "280 neue Doppelwelle-Restposten-Kartons 600 × 400 × 300 mm in Dietikon ZH, flach auf Palette",
+      "alt_en": "280 new double-wall surplus cartons 600x400x300 mm in Dietikon near Zurich, flat-packed on a pallet"
+    },
+    {
+      "n": 2,
+      "dims": [
+        370,
+        240,
+        200
+      ],
+      "qty": 640,
+      "approx": true,
+      "per": 1.45,
+      "total": 928,
+      "place": "Krinau",
+      "canton": "SG",
+      "double": true,
+      "pallets": null,
+      "img": "/img/lot2.webp",
+      "w": 640,
+      "h": 480,
+      "new_ref": null,
+      "alt_de": "Ca. 640 neue Doppelwelle-Restposten-Kartons 370 × 240 × 200 mm in Krinau SG, flach auf Palette",
+      "alt_en": "Approx. 640 new double-wall surplus cartons 370x240x200 mm in Krinau, flat-packed on a pallet"
+    },
+    {
+      "n": 3,
+      "dims": [
+        252,
+        248,
+        78
+      ],
+      "qty": 2000,
+      "approx": false,
+      "per": 0.66,
+      "total": 1320,
+      "place": "Unterengstringen",
+      "canton": "ZH",
+      "double": false,
+      "pallets": null,
+      "img": "/img/lot3.webp",
+      "w": 514,
+      "h": 1200,
+      "new_ref": null,
+      "alt_de": "2'000 neue Restposten-Kartons 252 × 248 × 78 mm in Unterengstringen ZH",
+      "alt_en": "2000 new surplus cartons 252x248x78 mm in Unterengstringen near Zurich"
+    },
+    {
+      "n": 4,
+      "dims": [
+        585,
+        385,
+        120
+      ],
+      "qty": 2250,
+      "approx": false,
+      "per": 1.2,
+      "total": 2700,
+      "place": "Wangen ZH",
+      "canton": "ZH",
+      "double": false,
+      "pallets": 5,
+      "img": "/img/lot4.webp",
+      "w": 640,
+      "h": 854,
+      "new_ref": null,
+      "alt_de": "2'250 neue Restposten-Kartons 585 × 385 × 120 mm in Wangen ZH, auf 5 Paletten",
+      "alt_en": "2250 new surplus cartons 585x385x120 mm in Wangen ZH, five pallets"
+    },
+    {
+      "n": 5,
+      "dims": [
+        390,
+        290,
+        130
+      ],
+      "qty": 660,
+      "approx": false,
+      "per": 0.77,
+      "total": 508,
+      "place": "Wangen ZH",
+      "canton": "ZH",
+      "double": false,
+      "pallets": null,
+      "img": "/img/lot5.webp",
+      "w": 640,
+      "h": 564,
+      "new_ref": null,
+      "alt_de": "660 neue Restposten-Kartons 390 × 290 × 130 mm in Wangen ZH",
+      "alt_en": "660 new surplus cartons 390x290x130 mm in Wangen ZH"
+    },
+    {
+      "n": 6,
+      "dims": [
+        240,
+        180,
+        140
+      ],
+      "qty": 2000,
+      "approx": false,
+      "per": 0.8,
+      "total": 1600,
+      "place": "Ossingen",
+      "canton": "ZH",
+      "double": false,
+      "pallets": null,
+      "img": "/img/lot6.webp",
+      "w": 577,
+      "h": 768,
+      "new_ref": null,
+      "alt_de": "2'000 neue Restposten-Kartons 240 × 180 × 140 mm in Ossingen ZH, auf Palette",
+      "alt_en": "2000 new surplus cartons 240x180x140 mm in Ossingen on a pallet"
+    }
+  ]
+}

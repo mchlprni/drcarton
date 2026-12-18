@@ -117,29 +117,27 @@ def trim_meta(text, limit=158):
     return cut + "…"
 
 
-# ---------- stock from index.html ----------
-src = read("index.html")
-block = re.search(r"var LOTDATA = \[(.*?)\];", src, re.S).group(1)
-alts = re.findall(r'<img class="lot-photo" src="(/img/lot\d+\.webp)" alt="([^"]*)" width="(\d+)" height="(\d+)"', src)
-WMS = re.findall(r'<svg class="lot-watermark".*?</svg>', src, re.S)
+# ---------- stock from data/lots.json (single source of truth) ----------
+LOTS_RAW = json.loads(read("data/lots.json"))["lots"]
+WM_DEFS = read("data/watermark.svg").strip()
+WM_SVG = f'<svg class="lot-watermark" aria-hidden="true">{WM_DEFS}<rect width="100%" height="100%" fill="url(#wm-shared)"/></svg>'
 LOTS = []
-for line in re.findall(r"\{[^{}]*\}", block):
-    g = lambda k: (re.search(k + r':\s*"([^"]*)"', line) or [None, None])[1]
-    n = int(re.search(r"n:\s*(\d+)", line).group(1))
-    dims = [int(x) for x in re.search(r"dims:\s*\[([^\]]*)\]", line).group(1).split(",")]
-    qty_txt = g("qty")
-    qty = int(re.sub(r"\D", "", qty_txt))
-    per = float(g("per"))
-    total = float(re.sub(r"[^0-9.]", "", g("total")))
-    place, canton = PLACES.get(g("place"), (g("place"), "ZH"))
-    img, alt, w, h = alts[n - 1]
-    double = g("type") == "double"
+for r in LOTS_RAW:
+    n = r["n"]
+    dims = r["dims"]
+    qty = r["qty"]
+    approx = bool(r.get("approx"))
+    per = float(r["per"])
+    total = float(r["total"])
+    place = r["place"]
+    canton = r["canton"]
+    double = bool(r.get("double"))
+    pallets = r.get("pallets")
+    ref = r.get("new_ref")
     size = f"{dims[0]} × {dims[1]} × {dims[2]} mm"
     slug = f"karton-{dims[0]}x{dims[1]}x{dims[2]}-{re.sub(r'[^a-z]+', '-', place.lower()).strip('-')}"
     where = place if place.endswith(" " + canton) else f"{place} {canton}"
-    pallets = 5 if re.search(r"pallets:\s*true", line) else None
     vol = round(dims[0] * dims[1] * dims[2] / 1e6, 1)
-    ref = NEW_PRICE_REF.get(tuple(dims))
     savings_pct = round((1 - per / ref) * 100) if ref else None
     fit = (
         "grosse, schwere oder stapelbelastete Sendungen, Umzüge und Export"
@@ -150,10 +148,6 @@ for line in re.findall(r"\{[^{}]*\}", block):
             else "Versand mittlerer Pakete, Kleinteile und E-Commerce"
         )
     )
-    de_alt = (
-        f"{'Ca. ' if qty_txt.startswith('~') else ''}{num(qty)} neue{' Doppelwelle-' if double else ' '}Restposten-Kartons "
-        f"{size} in {where}{f', auf {pallets} Paletten' if pallets else ', flach auf Palette'}"
-    )
     LOTS.append(
         dict(
             n=n,
@@ -161,16 +155,16 @@ for line in re.findall(r"\{[^{}]*\}", block):
             dims=dims,
             size=size,
             qty=qty,
-            approx=qty_txt.startswith("~"),
+            approx=approx,
             per=per,
             total=total,
             place=place,
             canton=canton,
-            img=img,
-            alt=de_alt,
-            src_alt=alt,
-            w=int(w),
-            h=int(h),
+            img=r["img"],
+            alt=r["alt_de"],
+            src_alt=r.get("alt_en", r["alt_de"]),
+            w=int(r["w"]),
+            h=int(r["h"]),
             double=double,
             pallets=pallets,
             vol=vol,
@@ -290,7 +284,6 @@ def page(path, title, desc, h1, body, graph, og_type="website", crumbs=None):
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("<", "\\u003c")
     msg = "Hallo Dr Carton, ich brauche Kartons. Mass/Menge: … Liefer-PLZ: …"
     return f"""<!doctype html><html lang="de-CH"><head><meta charset="utf-8">
-<script>if(location.protocol==="http:"&&location.hostname==="drcarton.ch")location.replace("https://drcarton.ch"+location.pathname+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Dr Carton"><link rel="canonical" href="{url}">
@@ -367,7 +360,7 @@ for l in LOTS:
     body = (
         f'<p class="lead">{"Ca. " if l["approx"] else ""}{num(l["qty"])} neue Kartons im Mass {l["size"]}{", doppelwellig" if l["double"] else ""}, Standort {esc(l["where"])}. '
         f'Preis: <strong>{chf(l["per"])} pro Stück</strong> exkl. MwSt., {chf0(l["total"])} für den ganzen Posten.</p>'
-        f'<figure class="lotfig"><img class="lotimg" src="{l["img"]}" alt="{esc(l["alt"])}" width="{l["w"]}" height="{l["h"]}">{WMS[l["n"] - 1] if len(WMS) >= l["n"] else ""}</figure>'
+        f'<figure class="lotfig"><img class="lotimg" src="{l["img"]}" alt="{esc(l["alt"])}" width="{l["w"]}" height="{l["h"]}">{WM_SVG}</figure>'
         f'<div class="cta"><a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Diesen Posten anfragen</a></div>'
         f'<h2>Daten zum Posten</h2><div class="tablewrap"><table class="facts"><tbody>'
         f'<tr><td>Mass (L × B × H)</td><td>{l["size"]}</td></tr><tr><td>Volumen</td><td>ca. {l["vol"]:.1f} Liter</td></tr>'
@@ -726,6 +719,37 @@ stock_feed = {
     ],
 }
 write("stock.json", json.dumps(stock_feed, ensure_ascii=False, indent=2) + "\n")
+
+# ---------- auto-sync stock tables on all landing pages from data/lots.json ----------
+def landing_tbody(approx_pfx, with_cond=False):
+    rows = []
+    for l in LOTS:
+        q = (approx_pfx if l["approx"] else "") + num(l["qty"])
+        dim_cell = f'<a href="/bestand/{l["slug"]}/">{l["size"]}</a>'
+        if with_cond:
+            cond = "neu, Doppelwelle" if l["double"] else "neu"
+            rows.append(f"<tr><td>{q}</td><td>{dim_cell}</td><td>{cond}</td><td>{esc(l['place'])}</td><td>{chf(l['per'])}</td><td>{chf0(l['total'])}</td></tr>")
+        else:
+            rows.append(f"<tr><td>{q}</td><td>{dim_cell}</td><td>{esc(l['place'])}</td><td>{chf(l['per'])}</td><td>{chf0(l['total'])}</td></tr>")
+    return "".join(rows)
+
+LANDING_TABLES = {
+    "gebrauchte-kartons-kaufen-zuerich/index.html": ("ca. ", True),
+    "versandkartons-gebraucht-schweiz/index.html": ("ca. ", True),
+    "fragen/index.html": ("ca. ", False),
+    "kartons-entsorgen-alternative/index.html": ("ca. ", False),
+    "kartons-zuerich-umgebung/index.html": ("ca. ", False),
+    "versandkartons-ecommerce/index.html": ("ca. ", False),
+    "used-cardboard-boxes-zurich/index.html": ("~", False),
+    "cartons-usages-zurich/index.html": ("env. ", False),
+    "scatole-usate-zurigo/index.html": ("ca. ", False),
+}
+for rel, (apx, wc) in LANDING_TABLES.items():
+    lp = os.path.join(ROOT, rel)
+    ls = open(lp, encoding="utf-8").read()
+    new_ls, n_rep = re.subn(r"<tbody>.*?</tbody>", f"<tbody>{landing_tbody(apx, wc)}</tbody>", ls, count=1, flags=re.S)
+    assert n_rep == 1, f"Missing stock table tbody in {rel}"
+    open(lp, "w", encoding="utf-8").write(new_ls)
 
 # ---------- footer links on every page ----------
 for dirpath, _, files in os.walk(ROOT):
