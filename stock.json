@@ -1,0 +1,108 @@
+{
+  "seller": "Dr Carton",
+  "url": "https://drcarton.ch/bestand/",
+  "updated": "2026-12-18",
+  "currency": "CHF",
+  "prices": "per piece, excl. VAT, excl. delivery",
+  "delivery": {
+    "area": "Switzerland",
+    "lead_time_working_days": "5-10",
+    "cost": "by postcode, pallets and tail-lift, confirmed before ordering"
+  },
+  "contact": {
+    "email": "info@drcarton.ch",
+    "whatsapp": "+41783463637"
+  },
+  "lots": [
+    {
+      "id": "DC-LOT-1",
+      "url": "https://drcarton.ch/bestand/karton-600x400x300-dietikon/",
+      "length_mm": 600,
+      "width_mm": 400,
+      "height_mm": 300,
+      "condition": "new (surplus)",
+      "double_wall": true,
+      "quantity": 280,
+      "quantity_approx": false,
+      "price_per_piece": 2.85,
+      "price_lot": 798.0,
+      "location": "Dietikon ZH",
+      "image": "https://drcarton.ch/img/lot1.webp"
+    },
+    {
+      "id": "DC-LOT-2",
+      "url": "https://drcarton.ch/bestand/karton-370x240x200-krinau/",
+      "length_mm": 370,
+      "width_mm": 240,
+      "height_mm": 200,
+      "condition": "new (surplus)",
+      "double_wall": true,
+      "quantity": 640,
+      "quantity_approx": true,
+      "price_per_piece": 1.45,
+      "price_lot": 928.0,
+      "location": "Krinau SG",
+      "image": "https://drcarton.ch/img/lot2.webp"
+    },
+    {
+      "id": "DC-LOT-3",
+      "url": "https://drcarton.ch/bestand/karton-252x248x78-unterengstringen/",
+      "length_mm": 252,
+      "width_mm": 248,
+      "height_mm": 78,
+      "condition": "new (surplus)",
+      "double_wall": false,
+      "quantity": 2000,
+      "quantity_approx": false,
+      "price_per_piece": 0.66,
+      "price_lot": 1320.0,
+      "location": "Unterengstringen ZH",
+      "image": "https://drcarton.ch/img/lot3.webp"
+    },
+    {
+      "id": "DC-LOT-4",
+      "url": "https://drcarton.ch/bestand/karton-585x385x120-wangen-zh/",
+      "length_mm": 585,
+      "width_mm": 385,
+      "height_mm": 120,
+      "condition": "new (surplus)",
+      "double_wall": false,
+      "quantity": 2250,
+      "quantity_approx": false,
+      "price_per_piece": 1.2,
+      "price_lot": 2700.0,
+      "location": "Wangen ZH",
+      "image": "https://drcarton.ch/img/lot4.webp"
+    },
+    {
+      "id": "DC-LOT-5",
+      "url": "https://drcarton.ch/bestand/karton-390x290x130-wangen-zh/",
+      "length_mm": 390,
+      "width_mm": 290,
+      "height_mm": 130,
+      "condition": "new (surplus)",
+      "double_wall": false,
+      "quantity": 660,
+      "quantity_approx": false,
+      "price_per_piece": 0.77,
+      "price_lot": 508.0,
+      "location": "Wangen ZH",
+      "image": "https://drcarton.ch/img/lot5.webp"
+    },
+    {
+      "id": "DC-LOT-6",
+      "url": "https://drcarton.ch/bestand/karton-240x180x140-ossingen/",
+      "length_mm": 240,
+      "width_mm": 180,
+      "height_mm": 140,
+      "condition": "new (surplus)",
+      "double_wall": false,
+      "quantity": 2000,
+      "quantity_approx": false,
+      "price_per_piece": 0.8,
+      "price_lot": 1600.0,
+      "location": "Ossingen ZH",
+      "image": "https://drcarton.ch/img/lot6.webp"
+    }
+  ]
+}

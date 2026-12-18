@@ -41,3 +41,5 @@
 - Prices excl. VAT, roughly 30–50% below like-for-like Swiss new price.
 - Selling surplus: send size, pallet count, location, photo; price agreed before parties are named; paid instead of disposal costs.
 - Contact: info@drcarton.ch, WhatsApp +41 78 346 36 37, https://drcarton.ch/
+
+Stock pages: https://drcarton.ch/bestand/ (one page per lot). JSON feed: https://drcarton.ch/stock.json. Guides: https://drcarton.ch/karton-preise-schweiz/, https://drcarton.ch/kartons-pro-palette/, https://drcarton.ch/kartons-lieferung-schweiz/. About: https://drcarton.ch/ueber-uns/

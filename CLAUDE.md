@@ -19,3 +19,11 @@ Static site on GitHub Pages (custom domain via `CNAME`). Merging to `main` = liv
   `gebrauchte-kartons-kaufen-zuerich`). Their stock tables are hand-written: update them when the stock changes.
 - Add every public page to `sitemap.xml` and `llms.txt`. Share image: `og-image.png` (1200×630).
 - IndexNow key file: the 32-hex `.txt` file at the root (used to ping Bing/Yandex after deploys).
+
+## Stock pages, guides, feed (`python3 _tools/build-pages.py`)
+- Run after `build-langs.js` whenever the stock (LOTDATA in `index.html`) or a guide changes; then run
+  `build-langs.js` once more so the home footer/Product URLs match. Both scripts are idempotent.
+- Writes `bestand/` (hub + one page per lot, slug `karton-LxBxH-place`), the guides `karton-preise-schweiz/`,
+  `kartons-pro-palette/`, `kartons-lieferung-schweiz/`, `ueber-uns/`, `stock.json`, the stock section of
+  `llms.txt`, sitemap entries and footer links on every page. It prints lot pages that are no longer in
+  LOTDATA: delete those folders and their sitemap lines when a lot is sold.

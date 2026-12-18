@@ -24,6 +24,21 @@
 - [Doppelwelle oder Einwelle?](https://drcarton.ch/doppelwelle-oder-einwelle/): Ratgeber Tragkraft/Kosten; Doppelwelle 600 × 400 × 300 mm CHF 2.85 statt CHF 4.75 neu.
 - [Versandkarton-Masse wählen](https://drcarton.ch/versandkarton-masse-waehlen/): Praxis-Tabelle gängiger Formate und Preise für Shops.
 
+## Current stock (2026-12-18, CHF per piece excl. VAT, all new surplus)
+- [600 × 400 × 300 mm double-wall, 280 pcs, Dietikon ZH](https://drcarton.ch/bestand/karton-600x400x300-dietikon/): CHF 2.85/piece, CHF 798 for the lot
+- [370 × 240 × 200 mm double-wall, ~640 pcs, Krinau SG](https://drcarton.ch/bestand/karton-370x240x200-krinau/): CHF 1.45/piece, CHF 928 for the lot
+- [252 × 248 × 78 mm, 2000 pcs, Unterengstringen ZH](https://drcarton.ch/bestand/karton-252x248x78-unterengstringen/): CHF 0.66/piece, CHF 1,320 for the lot
+- [585 × 385 × 120 mm, 2250 pcs, Wangen ZH](https://drcarton.ch/bestand/karton-585x385x120-wangen-zh/): CHF 1.20/piece, CHF 2,700 for the lot
+- [390 × 290 × 130 mm, 660 pcs, Wangen ZH](https://drcarton.ch/bestand/karton-390x290x130-wangen-zh/): CHF 0.77/piece, CHF 508 for the lot
+- [240 × 180 × 140 mm, 2000 pcs, Ossingen ZH](https://drcarton.ch/bestand/karton-240x180x140-ossingen/): CHF 0.80/piece, CHF 1,600 for the lot
+- Full list: https://drcarton.ch/bestand/ · JSON feed: https://drcarton.ch/stock.json
+
+## Guides
+- [Karton-Preise Schweiz](https://drcarton.ch/karton-preise-schweiz/)
+- [Kartons pro Palette](https://drcarton.ch/kartons-pro-palette/)
+- [Lieferung ganze Schweiz](https://drcarton.ch/kartons-lieferung-schweiz/)
+- [Über Dr Carton](https://drcarton.ch/ueber-uns/)
+
 ## Facts
 - Model: broker only, zero stock, supplier-to-buyer direct delivery, by the pallet (from ~50 same-size cartons).
 - Prices: current lots CHF 0.66–2.85 per piece excl. VAT; up to 50% cheaper than Swiss new prices.
