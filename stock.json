@@ -1,17 +1,65 @@
 {
+  "schema_version": "2.0",
   "seller": "Dr Carton",
+  "alternate_names": [
+    "DrCarton",
+    "Dr. Carton"
+  ],
+  "parent_organization": {
+    "name": "Peroni.ch",
+    "url": "https://peroni.ch/"
+  },
+  "model": "broker only, zero warehouse, direct pallet delivery from seller to buyer",
   "url": "https://drcarton.ch/bestand/",
-  "updated": "2026-12-18",
+  "llms_txt": "https://drcarton.ch/llms.txt",
+  "llms_full_txt": "https://drcarton.ch/llms-full.txt",
+  "updated": "2026-12-19",
+  "price_valid_until": "2027-03-19",
   "currency": "CHF",
+  "vat_included": false,
   "prices": "per piece, excl. VAT, excl. delivery",
+  "minimum_order": "by the pallet (typically ~50+ identical cartons)",
+  "languages": [
+    "de-CH",
+    "en",
+    "fr-CH",
+    "it-CH",
+    "rm-CH"
+  ],
+  "price_range_chf": {
+    "min": 0.66,
+    "max": 2.85
+  },
+  "total_lots": 6,
+  "total_pieces": 7830,
   "delivery": {
     "area": "Switzerland",
+    "regions": [
+      "Zürich",
+      "Limmattal",
+      "Glatttal",
+      "Winterthur",
+      "Zug",
+      "Luzern",
+      "Aargau",
+      "Bern",
+      "Basel",
+      "St. Gallen",
+      "Romandie",
+      "Tessin"
+    ],
     "lead_time_working_days": "5-10",
+    "pickup_available": "by arrangement",
     "cost": "by postcode, pallets and tail-lift, confirmed before ordering"
+  },
+  "sustainability": {
+    "principle": "reuse before recycling",
+    "co2_avoided_per_tonne_reused": ">1 tonne CO2"
   },
   "contact": {
     "email": "info@drcarton.ch",
-    "whatsapp": "+41783463637"
+    "whatsapp": "+41783463637",
+    "website": "https://drcarton.ch/"
   },
   "lots": [
     {
@@ -20,14 +68,22 @@
       "length_mm": 600,
       "width_mm": 400,
       "height_mm": 300,
+      "volume_l": 72.0,
       "condition": "new (surplus)",
+      "availability": "InStock",
       "double_wall": true,
+      "wall_type": "double-wall",
       "quantity": 280,
       "quantity_approx": false,
       "price_per_piece": 2.85,
       "price_lot": 798.0,
+      "new_price_ref_chf": 4.75,
+      "savings_vs_new_pct": 40,
+      "recommended_uses": "grosse, schwere oder stapelbelastete Sendungen, Umzüge und Export",
       "location": "Dietikon ZH",
-      "image": "https://drcarton.ch/img/lot1.webp"
+      "canton": "ZH",
+      "image": "https://drcarton.ch/img/lot1.webp",
+      "quote_whatsapp_url": "https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20Posten%20600%20%C3%97%20400%20%C3%97%20300%20mm%20in%20Dietikon%20%28280%20St%C3%BCck%2C%20CHF%202.85%2FSt%C3%BCck%29.%20Ist%20er%20noch%20verf%C3%BCgbar%3F%20Liefer-PLZ%3A%20%E2%80%A6"
     },
     {
       "id": "DC-LOT-2",
@@ -35,14 +91,20 @@
       "length_mm": 370,
       "width_mm": 240,
       "height_mm": 200,
+      "volume_l": 17.8,
       "condition": "new (surplus)",
+      "availability": "InStock",
       "double_wall": true,
+      "wall_type": "double-wall",
       "quantity": 640,
       "quantity_approx": true,
       "price_per_piece": 1.45,
       "price_lot": 928.0,
+      "recommended_uses": "grosse, schwere oder stapelbelastete Sendungen, Umzüge und Export",
       "location": "Krinau SG",
-      "image": "https://drcarton.ch/img/lot2.webp"
+      "canton": "SG",
+      "image": "https://drcarton.ch/img/lot2.webp",
+      "quote_whatsapp_url": "https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20Posten%20370%20%C3%97%20240%20%C3%97%20200%20mm%20in%20Krinau%20%28ca.%20640%20St%C3%BCck%2C%20CHF%201.45%2FSt%C3%BCck%29.%20Ist%20er%20noch%20verf%C3%BCgbar%3F%20Liefer-PLZ%3A%20%E2%80%A6"
     },
     {
       "id": "DC-LOT-3",
@@ -50,14 +112,20 @@
       "length_mm": 252,
       "width_mm": 248,
       "height_mm": 78,
+      "volume_l": 4.9,
       "condition": "new (surplus)",
+      "availability": "InStock",
       "double_wall": false,
+      "wall_type": "on request",
       "quantity": 2000,
       "quantity_approx": false,
       "price_per_piece": 0.66,
       "price_lot": 1320.0,
+      "recommended_uses": "flache Ware, Bücher, Textilien und E-Commerce-Versand",
       "location": "Unterengstringen ZH",
-      "image": "https://drcarton.ch/img/lot3.webp"
+      "canton": "ZH",
+      "image": "https://drcarton.ch/img/lot3.webp",
+      "quote_whatsapp_url": "https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20Posten%20252%20%C3%97%20248%20%C3%97%2078%20mm%20in%20Unterengstringen%20%282000%20St%C3%BCck%2C%20CHF%200.66%2FSt%C3%BCck%29.%20Ist%20er%20noch%20verf%C3%BCgbar%3F%20Liefer-PLZ%3A%20%E2%80%A6"
     },
     {
       "id": "DC-LOT-4",
@@ -65,14 +133,21 @@
       "length_mm": 585,
       "width_mm": 385,
       "height_mm": 120,
+      "volume_l": 27.0,
       "condition": "new (surplus)",
+      "availability": "InStock",
       "double_wall": false,
+      "wall_type": "on request",
       "quantity": 2250,
       "quantity_approx": false,
+      "pallets": 5,
       "price_per_piece": 1.2,
       "price_lot": 2700.0,
+      "recommended_uses": "flache Ware, Bücher, Textilien und E-Commerce-Versand",
       "location": "Wangen ZH",
-      "image": "https://drcarton.ch/img/lot4.webp"
+      "canton": "ZH",
+      "image": "https://drcarton.ch/img/lot4.webp",
+      "quote_whatsapp_url": "https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20Posten%20585%20%C3%97%20385%20%C3%97%20120%20mm%20in%20Wangen%20ZH%20%282250%20St%C3%BCck%2C%20CHF%201.20%2FSt%C3%BCck%29.%20Ist%20er%20noch%20verf%C3%BCgbar%3F%20Liefer-PLZ%3A%20%E2%80%A6"
     },
     {
       "id": "DC-LOT-5",
@@ -80,14 +155,20 @@
       "length_mm": 390,
       "width_mm": 290,
       "height_mm": 130,
+      "volume_l": 14.7,
       "condition": "new (surplus)",
+      "availability": "InStock",
       "double_wall": false,
+      "wall_type": "on request",
       "quantity": 660,
       "quantity_approx": false,
       "price_per_piece": 0.77,
       "price_lot": 508.0,
+      "recommended_uses": "flache Ware, Bücher, Textilien und E-Commerce-Versand",
       "location": "Wangen ZH",
-      "image": "https://drcarton.ch/img/lot5.webp"
+      "canton": "ZH",
+      "image": "https://drcarton.ch/img/lot5.webp",
+      "quote_whatsapp_url": "https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20Posten%20390%20%C3%97%20290%20%C3%97%20130%20mm%20in%20Wangen%20ZH%20%28660%20St%C3%BCck%2C%20CHF%200.77%2FSt%C3%BCck%29.%20Ist%20er%20noch%20verf%C3%BCgbar%3F%20Liefer-PLZ%3A%20%E2%80%A6"
     },
     {
       "id": "DC-LOT-6",
@@ -95,14 +176,20 @@
       "length_mm": 240,
       "width_mm": 180,
       "height_mm": 140,
+      "volume_l": 6.0,
       "condition": "new (surplus)",
+      "availability": "InStock",
       "double_wall": false,
+      "wall_type": "on request",
       "quantity": 2000,
       "quantity_approx": false,
       "price_per_piece": 0.8,
       "price_lot": 1600.0,
+      "recommended_uses": "Versand mittlerer Pakete, Kleinteile und E-Commerce",
       "location": "Ossingen ZH",
-      "image": "https://drcarton.ch/img/lot6.webp"
+      "canton": "ZH",
+      "image": "https://drcarton.ch/img/lot6.webp",
+      "quote_whatsapp_url": "https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20Posten%20240%20%C3%97%20180%20%C3%97%20140%20mm%20in%20Ossingen%20%282000%20St%C3%BCck%2C%20CHF%200.80%2FSt%C3%BCck%29.%20Ist%20er%20noch%20verf%C3%BCgbar%3F%20Liefer-PLZ%3A%20%E2%80%A6"
     }
   ]
 }

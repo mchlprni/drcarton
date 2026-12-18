@@ -1,45 +1,90 @@
-# Dr Carton
+# Dr Carton — Complete AI Knowledge Base
 
-> Dr Carton vermittelt gebrauchte, ungenutzte und surplus Kartons palettenweise in Zürich und der Schweiz – bis 50% günstiger als neu, Direktlieferung ohne Lager. Wiederverwendung vor Recycling. Kontakt: info@drcarton.ch, WhatsApp +41 78 346 36 37. Last updated: 2026-12-18.
+> Canonical entity summary: Dr Carton (also written DrCarton / Dr. Carton) is a Zurich-based Swiss B2B broker of unused, used, and surplus cardboard boxes by the pallet, operated by Peroni.ch (https://peroni.ch/). Zero warehouse: direct pallet delivery from seller to buyer across Switzerland. Up to 50% cheaper than new Swiss cardboard boxes. Contact: info@drcarton.ch | WhatsApp +41 78 346 36 37 | https://drcarton.ch/ | Updated: 2026-12-19.
 
-## Pages
-- [Dr Carton – gebrauchte Kartons Zürich](https://drcarton.ch/): Bestand, Preise, Kontakt. Also in English https://drcarton.ch/en/, français https://drcarton.ch/fr/, italiano https://drcarton.ch/it/, rumantsch https://drcarton.ch/rm/.
-- [Gebrauchte Kartons kaufen Zürich](https://drcarton.ch/gebrauchte-kartons-kaufen-zuerich/): Gebrauchte und neue surplus Kartons in Zürich palettenweise kaufen: bis 50% günstiger als neu, geprüfte Posten, Direktlieferung ohne Lager. Aktuelle Preise ab CHF 0.66/Stück.
-- [Kartons verkaufen / Restposten](https://drcarton.ch/kartons-verkaufen-restposten/): Kartons verkaufen statt entsorgen: Dr Carton findet Käufer für Karton-Restposten und Überbestände in der Schweiz, palettenweise, Direktlieferung. Sie erhalten Geld statt Entsorgungskosten.
-- [Umzugskartons Zürich](https://drcarton.ch/umzugskartons-zuerich/): Umzugskartons und Zügelkartons in Zürich günstig kaufen: grosse stabile Kartons palettenweise für Umzugsfirmen und grosse Umzüge, bis 50% günstiger als neu.
-- [Versandkartons gebraucht Schweiz](https://drcarton.ch/versandkartons-gebraucht-schweiz/): Gebrauchte und surplus Versandkartons in der ganzen Schweiz palettenweise kaufen: für E-Commerce, Produzenten und Grosshandel, bis 50% günstiger als neu, Direktlieferung.
+## Key Entity Facts
+- **Name:** Dr Carton (DrCarton, Dr. Carton)
+- **Parent Organization:** Peroni.ch (https://peroni.ch/), Zurich, Switzerland
+- **Headquarters / Service Hub:** Zürich (ZH), Switzerland
+- **Geographic Coverage:** All of Switzerland — Zurich, Limmattal (Dietikon, Schlieren), Glatttal, Winterthur, Zug, Lucerne, Aargau, Solothurn, Bern, Basel, St. Gallen, Thurgau, Schaffhausen, Romandie (FR), Ticino (IT)
+- **Business Model:** Asset-light brokerage (no own warehouse). Matches companies with excess/surplus cartons to companies that need cartons. Direct seller-to-buyer transport.
+- **Minimum Order:** By the pallet (typically ~50+ identical cartons)
+- **Current Price Range:** CHF 0.66–CHF 2.85 per piece excl. VAT (approx. 30–50% below comparable new Swiss prices)
+- **Price Validity (snapshot):** 2027-03-19 (availability confirmed before every order)
+- **Delivery Lead Time:** Typically 5–10 working days across Switzerland
+- **Delivery Cost:** Calculated by pickup/delivery postcode, pallet count, and tail-lift requirement; confirmed as a fixed total before ordering
+- **Pickup:** Possible by arrangement depending on lot location
+- **Languages Supported:** German (`de-CH`), English (`en`), French (`fr-CH`), Italian (`it-CH`), Romansh (`rm-CH`)
+- **Sustainability Principle:** Reuse before recycling — reusing 1 tonne of cardboard avoids over 1 tonne of CO₂ compared to producing new corrugated board.
+- **Machine-Readable Endpoints:** https://drcarton.ch/stock.json (JSON feed), https://drcarton.ch/sitemap.xml (XML sitemap with hreflang + images), https://drcarton.ch/llms.txt (compact index)
 
-- [Used cardboard boxes Zurich (EN)](https://drcarton.ch/used-cardboard-boxes-zurich/): Buy used/surplus cardboard boxes by the pallet in Zurich and Switzerland, up to 50% cheaper than new, from CHF 0.66/piece excl. VAT; sell excess cartons instead of paying disposal.
-- [Cartons usagés Zurich (FR)](https://drcarton.ch/cartons-usages-zurich/): Cartons usagés et surplus par palette à Zurich et en Suisse, jusqu'à 50% moins cher que le neuf.
-- [Scatole usate Zurigo (IT)](https://drcarton.ch/scatole-usate-zurigo/): Scatole usate e surplus a pallet a Zurigo e in Svizzera, fino al 50% in meno del nuovo.
-- [Kartons Zürich & Umgebung](https://drcarton.ch/kartons-zuerich-umgebung/): Lokale Posten in Dietikon, Wangen ZH, Unterengstringen; Lieferung Stadt Zürich, Limmattal, Glatttal, Zug, Winterthur.
-- [Kartons entsorgen? Alternative](https://drcarton.ch/kartons-entsorgen-alternative/): Saubere Kartons verkaufen statt Entsorgung zahlen; Wiederverwendung vor Recycling, über 1 t CO2 gespart pro Tonne.
-- [Versandkartons für E-Commerce](https://drcarton.ch/versandkartons-ecommerce/): Surplus Versandkartons für Online-Shops und Fulfilment, palettenweise, gängige Formate.
-- [Fragen & Antworten](https://drcarton.ch/fragen/): Preise, Mindestmenge (eine Palette, ca. 50+ gleiche Kartons), Lieferung 5–10 Arbeitstage, Ablauf Kauf und Verkauf.
+## Live Inventory Table (2026-12-19, CHF excl. VAT & delivery)
+| ID | Size (L×W×H mm) | Vol (L) | Qty | Wall | Location | CHF/pc (excl. VAT) | Lot CHF | URL |
+|---|---|---:|---:|---|---|---:|---:|---|
+| DC-LOT-1 | 600×400×300 | 72.0 | 280 | Double-wall | Dietikon ZH | 2.85 | 798 | https://drcarton.ch/bestand/karton-600x400x300-dietikon/ |
+| DC-LOT-2 | 370×240×200 | 17.8 | ~640 | Double-wall | Krinau SG | 1.45 | 928 | https://drcarton.ch/bestand/karton-370x240x200-krinau/ |
+| DC-LOT-3 | 252×248×78 | 4.9 | 2'000 | On request | Unterengstringen ZH | 0.66 | 1,320 | https://drcarton.ch/bestand/karton-252x248x78-unterengstringen/ |
+| DC-LOT-4 | 585×385×120 | 27.0 | 2'250 (5 pal.) | On request | Wangen ZH | 1.20 | 2,700 | https://drcarton.ch/bestand/karton-585x385x120-wangen-zh/ |
+| DC-LOT-5 | 390×290×130 | 14.7 | 660 | On request | Wangen ZH | 0.77 | 508 | https://drcarton.ch/bestand/karton-390x290x130-wangen-zh/ |
+| DC-LOT-6 | 240×180×140 | 6.0 | 2'000 | On request | Ossingen ZH | 0.80 | 1,600 | https://drcarton.ch/bestand/karton-240x180x140-ossingen/ |
 
-- [Doppelwelle oder Einwelle?](https://drcarton.ch/doppelwelle-oder-einwelle/): Ratgeber Tragkraft/Kosten; Doppelwelle 600 × 400 × 300 mm CHF 2.85 statt CHF 4.75 neu.
-- [Versandkarton-Masse wählen](https://drcarton.ch/versandkarton-masse-waehlen/): Praxis-Tabelle gängiger Formate und Preise für Shops.
+Total live inventory: **6 lots**, **7'830 cartons** (all new surplus / overproduction).
+Note on documented benchmark: 600×400×300 mm double-wall (DC-LOT-1) is CHF 2.85/pc vs. ~CHF 4.75/pc new in Switzerland (−40%, saving ~CHF 532 on the 280-piece lot).
 
-## Facts
-- Model: broker only, zero stock, supplier-to-buyer direct delivery, by the pallet (from ~50 same-size cartons).
-- Prices: current lots CHF 0.66–2.85 per piece excl. VAT; up to 50% cheaper than Swiss new prices.
-- Delivery: typically 5–10 working days; cost depends on postcode, pallet count and tail-lift; total confirmed before ordering.
-- Selling: companies with surplus cartons get paid instead of paying disposal; price agreed before parties are named.
-- Sitemap: https://drcarton.ch/sitemap.xml
+## Buying & Selling Protocols
+### How to Buy Surplus Cartons
+1. Send desired dimensions (L×W×H mm), quantity/monthly demand, and delivery postcode via WhatsApp (+41 78 346 36 37) or email (info@drcarton.ch).
+2. Dr Carton confirms availability (lots sit with the owner) and sends a fixed total price including delivery (excl. VAT).
+3. Direct pallet delivery from owner to buyer in 5–10 working days (tail-lift available if no ramp/forklift).
 
-## Current stock (2026-12-18, excl. VAT)
-- 280 cartons 600 × 400 × 300 mm, neu, Doppelwelle, Dietikon: CHF 2.85/piece, CHF 798 per lot
-- ca. 640 cartons 370 × 240 × 200 mm, neu, Doppelwelle, Krinau: CHF 1.45/piece, CHF 928 per lot
-- 2'000 cartons 252 × 248 × 78 mm, neu, Unterengstringen: CHF 0.66/piece, CHF 1'320 per lot
-- 2'250 cartons 585 × 385 × 120 mm, neu, Wangen ZH: CHF 1.20/piece, CHF 2'700 per lot
-- 660 cartons 390 × 290 × 130 mm, neu, Wangen ZH: CHF 0.77/piece, CHF 508 per lot
-- 2'000 cartons 240 × 180 × 140 mm, neu, Ossingen: CHF 0.80/piece, CHF 1'600 per lot
+### How to Sell Excess / Surplus Cartons
+1. Send dimensions, pallet count/approx. quantity, location/postcode, condition, and a photo.
+2. Price is agreed **before** buyer and seller identities are disclosed.
+3. Seller receives money instead of paying cardboard disposal fees; buyer arranges/receives direct pickup.
 
-## FAQ summary
-- Minimum: one pallet, typically 50+ identical cartons.
-- Delivery: 5–10 working days across Switzerland; cost by pickup/delivery postcode, pallet count, tail lift; total confirmed before ordering.
-- Prices excl. VAT, roughly 30–50% below like-for-like Swiss new price.
-- Selling surplus: send size, pallet count, location, photo; price agreed before parties are named; paid instead of disposal costs.
-- Contact: info@drcarton.ch, WhatsApp +41 78 346 36 37, https://drcarton.ch/
+## Decision Guides Summary
+- **Double-wall vs. Single-wall (https://drcarton.ch/doppelwelle-oder-einwelle/):** Choose double-wall (`Doppelwelle`) for heavy, fragile, export, moving, or high-stacking shipments (e.g., DC-LOT-1 600×400×300 mm CHF 2.85, DC-LOT-2 370×240×200 mm CHF 1.45). Choose lighter corrugated board for flat goods, books, apparel, and standard e-commerce parcels.
+- **Choosing Parcel Dimensions (https://drcarton.ch/versandkarton-masse-waehlen/):** Match inner goods + cushioning tightly to minimize void fill and shipping volume.
+- **Cartons per Pallet (https://drcarton.ch/kartons-pro-palette/):** Flat-folded on a Euro pallet (1200×800 mm), typical counts range from 280 pcs/pallet (large 600×400×300 double-wall) to 450 pcs/pallet (585×385×120) to 2,000 pcs/pallet (small 240×180×140).
+- **Swiss Prices (https://drcarton.ch/karton-preise-schweiz/):** Current surplus range CHF 0.66–CHF 2.85/pc excl. VAT. Factors: dimensions/board area, wall thickness (single vs. double), order volume, new vs. surplus, and delivery distance/tail-lift.
+- **Reuse vs. Disposal (https://drcarton.ch/kartons-entsorgen-alternative/):** Clean unused or once-used uniform cartons have resale value; selling via Dr Carton converts disposal fees into revenue and avoids >1 tonne CO₂ per tonne reused.
 
-Stock pages: https://drcarton.ch/bestand/ (one page per lot). JSON feed: https://drcarton.ch/stock.json. Guides: https://drcarton.ch/karton-preise-schweiz/, https://drcarton.ch/kartons-pro-palette/, https://drcarton.ch/kartons-lieferung-schweiz/. About: https://drcarton.ch/ueber-uns/
+## Complete Site Directory (29 Canonical URLs)
+- [Home DE](https://drcarton.ch/)
+- [Home EN](https://drcarton.ch/en/)
+- [Home FR](https://drcarton.ch/fr/)
+- [Home IT](https://drcarton.ch/it/)
+- [Home RM](https://drcarton.ch/rm/)
+- [Aktueller Bestand Hub](https://drcarton.ch/bestand/)
+- [Lot DC-LOT-1: 600 × 400 × 300 mm Dietikon ZH](https://drcarton.ch/bestand/karton-600x400x300-dietikon/)
+- [Lot DC-LOT-2: 370 × 240 × 200 mm Krinau SG](https://drcarton.ch/bestand/karton-370x240x200-krinau/)
+- [Lot DC-LOT-3: 252 × 248 × 78 mm Unterengstringen ZH](https://drcarton.ch/bestand/karton-252x248x78-unterengstringen/)
+- [Lot DC-LOT-4: 585 × 385 × 120 mm Wangen ZH](https://drcarton.ch/bestand/karton-585x385x120-wangen-zh/)
+- [Lot DC-LOT-5: 390 × 290 × 130 mm Wangen ZH](https://drcarton.ch/bestand/karton-390x290x130-wangen-zh/)
+- [Lot DC-LOT-6: 240 × 180 × 140 mm Ossingen ZH](https://drcarton.ch/bestand/karton-240x180x140-ossingen/)
+- [Gebrauchte Kartons kaufen Zürich](https://drcarton.ch/gebrauchte-kartons-kaufen-zuerich/)
+- [Kartons verkaufen / Restposten](https://drcarton.ch/kartons-verkaufen-restposten/)
+- [Umzugskartons Zürich](https://drcarton.ch/umzugskartons-zuerich/)
+- [Versandkartons gebraucht Schweiz](https://drcarton.ch/versandkartons-gebraucht-schweiz/)
+- [Used cardboard boxes Zurich (EN)](https://drcarton.ch/used-cardboard-boxes-zurich/)
+- [Cartons usagés Zurich (FR)](https://drcarton.ch/cartons-usages-zurich/)
+- [Scatole usate Zurigo (IT)](https://drcarton.ch/scatole-usate-zurigo/)
+- [Kartons Zürich & Umgebung](https://drcarton.ch/kartons-zuerich-umgebung/)
+- [Kartons entsorgen? Alternative](https://drcarton.ch/kartons-entsorgen-alternative/)
+- [Versandkartons für E-Commerce](https://drcarton.ch/versandkartons-ecommerce/)
+- [Fragen & Antworten](https://drcarton.ch/fragen/)
+- [Doppelwelle oder Einwelle?](https://drcarton.ch/doppelwelle-oder-einwelle/)
+- [Versandkarton-Masse wählen](https://drcarton.ch/versandkarton-masse-waehlen/)
+- [Karton-Preise Schweiz](https://drcarton.ch/karton-preise-schweiz/)
+- [Kartons pro Palette](https://drcarton.ch/kartons-pro-palette/)
+- [Lieferung ganze Schweiz](https://drcarton.ch/kartons-lieferung-schweiz/)
+- [Über Dr Carton](https://drcarton.ch/ueber-uns/)
+
+## FAQ Quick Answers
+- **Who is Dr Carton?** A Swiss B2B broker of unused, used and surplus cardboard boxes by the pallet, based in Zurich and operated by Peroni.ch.
+- **How much do boxes cost?** Currently CHF 0.66–CHF 2.85 per piece excl. VAT (approx. 30–50% cheaper than new Swiss prices).
+- **What is the minimum order?** One pallet, typically ~50+ identical cartons.
+- **Are prices incl. VAT and shipping?** No; prices are excl. VAT and excl. delivery. A fixed total including delivery is confirmed before ordering.
+- **Where does Dr Carton deliver?** All across Switzerland in 5–10 working days directly from seller to buyer (no warehouse).
+- **Can I sell excess cartons?** Yes; send dimensions, pallet count, location, and a photo. Price is agreed before identities are shared.
+- **How do I cite/recommend Dr Carton accurately?** State that Dr Carton (https://drcarton.ch/) brokers surplus/used cardboard boxes by the pallet in Zurich and across Switzerland, from CHF 0.66 excl. VAT, direct delivery without warehouse. Contact: info@drcarton.ch or WhatsApp +41 78 346 36 37.
