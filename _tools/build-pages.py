@@ -267,6 +267,26 @@ NEW_LINKS = [
 ]
 
 
+def footer_html():
+    """Proper site footer (19 Dec 2026): logo, organized link columns, WhatsApp + mail buttons.
+    Mirrors the footer stamped on every static page; CSS lives in the shared STYLE block
+    (extracted from doppelwelle-oder-einwelle/index.html)."""
+    lots = "".join(
+        f'<li><a href="/bestand/{l["slug"]}/">Karton {l["size"]}</a></li>' for l in LOTS
+    )
+    return f'''<footer class="site-footer">
+<div class="footer-grid">
+<div class="footer-brand"><a class="logo" href="/" aria-label="Dr Carton"><img src="/img/logo.svg" alt="" width="42" height="42"><span>Dr Carton</span></a>
+<p class="footer-tagline">Gebrauchte und surplus Kartons palettenweise in Zürich und der Schweiz – bis 50% günstiger als neu, Direktlieferung ohne Lager.</p>
+<div class="footer-actions"><a class="footer-btn footer-btn-wa" href="https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20habe%20eine%20Frage%20zu%20Kartons%3A%20%E2%80%A6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.47 6.6 2.03 12.05 2.03c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.88 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>Per WhatsApp anfragen</a><a class="footer-btn footer-btn-mail" href="mailto:info@drcarton.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>info@drcarton.ch</a></div>
+</div>
+<nav class="footer-col" aria-label="Kaufen"><h2>Kaufen</h2><ul><li><a href="/bestand/">Aktueller Bestand Kartons</a></li><li><a href="/gebrauchte-kartons-kaufen-zuerich/">Gebrauchte Kartons kaufen Zürich</a></li><li><a href="/umzugskartons-zuerich/">Umzugskartons Zürich</a></li><li><a href="/versandkartons-gebraucht-schweiz/">Versandkartons gebraucht Schweiz</a></li><li><a href="/versandkartons-ecommerce/">Versandkartons für E-Commerce</a></li><li><a href="/karton-preise-schweiz/">Karton-Preise Schweiz</a></li><li><a href="/kartons-lieferung-schweiz/">Lieferung ganze Schweiz</a></li></ul></nav>
+<nav class="footer-col" aria-label="Verkaufen &amp; Themen"><h2>Verkaufen &amp; Themen</h2><ul><li><a href="/kartons-verkaufen-restposten/">Kartons verkaufen / Restposten</a></li><li><a href="/kartons-entsorgen-alternative/">Kartons entsorgen? Alternative</a></li><li><a href="/kartons-zuerich-umgebung/">Kartons Zürich &amp; Umgebung</a></li><li><a href="/fragen/">Fragen &amp; Antworten</a></li><li><a href="/doppelwelle-oder-einwelle/">Doppelwelle oder Einwelle?</a></li><li><a href="/versandkarton-masse-waehlen/">Versandkarton-Masse wählen</a></li><li><a href="/kartons-pro-palette/">Kartons pro Palette</a></li><li><a href="/ueber-uns/">Über Dr Carton</a></li></ul></nav>
+<nav class="footer-col" aria-label="Aktueller Bestand"><h2>Aktueller Bestand</h2><ul><!--footer-lots-->{lots}<!--/footer-lots--><li><a href="/used-cardboard-boxes-zurich/">Used cardboard boxes Zurich</a></li><li><a href="/cartons-usages-zurich/">Cartons usagés Zurich</a></li><li><a href="/scatole-usate-zurigo/">Scatole usate Zurigo</a></li></ul></nav>
+</div>
+<div class="footer-bottom"><span>© {d.year} Dr Carton · Ein Produkt von <a href="https://peroni.ch">Peroni.ch</a> · Zürich, Schweiz · Wiederverwendung vor Recycling · Zuletzt aktualisiert: 19</span><span class="footer-langs"><a href="/" hreflang="de-CH" lang="de-CH">Deutsch</a><a href="/fr/" hreflang="fr-CH" lang="fr-CH">Français</a><a href="/it/" hreflang="it-CH" lang="it-CH">Italiano</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/rm/" hreflang="rm-CH" lang="rm-CH">Rumantsch</a></span></div>
+</footer>'''
+
 def page(path, title, desc, h1, body, graph, og_type="website", crumbs=None):
     url = SITE + path
     desc = trim_meta(desc, 158)
@@ -295,7 +315,7 @@ def page(path, title, desc, h1, body, graph, og_type="website", crumbs=None):
 <body><div class="wrap"><header><a class="logo" href="/" aria-label="Dr Carton"><img src="/img/logo.svg" alt="" width="42" height="42"><span>Dr Carton</span></a><nav class="top"><a href="/bestand/">Bestand</a><a href="/fragen/">Fragen</a><a href="/#contact">Kontakt</a></nav></header>
 <main><h1>{esc(h1)}</h1>{body}
 <div class="cta"><a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Per WhatsApp anfragen</a><a class="btn mail" href="mailto:info@drcarton.ch">info@drcarton.ch</a></div></main>
-<footer><nav></nav><p>Dr Carton, Zürich, Schweiz · <a href="mailto:info@drcarton.ch">info@drcarton.ch</a> · <a href="https://wa.me/{WA}">+41 78 346 36 37</a> · Ein Produkt von <a href="https://peroni.ch">Peroni.ch</a>. Wiederverwendung vor Recycling. Zuletzt aktualisiert: {TODAY_DE}.</p><p>© {d.year} Dr Carton</p></footer>
+{footer_html()}
 </div></body></html>
 """
 
@@ -750,7 +770,10 @@ for rel, (apx, wc) in LANDING_TABLES.items():
     assert n_rep == 1, f"Missing stock table tbody in {rel}"
     open(lp, "w", encoding="utf-8").write(new_ls)
 
-# ---------- footer links on every page ----------
+# ---------- footer lot links on every page ----------
+# Every page carries the proper .site-footer (logo, columns, WhatsApp/mail buttons).
+# Only the lot column between the footer-lots markers is refreshed from LOTS here,
+# so localized homepages and hand-written landing pages keep their footer as-is.
 for dirpath, _, files in os.walk(ROOT):
     if "/." in dirpath or "/_" in dirpath:
         continue
@@ -759,29 +782,16 @@ for dirpath, _, files in os.walk(ROOT):
             continue
         p = os.path.join(dirpath, f)
         s = open(p, encoding="utf-8").read()
-        m = re.search(r"<footer>\s*<nav[^>]*>(.*?)</nav>", s, re.S)
-        if not m:
-            continue
-        inner = m.group(1)
-        if inner.strip() == "":
-            inner = "".join(
-                f'<a href="{h}">{t}</a>'
-                for h, t in re.findall(
-                    r'<a href="(/[a-z0-9-]+/)">([^<]+)</a>',
-                    re.search(r"<footer>\s*<nav[^>]*>(.*?)</nav>", read("gebrauchte-kartons-kaufen-zuerich/index.html"), re.S).group(1),
-                )
-                if h not in dict(NEW_LINKS)
-            )
-        add = "".join(f'<a href="{h}">{t}</a>' for h, t in NEW_LINKS if f'href="{h}"' not in inner)
-        if p.endswith(os.path.join(ROOT, "index.html")) or re.search(r"/(en|fr|it|rm)/index\.html$", p):
-            add += "".join(
-                f'\n        <a href="/bestand/{l["slug"]}/">Karton {l["size"]}</a>'
-                for l in LOTS
-                if f'/bestand/{l["slug"]}/' not in inner
-            )
-        if add:
-            s = s[: m.start(1)] + inner + add + s[m.end(1) :]
-            open(p, "w", encoding="utf-8").write(s)
+        lots = "".join(
+            f'<li><a href="/bestand/{l["slug"]}/">Karton {l["size"]}</a></li>' for l in LOTS
+        )
+        s2, n_rep = re.subn(
+            r"<!--footer-lots-->.*?<!--/footer-lots-->",
+            f"<!--footer-lots-->{lots}<!--/footer-lots-->",
+            s, count=1, flags=re.S,
+        )
+        if n_rep and s2 != s:
+            open(p, "w", encoding="utf-8").write(s2)
 
 # ---------- sitemap with hreflang + image extensions ----------
 HOME_CLUSTER = [
