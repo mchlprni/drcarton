@@ -362,7 +362,19 @@ h1 .hl{text-decoration:none;background:linear-gradient(100deg,transparent .5%,rg
 .steps .step:nth-child(odd) .n{transform:rotate(-3deg)}
 .steps .step:nth-child(even) .n{transform:rotate(2.5deg)}
 .rx{background:#f6e7c8;background-image:radial-gradient(rgba(160,120,60,.09) 1px,transparent 1.1px);background-size:20px 20px;border-radius:26px 32px 24px 34px/32px 24px 34px 26px}
-.card{background:#f8eed6}
+.card{background:var(--card,#f4f4f4);box-shadow:none;border:0}
+.step.card{background:transparent;box-shadow:none;border:0;padding:0;border-radius:0}
+.step.card img{border:0;box-shadow:none;background:#f4f4f4;border-radius:20px}
+.step.card>p{padding:0 2px}
+/* Icon contrast + borderless lots (Michele screenshot 19 Dec): white WA glyph on green, mail outline dark on white, no lot borders */
+.btn-inquire svg,.inquiry-bar .btn svg,.choice-wa .choice-icon svg,.btn-wa svg{fill:currentColor}
+.choice:not(.choice-wa) .choice-icon svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inquiry-bar .btn-email svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
+.inquiry-bar .btn{align-items:center}
+.lot{border:0;box-shadow:0 1px 3px rgba(28,28,28,.06)}
+.lot:hover{box-shadow:0 2px 6px rgba(28,28,28,.08)}
+.lot.selected{border-color:transparent;box-shadow:0 1px 3px rgba(28,28,28,.06)}
+.lot-row+.lot-row{border-top:1px solid var(--line)}
 .block>h2,main>h2{text-decoration:underline;text-decoration-color:rgba(217,164,65,.65);text-decoration-thickness:5px;text-underline-offset:7px}
 .medal{transform:rotate(-2deg)}
 .medals .medal:nth-child(2){transform:rotate(1.5deg) translateY(3px)}
@@ -635,7 +647,7 @@ h1 .hl{text-decoration:none;background:linear-gradient(100deg,transparent .5%,rg
               <span class="choice-arrow" aria-hidden="true">→</span>
             </a>
             <a class="choice" id="send" href="mailto:info@drcarton.ch?subject=Dr%20Carton%20%E2%80%94%20we%20have%20surplus%20cartons&amp;body=Hello%20Dr%20Carton%2C%0A%0AWe%20have%20surplus%2Fused%20cartons.%0A%0AWhat%20would%20the%20price%20%2F%20next%20step%20be%3F%0A%0AThanks!">
-              <span class="choice-icon"><svg width="2" aria-hidden="true"><use href="#s16"/></svg></span>
+              <span class="choice-icon"><svg aria-hidden="true"><use href="#s16"/></svg></span>
               <span class="choice-text"><span id="mail-label">Email</span><span class="choice-detail">info@drcarton.ch</span></span>
               <span class="choice-arrow" aria-hidden="true">→</span>
             </a>
@@ -692,7 +704,7 @@ h1 .hl{text-decoration:none;background:linear-gradient(100deg,transparent .5%,rg
         <span class="count" id="inquiry-count">0 lot(s) selected</span>
         <div class="inquiry-actions">
         <a class="btn" id="inquire-together" href="https://wa.me/41783463637?text=Hello%20Dr%20Carton%2C%20I'm%20interested%20in%20these%20lots%20from%20your%20current%20stock%3A%0A%0AIs%20it%20still%20available%3F%20What%20would%20delivery%20cost%3F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s10"/></svg><span id="inquire-together-label">Inquire via WhatsApp</span></a>
-        <a class="btn btn-email" id="inquire-together-email" href="mailto:info@drcarton.ch?subject=Dr%20Carton%20%E2%80%94%20inquiry%20about%20current%20stock&amp;body=Hello%20Dr%20Carton%2C%20I'm%20interested%20in%20these%20lots%20from%20your%20current%20stock%3A%0A%0AIs%20it%20still%20available%3F%20What%20would%20delivery%20cost%3F"><svg width="2" aria-hidden="true"><use href="#s16"/></svg><span id="inquire-together-email-label">Inquire via email</span></a>
+        <a class="btn btn-email" id="inquire-together-email" href="mailto:info@drcarton.ch?subject=Dr%20Carton%20%E2%80%94%20inquiry%20about%20current%20stock&amp;body=Hello%20Dr%20Carton%2C%20I'm%20interested%20in%20these%20lots%20from%20your%20current%20stock%3A%0A%0AIs%20it%20still%20available%3F%20What%20would%20delivery%20cost%3F"><svg aria-hidden="true"><use href="#s16"/></svg><span id="inquire-together-email-label">Inquire via email</span></a>
         </div>
       </div>
     </div>

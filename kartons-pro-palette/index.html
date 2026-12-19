@@ -117,7 +117,19 @@ h1 .hl{text-decoration:none;background:linear-gradient(100deg,transparent .5%,rg
 .steps .step:nth-child(odd) .n{transform:rotate(-3deg)}
 .steps .step:nth-child(even) .n{transform:rotate(2.5deg)}
 .rx{background:#f6e7c8;background-image:radial-gradient(rgba(160,120,60,.09) 1px,transparent 1.1px);background-size:20px 20px;border-radius:26px 32px 24px 34px/32px 24px 34px 26px}
-.card{background:#f8eed6}
+.card{background:var(--card,#f4f4f4);box-shadow:none;border:0}
+.step.card{background:transparent;box-shadow:none;border:0;padding:0;border-radius:0}
+.step.card img{border:0;box-shadow:none;background:#f4f4f4;border-radius:20px}
+.step.card>p{padding:0 2px}
+/* Icon contrast + borderless lots (Michele screenshot 19 Dec): white WA glyph on green, mail outline dark on white, no lot borders */
+.btn-inquire svg,.inquiry-bar .btn svg,.choice-wa .choice-icon svg,.btn-wa svg{fill:currentColor}
+.choice:not(.choice-wa) .choice-icon svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inquiry-bar .btn-email svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
+.inquiry-bar .btn{align-items:center}
+.lot{border:0;box-shadow:0 1px 3px rgba(28,28,28,.06)}
+.lot:hover{box-shadow:0 2px 6px rgba(28,28,28,.08)}
+.lot.selected{border-color:transparent;box-shadow:0 1px 3px rgba(28,28,28,.06)}
+.lot-row+.lot-row{border-top:1px solid var(--line)}
 .block>h2,main>h2{text-decoration:underline;text-decoration-color:rgba(217,164,65,.65);text-decoration-thickness:5px;text-underline-offset:7px}
 .medal{transform:rotate(-2deg)}
 .medals .medal:nth-child(2){transform:rotate(1.5deg) translateY(3px)}
