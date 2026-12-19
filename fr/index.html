@@ -328,6 +328,32 @@
 .footer-langs{display:flex;flex-wrap:wrap;gap:4px 12px}
 @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
 @media (max-width:520px){.footer-grid{grid-template-columns:1fr;gap:22px}.footer-actions .footer-btn{flex:1 1 auto}.footer-bottom{flex-direction:column}}
+
+/* Premium polish 19 Dec 2026 — inspiration: Godly/Landdding (one focal point, whitespace, hairlines), Neat Icons (one icon style, subtle hover), Motion (one saturated element = green WhatsApp CTA, rest neutral, reduced-motion), CTA.gallery (clear primary/secondary, arrow affordance, visible focus), Modulify bento (soft consistent cards). No heavy JS/motion, no template look. */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#cfe3d1;color:var(--ink)}
+h1,h2,h3{letter-spacing:-.02em}
+.lead{letter-spacing:-.005em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid rgba(46,125,50,.45);outline-offset:3px;border-radius:6px}
+.btn,.footer-btn,.choice,.lang-btn{transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.btn:hover,.footer-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(28,28,28,.10)}
+.btn:active,.footer-btn:active,.choice:active{transform:translateY(0);box-shadow:none}
+.btn-solid:hover{background:#333}
+.choice:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(28,28,28,.08)}
+.choice .choice-arrow{transition:transform .18s ease}
+.choice:hover .choice-arrow{transform:translateX(3px)}
+.lot,.card,.grid a,.rx{box-shadow:0 1px 2px rgba(28,28,28,.04),0 12px 32px rgba(28,28,28,.05)}
+.lot{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.lot:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(28,28,28,.05),0 18px 40px rgba(28,28,28,.09)}
+.grid a{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;background:#fff}
+.grid a:hover{transform:translateY(-2px);border-color:#c9c9c9;box-shadow:0 14px 32px rgba(28,28,28,.08)}
+.step img,.hero-img img{box-shadow:0 14px 36px rgba(28,28,28,.08)}
+table tbody tr{transition:background-color .15s ease}
+table tbody tr:hover{background:#f7f7f5}
+details summary{transition:color .15s ease}
+details summary:hover{color:#000}
+nav.top a,.footer-col a{transition:color .15s ease}
+@media (prefers-reduced-motion:reduce){.btn,.footer-btn,.choice,.lot,.grid a,.choice .choice-arrow{transition:none}.btn:hover,.footer-btn:hover,.choice:hover,.lot:hover,.grid a:hover{transform:none}}
 </style>
   </head>
   <body>

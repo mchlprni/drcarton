@@ -83,6 +83,32 @@ img{max-width:100%}
 .footer-langs{display:flex;flex-wrap:wrap;gap:4px 12px}
 @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
 @media (max-width:520px){.footer-grid{grid-template-columns:1fr;gap:22px}.footer-actions .footer-btn{flex:1 1 auto}.footer-bottom{flex-direction:column}}
+
+/* Premium polish 19 Dec 2026 — inspiration: Godly/Landdding (one focal point, whitespace, hairlines), Neat Icons (one icon style, subtle hover), Motion (one saturated element = green WhatsApp CTA, rest neutral, reduced-motion), CTA.gallery (clear primary/secondary, arrow affordance, visible focus), Modulify bento (soft consistent cards). No heavy JS/motion, no template look. */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#cfe3d1;color:var(--ink)}
+h1,h2,h3{letter-spacing:-.02em}
+.lead{letter-spacing:-.005em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid rgba(46,125,50,.45);outline-offset:3px;border-radius:6px}
+.btn,.footer-btn,.choice,.lang-btn{transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.btn:hover,.footer-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(28,28,28,.10)}
+.btn:active,.footer-btn:active,.choice:active{transform:translateY(0);box-shadow:none}
+.btn-solid:hover{background:#333}
+.choice:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(28,28,28,.08)}
+.choice .choice-arrow{transition:transform .18s ease}
+.choice:hover .choice-arrow{transform:translateX(3px)}
+.lot,.card,.grid a,.rx{box-shadow:0 1px 2px rgba(28,28,28,.04),0 12px 32px rgba(28,28,28,.05)}
+.lot{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.lot:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(28,28,28,.05),0 18px 40px rgba(28,28,28,.09)}
+.grid a{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;background:#fff}
+.grid a:hover{transform:translateY(-2px);border-color:#c9c9c9;box-shadow:0 14px 32px rgba(28,28,28,.08)}
+.step img,.hero-img img{box-shadow:0 14px 36px rgba(28,28,28,.08)}
+table tbody tr{transition:background-color .15s ease}
+table tbody tr:hover{background:#f7f7f5}
+details summary{transition:color .15s ease}
+details summary:hover{color:#000}
+nav.top a,.footer-col a{transition:color .15s ease}
+@media (prefers-reduced-motion:reduce){.btn,.footer-btn,.choice,.lot,.grid a,.choice .choice-arrow{transition:none}.btn:hover,.footer-btn:hover,.choice:hover,.lot:hover,.grid a:hover{transform:none}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Archivo:wght@400;500;600&display=swap"></head>
 <body><div class="wrap"><header><a class="logo" href="/" aria-label="Dr Carton"><img src="/img/logo.svg" alt="" width="42" height="42"><span>Dr Carton</span></a><nav class="top"><a href="/bestand/">Bestand</a><a href="/fragen/">Fragen</a><a href="/#contact">Kontakt</a></nav></header>
 <main><h1>Über Dr Carton</h1><p class="lead">Dr Carton ist ein Vermittler für ungenutzte, gebrauchte und surplus Kartons in der Schweiz mit Sitz in Zürich. Wir bringen Firmen mit überschüssigen Kartons und Firmen, die Kartons brauchen, zusammen – palettenweise und direkt geliefert, ohne eigenes Lager.</p><h2>Kurz und knapp</h2><div class="tablewrap"><table class="facts"><tbody><tr><td>Was</td><td>Vermittlung von Kartons (neue Restposten, Überproduktion, einmal genutzte Industriekartons)</td></tr><tr><td>Wo</td><td>Zürich, Lieferung in die ganze Schweiz</td></tr><tr><td>Modell</td><td>Kein Lager: Lieferung direkt vom Verkäufer zum Käufer</td></tr><tr><td>Preise</td><td>aktuell CHF 0.66–CHF 2.85 pro Stück exkl. MwSt., bis 50% unter Neupreis</td></tr><tr><td>Mindestmenge</td><td>palettenweise, meist ab ca. 50 gleichen Kartons</td></tr><tr><td>Lieferzeit</td><td>5–10 Werktage</td></tr><tr><td>Sprachen</td><td>Deutsch, Englisch, Französisch, Italienisch, Rätoromanisch</td></tr><tr><td>Kontakt</td><td>info@drcarton.ch · WhatsApp +41 78 346 36 37</td></tr><tr><td>Hinter Dr Carton</td><td><a href="https://peroni.ch">Peroni.ch</a>, Beschaffung und Operations für Lebensmittelfirmen, Zürich</td></tr></tbody></table></div><h2>Warum Wiederverwendung?</h2><p>Ein Karton, der weiterbenutzt wird, muss nicht neu produziert werden. Pro Tonne wiederverwendeter Kartons werden über eine Tonne CO₂ vermieden. Für Käufer heisst das: neuwertige Kartons bis 50% günstiger. Für Verkäufer: Geld statt Entsorgungskosten.</p><h2>Wer ist Dr. Pera?</h2><p>Dr. Pera, die grüne Birne im Arztkittel, ist unser Maskottchen: Sie „heilt“ Kartons, die sonst im Altpapier landen würden.</p>
