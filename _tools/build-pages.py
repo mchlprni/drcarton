@@ -257,7 +257,6 @@ def product_ld(l):
 
 # ---------- page template ----------
 STYLE = re.search(r"<style>(.*?)</style>", read("doppelwelle-oder-einwelle/index.html"), re.S).group(1)
-STYLE += ".lotimg{width:100%;max-width:520px;height:auto;border-radius:18px;border:1px solid #dde5dd;display:block}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}.grid a{display:block;border:1px solid #dde5dd;border-radius:16px;padding:12px;text-decoration:none;color:#1c2b1c}.grid img{width:100%;height:180px;object-fit:cover;border-radius:10px}.grid strong{color:#2e7d32}.facts td:first-child{color:#667}.lotfig{position:relative;margin:0;max-width:520px;border-radius:18px;overflow:hidden}.lotfig .lotimg{border-radius:0;border:0}.lot-watermark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.lot-watermark .wm-text{font-weight:800;font-size:21px;fill:#fff;stroke:rgba(0,0,0,.4);stroke-width:.7;paint-order:stroke}"
 
 NEW_LINKS = [
     ("/bestand/", "Aktueller Bestand Kartons"),
@@ -292,8 +291,8 @@ def page(path, title, desc, h1, body, graph, og_type="website", crumbs=None):
 <meta name="theme-color" content="#2e7d32"><meta name="geo.region" content="CH-ZH"><meta name="geo.placename" content="Zürich">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Dr Carton"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="de_CH">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{SITE}/og-image.png">
-<script type="application/ld+json">{ld}</script><style>{STYLE}</style></head>
-<body><div class="wrap"><header><a class="logo" href="/">🍐 Dr <span>Carton</span></a><nav class="top"><a href="/bestand/">Bestand</a><a href="/fragen/">Fragen</a><a href="/#contact">Kontakt</a></nav></header>
+<script type="application/ld+json">{ld}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Archivo:wght@400;500;600&display=swap"><style>{STYLE}</style></head>
+<body><div class="wrap"><header><a class="logo" href="/" aria-label="Dr Carton"><img src="/img/logo.svg" alt="" width="42" height="42"><span>Dr Carton</span></a><nav class="top"><a href="/bestand/">Bestand</a><a href="/fragen/">Fragen</a><a href="/#contact">Kontakt</a></nav></header>
 <main><h1>{esc(h1)}</h1>{body}
 <div class="cta"><a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Per WhatsApp anfragen</a><a class="btn mail" href="mailto:info@drcarton.ch">info@drcarton.ch</a></div></main>
 <footer><nav></nav><p>Dr Carton, Zürich, Schweiz · <a href="mailto:info@drcarton.ch">info@drcarton.ch</a> · <a href="https://wa.me/{WA}">+41 78 346 36 37</a> · Ein Produkt von <a href="https://peroni.ch">Peroni.ch</a>. Wiederverwendung vor Recycling. Zuletzt aktualisiert: {TODAY_DE}.</p><p>© {d.year} Dr Carton</p></footer>
