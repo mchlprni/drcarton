@@ -188,13 +188,44 @@ def lot_wa_msg(l):
     )
 
 
+BRAND_LD = {"@type": "Brand", "name": "Dr Carton"}
+# B2B pallet lots, condition/quantity/total confirmed before ordering: no returns
+# (stated in the FAQ). Do not invent consumer return windows.
+RETURN_POLICY_LD = {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "CH",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+    "merchantReturnLink": SITE + "/fragen/",
+}
+
+
 def shipping_details_ld():
+    # Delivery is quoted by postcode before ordering (FAQ: typically
+    # CHF 60-180 per pallet). Never claim free/fixed shipping here.
     return {
         "@type": "OfferShippingDetails",
+        "shippingRate": {
+            "@type": "MonetaryAmount",
+            "currency": "CHF",
+            "minValue": 60,
+            "maxValue": 180,
+            "description": "Typical delivery cost per pallet in Switzerland, confirmed by delivery postcode before ordering. Pickup by arrangement.",
+        },
         "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CH"},
         "deliveryTime": {
             "@type": "ShippingDeliveryTime",
-            "transitTime": {"@type": "QuantitativeValue", "minValue": 5, "maxValue": 10, "unitCode": "DAY"},
+            "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 2, "unitCode": "DAY"},
+            "transitTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 8, "unitCode": "DAY"},
+            "businessDays": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                    "https://schema.org/Monday",
+                    "https://schema.org/Tuesday",
+                    "https://schema.org/Wednesday",
+                    "https://schema.org/Thursday",
+                    "https://schema.org/Friday",
+                ],
+            },
         },
     }
 
@@ -215,11 +246,13 @@ def product_ld(l):
         "url": l["url"],
         "price": f"{l['per']:.2f}",
         "priceCurrency": "CHF",
+        "validFrom": TODAY,
         "priceValidUntil": PRICE_VALID_UNTIL,
         "valueAddedTaxIncluded": False,
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
         "areaServed": "CH",
+        "hasMerchantReturnPolicy": RETURN_POLICY_LD,
         "seller": ORG,
         "priceSpecification": {
             "@type": "UnitPriceSpecification",
@@ -243,7 +276,7 @@ def product_ld(l):
         "description": l["alt"] + f". Preis {chf(l['per'])} pro Stück exkl. MwSt., {chf0(l['total'])} für den ganzen Posten. Direktlieferung ganze Schweiz in 5–10 Werktagen.",
         "image": SITE + l["img"],
         "sku": f"DC-LOT-{l['n']}",
-        "brand": ORG,
+        "brand": BRAND_LD,
         "category": "Wellpappe-Kartons / Versandkartons",
         "itemCondition": "https://schema.org/NewCondition",
         "width": {"@type": "QuantitativeValue", "value": l["dims"][1], "unitCode": "MMT"},
@@ -458,9 +491,15 @@ pages["bestand/index.html"] = page(
                     "position": i + 1,
                     "url": l["url"],
                     "name": lot_title(l),
+                    "image": SITE + l["img"],
                     "price": f"{l['per']:.2f}",
                     "priceCurrency": "CHF",
+                    "validFrom": TODAY,
+                    "priceValidUntil": PRICE_VALID_UNTIL,
                     "availability": "https://schema.org/InStock",
+                    "seller": ORG,
+                    "hasMerchantReturnPolicy": RETURN_POLICY_LD,
+                    "shippingDetails": shipping_details_ld(),
                 }
                 for i, l in enumerate(LOTS)
             ],
@@ -474,6 +513,12 @@ pages["bestand/index.html"] = page(
             "offerCount": len(LOTS),
             "availability": "https://schema.org/InStock",
             "url": SITE + "/bestand/",
+            "image": SITE + LOTS[0]["img"],
+            "validFrom": TODAY,
+            "priceValidUntil": PRICE_VALID_UNTIL,
+            "seller": ORG,
+            "hasMerchantReturnPolicy": RETURN_POLICY_LD,
+            "shippingDetails": shipping_details_ld(),
         },
         {
             "@type": "DataFeed",
