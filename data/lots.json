@@ -132,6 +132,28 @@
       "new_ref": null,
       "alt_de": "2'000 neue Restposten-Kartons 240 × 180 × 140 mm in Ossingen ZH, auf Palette",
       "alt_en": "2000 new surplus cartons 240x180x140 mm in Ossingen on a pallet"
+    },
+    {
+      "n": 7,
+      "dims": [
+        370,
+        237,
+        205
+      ],
+      "qty": 600,
+      "approx": false,
+      "per": 0.99,
+      "total": 594,
+      "place": "Necker",
+      "canton": "SG",
+      "double": false,
+      "pallets": null,
+      "img": "https://img.ricardostatic.ch/images/708c2561-d6c3-4b60-bcfe-d05ba5b73846/t_1000x750/600stk-neue-versandkartons-370x237xh205mm-statt-990",
+      "w": 1000,
+      "h": 661,
+      "new_ref": 1.65,
+      "alt_de": "600 neue Restposten-Kartons 370 × 237 × 205 mm pro Palette in Necker SG, 27 Paletten verfügbar, flach auf Palette",
+      "alt_en": "600 new surplus cartons 370x237x205 mm per pallet in Necker, 27 pallets available, flat-packed on a pallet"
     }
   ]
 }

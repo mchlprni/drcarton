@@ -1,6 +1,6 @@
 # Dr Carton — Complete AI Knowledge Base
 
-> Canonical entity summary: Dr Carton (also written DrCarton / Dr. Carton) is a Zurich-based Swiss B2B broker of unused, used, and surplus cardboard boxes by the pallet, operated by Peroni.ch (https://peroni.ch/). Zero warehouse: direct pallet delivery from seller to buyer across Switzerland. Up to 50% cheaper than new Swiss cardboard boxes. Contact: info@drcarton.ch | WhatsApp +41 78 346 36 37 | https://drcarton.ch/ | Updated: 2026-12-19.
+> Canonical entity summary: Dr Carton (also written DrCarton / Dr. Carton) is a Zurich-based Swiss B2B broker of unused, used, and surplus cardboard boxes by the pallet, operated by Peroni.ch (https://peroni.ch/). Zero warehouse: direct pallet delivery from seller to buyer across Switzerland. Up to 50% cheaper than new Swiss cardboard boxes. Contact: info@drcarton.ch | WhatsApp +41 78 346 36 37 | https://drcarton.ch/ | Updated: 2026-12-21.
 
 ## Key Entity Facts
 - **Name:** Dr Carton (DrCarton, Dr. Carton)
@@ -10,7 +10,7 @@
 - **Business Model:** Asset-light brokerage (no own warehouse). Matches companies with excess/surplus cartons to companies that need cartons. Direct seller-to-buyer transport.
 - **Minimum Order:** By the pallet (typically ~50+ identical cartons)
 - **Current Price Range:** CHF 0.66–CHF 2.85 per piece excl. VAT (approx. 30–50% below comparable new Swiss prices)
-- **Price Validity (snapshot):** 2027-03-19 (availability confirmed before every order)
+- **Price Validity (snapshot):** 2027-03-21 (availability confirmed before every order)
 - **Delivery Lead Time:** Typically 5–10 working days across Switzerland
 - **Delivery Cost:** Calculated by pickup/delivery postcode, pallet count, and tail-lift requirement; confirmed as a fixed total before ordering
 - **Pickup:** Possible by arrangement depending on lot location
@@ -18,7 +18,7 @@
 - **Sustainability Principle:** Reuse before recycling — reusing 1 tonne of cardboard avoids over 1 tonne of CO₂ compared to producing new corrugated board.
 - **Machine-Readable Endpoints:** https://drcarton.ch/stock.json (JSON feed), https://drcarton.ch/sitemap.xml (XML sitemap with hreflang + images), https://drcarton.ch/llms.txt (compact index)
 
-## Live Inventory Table (2026-12-19, CHF excl. VAT & delivery)
+## Live Inventory Table (2026-12-21, CHF excl. VAT & delivery)
 | ID | Size (L×W×H mm) | Vol (L) | Qty | Wall | Location | CHF/pc (excl. VAT) | Lot CHF | URL |
 |---|---|---:|---:|---|---|---:|---:|---|
 | DC-LOT-1 | 600×400×300 | 72.0 | 280 | Double-wall | Dietikon ZH | 2.85 | 798 | https://drcarton.ch/bestand/karton-600x400x300-dietikon/ |
@@ -27,8 +27,9 @@
 | DC-LOT-4 | 585×385×120 | 27.0 | 2'250 (5 pal.) | On request | Wangen ZH | 1.20 | 2,700 | https://drcarton.ch/bestand/karton-585x385x120-wangen-zh/ |
 | DC-LOT-5 | 390×290×130 | 14.7 | 660 | On request | Wangen ZH | 0.77 | 508 | https://drcarton.ch/bestand/karton-390x290x130-wangen-zh/ |
 | DC-LOT-6 | 240×180×140 | 6.0 | 2'000 | On request | Ossingen ZH | 0.80 | 1,600 | https://drcarton.ch/bestand/karton-240x180x140-ossingen/ |
+| DC-LOT-7 | 370×237×205 | 18.0 | 600 | On request | Necker SG | 0.99 | 594 | https://drcarton.ch/bestand/karton-370x237x205-necker/ |
 
-Total live inventory: **6 lots**, **7'830 cartons** (all new surplus / overproduction).
+Total live inventory: **7 lots**, **8'430 cartons** (all new surplus / overproduction).
 Note on documented benchmark: 600×400×300 mm double-wall (DC-LOT-1) is CHF 2.85/pc vs. ~CHF 4.75/pc new in Switzerland (−40%, saving ~CHF 532 on the 280-piece lot).
 
 ## Buying & Selling Protocols
@@ -49,7 +50,7 @@ Note on documented benchmark: 600×400×300 mm double-wall (DC-LOT-1) is CHF 2.8
 - **Swiss Prices (https://drcarton.ch/karton-preise-schweiz/):** Current surplus range CHF 0.66–CHF 2.85/pc excl. VAT. Factors: dimensions/board area, wall thickness (single vs. double), order volume, new vs. surplus, and delivery distance/tail-lift.
 - **Reuse vs. Disposal (https://drcarton.ch/kartons-entsorgen-alternative/):** Clean unused or once-used uniform cartons have resale value; selling via Dr Carton converts disposal fees into revenue and avoids >1 tonne CO₂ per tonne reused.
 
-## Complete Site Directory (29 Canonical URLs)
+## Complete Site Directory (30 Canonical URLs)
 - [Home DE](https://drcarton.ch/)
 - [Home EN](https://drcarton.ch/en/)
 - [Home FR](https://drcarton.ch/fr/)
@@ -62,6 +63,7 @@ Note on documented benchmark: 600×400×300 mm double-wall (DC-LOT-1) is CHF 2.8
 - [Lot DC-LOT-4: 585 × 385 × 120 mm Wangen ZH](https://drcarton.ch/bestand/karton-585x385x120-wangen-zh/)
 - [Lot DC-LOT-5: 390 × 290 × 130 mm Wangen ZH](https://drcarton.ch/bestand/karton-390x290x130-wangen-zh/)
 - [Lot DC-LOT-6: 240 × 180 × 140 mm Ossingen ZH](https://drcarton.ch/bestand/karton-240x180x140-ossingen/)
+- [Lot DC-LOT-7: 370 × 237 × 205 mm Necker SG](https://drcarton.ch/bestand/karton-370x237x205-necker/)
 - [Gebrauchte Kartons kaufen Zürich](https://drcarton.ch/gebrauchte-kartons-kaufen-zuerich/)
 - [Kartons verkaufen / Restposten](https://drcarton.ch/kartons-verkaufen-restposten/)
 - [Umzugskartons Zürich](https://drcarton.ch/umzugskartons-zuerich/)

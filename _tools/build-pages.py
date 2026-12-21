@@ -274,7 +274,7 @@ def product_ld(l):
         "@id": l["url"] + "#product",
         "name": lot_title(l),
         "description": l["alt"] + f". Preis {chf(l['per'])} pro Stück exkl. MwSt., {chf0(l['total'])} für den ganzen Posten. Direktlieferung ganze Schweiz in 5–10 Werktagen.",
-        "image": SITE + l["img"],
+        "image": (l["img"] if l["img"].startswith("http") else SITE + l["img"]),
         "sku": f"DC-LOT-{l['n']}",
         "brand": BRAND_LD,
         "category": "Wellpappe-Kartons / Versandkartons",
@@ -491,7 +491,7 @@ pages["bestand/index.html"] = page(
                     "position": i + 1,
                     "url": l["url"],
                     "name": lot_title(l),
-                    "image": SITE + l["img"],
+                    "image": (l["img"] if l["img"].startswith("http") else SITE + l["img"]),
                     "price": f"{l['per']:.2f}",
                     "priceCurrency": "CHF",
                     "validFrom": TODAY,
@@ -513,7 +513,7 @@ pages["bestand/index.html"] = page(
             "offerCount": len(LOTS),
             "availability": "https://schema.org/InStock",
             "url": SITE + "/bestand/",
-            "image": SITE + LOTS[0]["img"],
+            "image": (LOTS[0]["img"] if LOTS[0]["img"].startswith("http") else SITE + LOTS[0]["img"]),
             "validFrom": TODAY,
             "priceValidUntil": PRICE_VALID_UNTIL,
             "seller": ORG,
@@ -776,7 +776,7 @@ stock_feed = {
             "recommended_uses": l["fit"],
             "location": l["where"],
             "canton": l["canton"],
-            "image": SITE + l["img"],
+            "image": (l["img"] if l["img"].startswith("http") else SITE + l["img"]),
             "quote_whatsapp_url": wa(lot_wa_msg(l)),
         }
         for l in LOTS
@@ -861,7 +861,7 @@ def xhtml_links(cluster):
 
 
 def img_tags(imgs):
-    return "".join(f"<image:image><image:loc>{SITE + path}</image:loc><image:title>{esc(title)}</image:title></image:image>" for path, title in imgs)
+    return "".join(f"<image:image><image:loc>{path if path.startswith("http") else SITE + path}</image:loc><image:title>{esc(title)}</image:title></image:image>" for path, title in imgs)
 
 
 entries = [

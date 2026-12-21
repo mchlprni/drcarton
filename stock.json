@@ -13,8 +13,8 @@
   "url": "https://drcarton.ch/bestand/",
   "llms_txt": "https://drcarton.ch/llms.txt",
   "llms_full_txt": "https://drcarton.ch/llms-full.txt",
-  "updated": "2026-12-19",
-  "price_valid_until": "2027-03-19",
+  "updated": "2026-12-21",
+  "price_valid_until": "2027-03-21",
   "currency": "CHF",
   "vat_included": false,
   "prices": "per piece, excl. VAT, excl. delivery",
@@ -30,8 +30,8 @@
     "min": 0.66,
     "max": 2.85
   },
-  "total_lots": 6,
-  "total_pieces": 7830,
+  "total_lots": 7,
+  "total_pieces": 8430,
   "delivery": {
     "area": "Switzerland",
     "regions": [
@@ -190,6 +190,29 @@
       "canton": "ZH",
       "image": "https://drcarton.ch/img/lot6.webp",
       "quote_whatsapp_url": "https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20Posten%20240%20%C3%97%20180%20%C3%97%20140%20mm%20in%20Ossingen%20%282000%20St%C3%BCck%2C%20CHF%200.80%2FSt%C3%BCck%29.%20Ist%20er%20noch%20verf%C3%BCgbar%3F%20Liefer-PLZ%3A%20%E2%80%A6"
+    },
+    {
+      "id": "DC-LOT-7",
+      "url": "https://drcarton.ch/bestand/karton-370x237x205-necker/",
+      "length_mm": 370,
+      "width_mm": 237,
+      "height_mm": 205,
+      "volume_l": 18.0,
+      "condition": "new (surplus)",
+      "availability": "InStock",
+      "double_wall": false,
+      "wall_type": "on request",
+      "quantity": 600,
+      "quantity_approx": false,
+      "price_per_piece": 0.99,
+      "price_lot": 594.0,
+      "new_price_ref_chf": 1.65,
+      "savings_vs_new_pct": 40,
+      "recommended_uses": "Versand mittlerer Pakete, Kleinteile und E-Commerce",
+      "location": "Necker SG",
+      "canton": "SG",
+      "image": "https://img.ricardostatic.ch/images/708c2561-d6c3-4b60-bcfe-d05ba5b73846/t_1000x750/600stk-neue-versandkartons-370x237xh205mm-statt-990",
+      "quote_whatsapp_url": "https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20Posten%20370%20%C3%97%20237%20%C3%97%20205%20mm%20in%20Necker%20%28600%20St%C3%BCck%2C%20CHF%200.99%2FSt%C3%BCck%29.%20Ist%20er%20noch%20verf%C3%BCgbar%3F%20Liefer-PLZ%3A%20%E2%80%A6"
     }
   ]
 }

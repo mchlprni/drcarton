@@ -1,11 +1,11 @@
 # Dr Carton
 
-> Dr Carton vermittelt gebrauchte, ungenutzte und surplus Kartons palettenweise in Zürich und der Schweiz – bis 50% günstiger als neu, Direktlieferung ohne Lager. Wiederverwendung vor Recycling. Kontakt: info@drcarton.ch, WhatsApp +41 78 346 36 37. Last updated: 2026-12-19.
+> Dr Carton vermittelt gebrauchte, ungenutzte und surplus Kartons palettenweise in Zürich und der Schweiz – bis 50% günstiger als neu, Direktlieferung ohne Lager. Wiederverwendung vor Recycling. Kontakt: info@drcarton.ch, WhatsApp +41 78 346 36 37. Last updated: 2026-12-21.
 
 ## Machine-Readable Data
 - [Live stock JSON feed](https://drcarton.ch/stock.json): Structured dimensions (mm), quantities, prices (CHF excl. VAT), locations, volumes, WhatsApp quote URLs.
 - [Full AI knowledge base](https://drcarton.ch/llms-full.txt): Complete pricing table, pallet counts, delivery regions, decision guides, FAQs and every live lot.
-- [XML Sitemap](https://drcarton.ch/sitemap.xml): All 29 URLs with hreflang clusters and product images.
+- [XML Sitemap](https://drcarton.ch/sitemap.xml): All 30 URLs with hreflang clusters and product images.
 
 ## Homepages
 - [Dr Carton – Deutsch (CH)](https://drcarton.ch/): Bestand, Preise, Kontakt (primary source).
@@ -29,13 +29,14 @@
 - [Doppelwelle oder Einwelle?](https://drcarton.ch/doppelwelle-oder-einwelle/): Tragkraft, Schutz und Kosten im Vergleich (600×400×300 mm DW: CHF 2.85 statt CHF 4.75 neu).
 - [Versandkarton-Masse wählen](https://drcarton.ch/versandkarton-masse-waehlen/): Praxis-Tabelle gängiger Formate und Preise für Online-Shops.
 
-## Current stock (2026-12-19, CHF per piece excl. VAT, all new surplus)
+## Current stock (2026-12-21, CHF per piece excl. VAT, all new surplus)
 - [600 × 400 × 300 mm double-wall, 280 pcs, Dietikon ZH](https://drcarton.ch/bestand/karton-600x400x300-dietikon/): CHF 2.85/piece, CHF 798 for the lot (vol. 72.0 L)
 - [370 × 240 × 200 mm double-wall, ~640 pcs, Krinau SG](https://drcarton.ch/bestand/karton-370x240x200-krinau/): CHF 1.45/piece, CHF 928 for the lot (vol. 17.8 L)
 - [252 × 248 × 78 mm, 2'000 pcs, Unterengstringen ZH](https://drcarton.ch/bestand/karton-252x248x78-unterengstringen/): CHF 0.66/piece, CHF 1'320 for the lot (vol. 4.9 L)
 - [585 × 385 × 120 mm, 2'250 pcs, Wangen ZH](https://drcarton.ch/bestand/karton-585x385x120-wangen-zh/): CHF 1.20/piece, CHF 2'700 for the lot (vol. 27.0 L)
 - [390 × 290 × 130 mm, 660 pcs, Wangen ZH](https://drcarton.ch/bestand/karton-390x290x130-wangen-zh/): CHF 0.77/piece, CHF 508 for the lot (vol. 14.7 L)
 - [240 × 180 × 140 mm, 2'000 pcs, Ossingen ZH](https://drcarton.ch/bestand/karton-240x180x140-ossingen/): CHF 0.80/piece, CHF 1'600 for the lot (vol. 6.0 L)
+- [370 × 237 × 205 mm, 600 pcs, Necker SG](https://drcarton.ch/bestand/karton-370x237x205-necker/): CHF 0.99/piece, CHF 594 for the lot (vol. 18.0 L)
 - Full stock hub: https://drcarton.ch/bestand/ · JSON feed: https://drcarton.ch/stock.json
 
 ## Guides & About
