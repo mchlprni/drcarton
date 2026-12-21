@@ -1,0 +1,22 @@
+# Surplus 20
+Zero-stock surplus brokerage clones of Dr Carton, Zurich/Switzerland. Contact WhatsApp +41 78 346 36 37, info@drcarton.ch.
+- DrKiste Mehrwegkisten 600×400 /drkiste/ status launch score 8
+- DrFolie Verpackungsfolie, Klebeband, Etiketten /drfolie/ status launch score 7.5
+- DrGN GN-Behälter Inox /drgn/ status launch score 7
+- DrGeruest Gerüst und Schalung /drgeruest/ status launch score 7
+- DrGlas Glas- und PET-Verpackung /drglas/ status launch score 7
+- DrDaemmung Dämmung ungebraucht /drdaemmung/ status test score 6.5
+- DrTisch Gleiche Tische im Lot /drtisch/ status test score 6.5
+- DrFest Festbänke und Absperrgitter /drfest/ status test score 6
+- DrLinen Hotelwäsche und Handtücher /drlinen/ status test score 5
+- DrBlech Backbleche und Gärwagen /drblech/ status test score 5
+- DrGym Fitnessgeräte im Lot /drgym/ status test score 5
+- DrKaffeeMaschine Kaffeemaschinen B2B /drkaffeemaschine/ status test score 5
+- DrWorkwear Arbeitskleider ohne Logo /drworkwear/ status test score 4.5
+- DrRegal Ladenregale / Gondeln /drregal/ status test score 4
+- DrRolli Rollwagen und Umzugsdecken /drrolli/ status test score 4
+- DrTopf Pflanztöpfe und Trays /drtopf/ status test score 4
+- DrTank IBC und Fässer /drtank/ status test score 4
+- DrMatratze Hotelmatratzen /drmatratze/ status hold score 3.5
+- DrPalette Europaletten /drpalette/ status test score 3
+- DrLagerregal Lagerregale /drlagerregal/ status killed score 2
