@@ -27,9 +27,9 @@
 | DC-LOT-4 | 585×385×120 | 27.0 | 2'250 (5 pal.) | On request | Wangen ZH | 1.20 | 2,700 | https://drcarton.ch/bestand/karton-585x385x120-wangen-zh/ |
 | DC-LOT-5 | 390×290×130 | 14.7 | 660 | On request | Wangen ZH | 0.77 | 508 | https://drcarton.ch/bestand/karton-390x290x130-wangen-zh/ |
 | DC-LOT-6 | 240×180×140 | 6.0 | 2'000 | On request | Ossingen ZH | 0.80 | 1,600 | https://drcarton.ch/bestand/karton-240x180x140-ossingen/ |
-| DC-LOT-7 | 370×237×205 | 18.0 | 600 | On request | Necker SG | 0.99 | 594 | https://drcarton.ch/bestand/karton-370x237x205-necker/ |
+| DC-LOT-7 | 370×237×205 | 18.0 | 600 per pallet (27 pallets available) | On request | Necker SG | 0.99 | 594 | https://drcarton.ch/bestand/karton-370x237x205-necker/ |
 
-Total live inventory: **7 lots**, **8'430 cartons** (all new surplus / overproduction).
+Total live inventory: **7 lots**, **24'030 cartons** (all new surplus / overproduction).
 Note on documented benchmark: 600×400×300 mm double-wall (DC-LOT-1) is CHF 2.85/pc vs. ~CHF 4.75/pc new in Switzerland (−40%, saving ~CHF 532 on the 280-piece lot).
 
 ## Buying & Selling Protocols

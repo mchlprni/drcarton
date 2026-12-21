@@ -1,0 +1,53 @@
+{
+  "lang": "it",
+  "path": "/it/",
+  "inLanguage": "it-CH",
+  "card": {
+    "from": "da",
+    "unit": "/ pezzo",
+    "vat": "(IVA esclusa)",
+    "total_label": "totale per il lotto",
+    "delivery_line": "5–10 giorni lavorativi",
+    "delivery_cost": "in base al NPA, confermato prima",
+    "labels": {
+      "deliveryTime": "Tempi di consegna",
+      "deliveryCost": "Costo di consegna",
+      "quantity": "Quantità",
+      "size": "Misure",
+      "condition": "Condizione",
+      "location": "Luogo",
+      "type": "Tipo"
+    },
+    "inquire": "Chiedi su WhatsApp",
+    "add": "+ Aggiungi alla richiesta",
+    "condition_new": "Nuovi",
+    "wall_double": "Doppia onda",
+    "wall_unknown": "su richiesta",
+    "qty": "{q} cartoni",
+    "qty_pallets": "{q} cartoni ({p} pallet × {pp})",
+    "qty_per_pallet": "{q} cartoni per pallet ({p} pallet disponibili)",
+    "approx_qty": "~",
+    "approx_size": "ca. ",
+    "dims": [
+      "L",
+      "P",
+      "H"
+    ],
+    "wa_intro": "Buongiorno Dr Carton, sono interessato a questo lotto del vostro stock attuale:",
+    "wa_ask": "È ancora disponibile? Quanto costerebbe la consegna?",
+    "wa_unit": "pezzo (IVA esclusa)"
+  },
+  "ld": {
+    "list_name": "Disponibilità attuale di scatole usate e surplus",
+    "name": "Scatola di cartone {size} – {place}",
+    "desc_double": "{q} scatole surplus nuove doppia onda {size} a {place}. {price}/pezzo IVA esclusa, consegna diretta in Svizzera.",
+    "desc": "{q} scatole surplus nuove {size} a {place}. {price}/pezzo IVA esclusa, consegna diretta in Svizzera.",
+    "category": "Scatole in cartone ondulato / spedizione",
+    "prop_volume": "Volume",
+    "prop_wall": "Onda",
+    "wall_double": "Doppia onda",
+    "wall_unknown": "Su richiesta",
+    "unit_text": "pezzo",
+    "pallets_note": "Prezzo per pallet da {q} pezzi, {p} pallet disponibili."
+  }
+}
