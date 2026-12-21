@@ -1,0 +1,53 @@
+{
+  "lang": "de",
+  "path": "/",
+  "inLanguage": "de-CH",
+  "card": {
+    "from": "ab",
+    "unit": "/ Stück",
+    "vat": "(exkl. MwSt.)",
+    "total_label": "gesamt für die Partie",
+    "delivery_line": "5–10 Werktage",
+    "delivery_cost": "nach PLZ, vorab bestätigt",
+    "labels": {
+      "deliveryTime": "Lieferzeit",
+      "deliveryCost": "Lieferkosten",
+      "quantity": "Menge",
+      "size": "Masse",
+      "condition": "Zustand",
+      "location": "Standort",
+      "type": "Typ"
+    },
+    "inquire": "Per WhatsApp anfragen",
+    "add": "+ Zur Anfrage hinzufügen",
+    "condition_new": "Neu",
+    "wall_double": "2-wellig",
+    "wall_unknown": "auf Anfrage",
+    "qty": "{q} Kartons",
+    "qty_pallets": "{q} Kartons ({p} Paletten × {pp})",
+    "qty_per_pallet": "{q} Kartons pro Palette ({p} Paletten verfügbar)",
+    "approx_qty": "~",
+    "approx_size": "ca. ",
+    "dims": [
+      "L",
+      "B",
+      "H"
+    ],
+    "wa_intro": "Guten Tag Dr Carton, ich interessiere mich für diese Partie aus Ihrem aktuellen Bestand:",
+    "wa_ask": "Ist sie noch verfügbar? Was würde die Lieferung kosten?",
+    "wa_unit": "Stück (exkl. MwSt.)"
+  },
+  "ld": {
+    "list_name": "Aktueller Bestand gebrauchter und surplus Kartons",
+    "name": "Karton {size} – {place}",
+    "desc_double": "{q} neue Doppelwelle-Restposten-Kartons {size} in {place}. Preis {price}/Stück exkl. MwSt., Direktlieferung Schweiz.",
+    "desc": "{q} neue Restposten-Kartons {size} in {place}. Preis {price}/Stück exkl. MwSt., Direktlieferung Schweiz.",
+    "category": "Wellpappe-Kartons / Versandkartons",
+    "prop_volume": "Volumen",
+    "prop_wall": "Wellpappe",
+    "wall_double": "Doppelwelle",
+    "wall_unknown": "auf Anfrage",
+    "unit_text": "Stück",
+    "pallets_note": "Preis pro Palette à {q} Stück, {p} Paletten verfügbar."
+  }
+}

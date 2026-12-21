@@ -31,7 +31,7 @@
     "max": 2.85
   },
   "total_lots": 7,
-  "total_pieces": 8430,
+  "total_pieces": 24030,
   "delivery": {
     "area": "Switzerland",
     "regions": [
@@ -204,6 +204,8 @@
       "wall_type": "on request",
       "quantity": 600,
       "quantity_approx": false,
+      "quantity_per": "pallet",
+      "pallets_available": 27,
       "price_per_piece": 0.99,
       "price_lot": 594.0,
       "new_price_ref_chf": 1.65,
@@ -211,8 +213,8 @@
       "recommended_uses": "Versand mittlerer Pakete, Kleinteile und E-Commerce",
       "location": "Necker SG",
       "canton": "SG",
-      "image": "https://img.ricardostatic.ch/images/708c2561-d6c3-4b60-bcfe-d05ba5b73846/t_1000x750/600stk-neue-versandkartons-370x237xh205mm-statt-990",
-      "quote_whatsapp_url": "https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20Posten%20370%20%C3%97%20237%20%C3%97%20205%20mm%20in%20Necker%20%28600%20St%C3%BCck%2C%20CHF%200.99%2FSt%C3%BCck%29.%20Ist%20er%20noch%20verf%C3%BCgbar%3F%20Liefer-PLZ%3A%20%E2%80%A6"
+      "image": "https://drcarton.ch/img/lot7.webp",
+      "quote_whatsapp_url": "https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20interessiere%20mich%20f%C3%BCr%20den%20Posten%20370%20%C3%97%20237%20%C3%97%20205%20mm%20in%20Necker%20%28600%20St%C3%BCck%20pro%20Palette%20%2827%20Paletten%20verf%C3%BCgbar%29%2C%20CHF%200.99%2FSt%C3%BCck%29.%20Ist%20er%20noch%20verf%C3%BCgbar%3F%20Liefer-PLZ%3A%20%E2%80%A6"
     }
   ]
 }

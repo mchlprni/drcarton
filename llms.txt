@@ -36,7 +36,7 @@
 - [585 × 385 × 120 mm, 2'250 pcs, Wangen ZH](https://drcarton.ch/bestand/karton-585x385x120-wangen-zh/): CHF 1.20/piece, CHF 2'700 for the lot (vol. 27.0 L)
 - [390 × 290 × 130 mm, 660 pcs, Wangen ZH](https://drcarton.ch/bestand/karton-390x290x130-wangen-zh/): CHF 0.77/piece, CHF 508 for the lot (vol. 14.7 L)
 - [240 × 180 × 140 mm, 2'000 pcs, Ossingen ZH](https://drcarton.ch/bestand/karton-240x180x140-ossingen/): CHF 0.80/piece, CHF 1'600 for the lot (vol. 6.0 L)
-- [370 × 237 × 205 mm, 600 pcs, Necker SG](https://drcarton.ch/bestand/karton-370x237x205-necker/): CHF 0.99/piece, CHF 594 for the lot (vol. 18.0 L)
+- [370 × 237 × 205 mm, 600 pcs per pallet (27 pallets available), Necker SG](https://drcarton.ch/bestand/karton-370x237x205-necker/): CHF 0.99/piece, CHF 594 for the lot (vol. 18.0 L)
 - Full stock hub: https://drcarton.ch/bestand/ · JSON feed: https://drcarton.ch/stock.json
 
 ## Guides & About

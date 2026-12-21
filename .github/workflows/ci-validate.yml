@@ -49,6 +49,7 @@ jobs:
               os.path.relpath(os.path.join(dp, f), ".")
               for dp, _, fs in os.walk(".")
               if "/.git" not in dp and "/_tools" not in dp and "/.github" not in dp
+              and not dp.startswith("./surplus-20")  # standalone sub-site with its own sitemap.xml
               for f in fs if f.endswith(".html")
           )
           page_urls, hreflang_map = set(), {}
@@ -78,6 +79,20 @@ jobs:
                   elif not os.path.exists(p): errors.append(f"[{hf}] broken link {h}")
               for im in re.findall(r'<img[^>]*src=["\'](/[^"\']*)', body):
                   if not os.path.exists(im.lstrip("/")): errors.append(f"[{hf}] broken img {im}")
+
+          # homepages must show exactly the lots of data/lots.json (cards, JSON-LD, inquiry cart)
+          want = [l["n"] for l in lots]
+          for hp in ["index.html", "en/index.html", "fr/index.html", "it/index.html", "rm/index.html"]:
+              raw = open(hp, encoding="utf-8").read()
+              cards = [int(x) for x in re.findall(r'<article class="lot" id="lot-(\d+)"', raw)]
+              cart = [x["n"] for x in json.loads(re.search(r'"lots":(\[.*?\]),"lp"', raw).group(1))]
+              graph = json.loads(re.search(r'application/ld\+json">(.*?)</script>', raw, re.S).group(1))["@graph"]
+              il = next(n for n in graph if n.get("@type") == "ItemList")
+              ld = [int(e["item"]["sku"].split("-")[-1]) for e in il["itemListElement"]]
+              for name, got in (("cards", cards), ("inquiry cart", cart), ("JSON-LD", ld)):
+                  if got != want: errors.append(f"[{hp}] {name} lots {got} != data/lots.json {want}")
+              for im in re.findall(r'<img[^>]*class="lot-photo"[^>]*src="(https?://[^"]+)"', raw):
+                  errors.append(f"[{hp}] hotlinked lot image {im}: save it under img/")
 
           if page_urls != set(sm_urls):
               errors.append(f"Sitemap mismatch: {page_urls ^ set(sm_urls)}")

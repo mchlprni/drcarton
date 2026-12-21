@@ -1,0 +1,234 @@
+"""Stock parts of the five language homepages (/, /en/, /fr/, /it/, /rm/), generated from data/.
+
+Called by build-pages.py. The homepages stay hand-designed static HTML; only the parts that
+depend on the stock are rewritten, so a lot is added, changed or retired in data/lots.json alone:
+
+  - the lot cards between <!--lots:start--> and <!--lots:end--> in #stock
+  - the ItemList (Product + Offer per lot) in the page's JSON-LD graph, plus WebPage.dateModified
+  - the inquiry-cart lot list (C.lots) in the inline script
+  - the lowest price ("ab CHF 0.66") in the meta / og / twitter descriptions
+
+Per-language wording lives in data/i18n/<lang>.json (card labels, quantity phrasing, WhatsApp
+text, JSON-LD names). Alt texts per language live on each lot in data/lots.json (alt_de ... alt_rm).
+"""
+import html
+import json
+import os
+import re
+from urllib.parse import quote
+
+LANGS = ["de", "en", "fr", "it", "rm"]
+WA = "41783463637"
+# "ab / from / dès / da CHF 0.66": the lowest price quoted in page descriptions
+MIN_PRICE_RE = re.compile(r"(\b(?:ab|from|dès|da) CHF )\d+\.\d\d")
+
+
+def _esc(s):
+    """Escape for attribute values."""
+    return html.escape(str(s), quote=True)
+
+
+def _txt(s):
+    """Escape for text nodes (keeps the Swiss thousands apostrophe readable)."""
+    return html.escape(str(s), quote=False)
+
+
+def _num(x):
+    return f"{x:,}".replace(",", "'")
+
+
+def _chf0(x):
+    return f"CHF {x:,.0f}".replace(",", "'")
+
+
+def _wa(text):
+    # like JS encodeURIComponent, but ' is encoded too so the URL survives HTML attributes as-is
+    return f"https://wa.me/{WA}?text=" + quote(text, safe="-_.!~*()")
+
+
+def short_place(r):
+    p, c = r["place"], r["canton"]
+    return p[: -len(c) - 1] if p.endswith(" " + c) else p
+
+
+def size_text(r, card):
+    a, b, h = card["dims"]
+    d = r["dims"]
+    return f"{card['approx_size'] if r.get('approx') else ''}{a}{d[0]} × {b}{d[1]} × {h}{d[2]} mm"
+
+
+def qty_text(r, card):
+    q = (card["approx_qty"] if r.get("approx") else "") + _num(r["qty"])
+    if r.get("pallets_available"):
+        return card["qty_per_pallet"].format(q=q, p=r["pallets_available"])
+    if r.get("pallets"):
+        return card["qty_pallets"].format(q=q, p=r["pallets"], pp=_num(round(r["qty"] / r["pallets"])))
+    return card["qty"].format(q=q)
+
+
+def cart_line(r, card):
+    """One lot as it appears in the WhatsApp/e-mail text (single lot and multi-lot cart)."""
+    parts = [qty_text(r, card), size_text(r, card), card["condition_new"]]
+    if r.get("double"):
+        parts.append(card["wall_double"])
+    parts.append(short_place(r))
+    return f"{', '.join(parts)} — {_chf0(r['total'])} / {r['per']:.2f} {card['wa_unit']}"
+
+
+def card_html(r, t):
+    c = t["card"]
+    n = r["n"]
+    L = c["labels"]
+    alt = r.get("alt_" + t["lang"]) or r["alt_en"]
+    pos = f' style="object-position: {r["img_pos"]}"' if r.get("img_pos") else ""
+    wa_text = "\n".join([c["wa_intro"], "• " + cart_line(r, c), "", c["wa_ask"]])
+    wall = c["wall_double"] if r.get("double") else c["wall_unknown"]
+
+    def row(icon, key, field, val, extra=""):
+        cls = ' class="icon-wide"' if icon in ("s3", "s4") else ""
+        return (
+            f'                <div class="lot-row{extra}"><svg{cls} aria-hidden="true"><use href="#{icon}"/></svg>'
+            f'<span><span data-label="{key}">{_txt(L[key])}</span>: <span class="val" id="lot{n}-{field}">{_txt(val)}</span></span></div>\n'
+        )
+
+    return (
+        f'          <article class="lot" id="lot-{n}">\n'
+        f'            <figure class="lot-img">\n'
+        f'              <img class="lot-photo" src="{r["img"]}" alt="{_esc(alt)}" width="{r["w"]}" height="{r["h"]}" loading="lazy"{pos}>\n'
+        f'              <svg class="lot-watermark" aria-hidden="true"><rect width="100%" height="100%" fill="url(#wm-shared)"/></svg>\n'
+        f'            </figure>\n'
+        f'            <div class="lot-body">\n'
+        f'              <div class="lot-price"><span class="price-from" id="lot{n}-price-from">{_txt(c["from"])}</span> <strong id="lot{n}-price-per">CHF {r["per"]:.2f}</strong> '
+        f'<span class="price-unit" id="lot{n}-price-unit">{_txt(c["unit"])}</span> <span class="price-vat" id="lot{n}-price-vat">{_txt(c["vat"])}</span></div>\n'
+        f'              <p class="lot-total"><strong id="lot{n}-price-total">{_chf0(r["total"])}</strong> <span id="lot{n}-price-total-label">{_txt(c["total_label"])}</span></p>\n'
+        f'              <div class="lot-rows">\n'
+        + row("s3", "deliveryTime", "delivery-line", c["delivery_line"])
+        + row("s4", "deliveryCost", "delivery-cost", c["delivery_cost"])
+        + row("s5", "quantity", "qty", qty_text(r, c))
+        + row("s6", "size", "size", size_text(r, c), " lot-row-size")
+        + row("s7", "condition", "condition", c["condition_new"])
+        + row("s8", "location", "place", short_place(r))
+        + row("s9", "type", "type", wall)
+        + f'              </div>\n'
+        f'              <div class="lot-actions">\n'
+        f'                <a class="btn btn-inquire" id="inquire-{n}" href="{_wa(wa_text)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s10"/></svg><span id="inquire-{n}-label">{_txt(c["inquire"])}</span></a>\n'
+        f'                <button type="button" class="btn btn-add" id="add-{n}" aria-pressed="false"><span id="add-{n}-label">{_txt(c["add"])}</span></button>\n'
+        f'              </div>\n'
+        f'            </div>\n'
+        f'          </article>\n'
+    )
+
+
+def product_node(r, t, site, slug_url, offer_extra):
+    c, ld = t["card"], t["ld"]
+    size = size_text(r, c)
+    place = short_place(r)
+    price = f"CHF {r['per']:.2f}"
+    desc = (ld["desc_double"] if r.get("double") else ld["desc"]).format(
+        q=r["qty"], size=size, place=place, price=price
+    )
+    stock_units = r["qty"] * (r.get("pallets_available") or 1)
+    if r.get("pallets_available"):
+        desc += " " + ld["pallets_note"].format(q=_num(r["qty"]), p=r["pallets_available"])
+    vol = round(r["dims"][0] * r["dims"][1] * r["dims"][2] / 1e6, 1)
+    offer = {
+        "@type": "Offer",
+        "url": slug_url,
+        "price": f"{r['per']:.2f}",
+        "priceCurrency": "CHF",
+        "priceValidUntil": offer_extra["priceValidUntil"],
+        "valueAddedTaxIncluded": False,
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": f"{r['per']:.2f}",
+            "priceCurrency": "CHF",
+            "valueAddedTaxIncluded": False,
+            "unitCode": "H87",
+            "unitText": ld["unit_text"],
+        },
+        "shippingDetails": offer_extra["shippingDetails"],
+        "inventoryLevel": {"@type": "QuantitativeValue", "value": stock_units},
+        "areaServed": "CH",
+        "seller": {"@id": site + "/#organization"},
+        "validFrom": offer_extra["validFrom"],
+        "hasMerchantReturnPolicy": offer_extra["hasMerchantReturnPolicy"],
+    }
+    return {
+        "@type": "Product",
+        "@id": f"{site}{t['path']}#lot-{r['n']}",
+        "name": ld["name"].format(size=size, place=place),
+        "description": desc,
+        "image": r["img"] if r["img"].startswith("http") else site + r["img"],
+        "sku": f"DC-LOT-{r['n']}",
+        "brand": {"@type": "Brand", "name": "Dr Carton"},
+        "category": ld["category"],
+        "itemCondition": "https://schema.org/NewCondition",
+        "url": slug_url,
+        "additionalProperty": [
+            {"@type": "PropertyValue", "name": ld["prop_volume"], "value": f"{vol:.1f} L"},
+            {"@type": "PropertyValue", "name": ld["prop_wall"], "value": ld["wall_double"] if r.get("double") else ld["wall_unknown"]},
+        ],
+        "offers": offer,
+    }
+
+
+def build_homepages(root, raw_lots, slug_urls, site, today, valid_until, shipping_ld, return_ld):
+    """Rewrite the stock parts of the 5 homepages in place. Returns the list of files changed."""
+    changed = []
+    min_per = min(r["per"] for r in raw_lots)
+    offer_extra = {
+        "priceValidUntil": valid_until,
+        "validFrom": today,
+        "shippingDetails": shipping_ld,
+        "hasMerchantReturnPolicy": return_ld,
+    }
+    for lg in LANGS:
+        t = json.load(open(os.path.join(root, "data", "i18n", lg + ".json"), encoding="utf-8"))
+        path = os.path.join(root, "index.html" if lg == "de" else f"{lg}/index.html")
+        s = open(path, encoding="utf-8").read()
+        orig = s
+
+        # 1. lot cards
+        cards = "".join(card_html(r, t) for r in raw_lots)
+        if "<!--lots:start-->" not in s:
+            # first run: wrap the existing hand-written cards in markers
+            s = re.sub(
+                r'(<div class="stock-grid">\n)(.*?)(        </div>\n      </section>)',
+                lambda m: m.group(1) + "<!--lots:start-->\n" + m.group(2) + "<!--lots:end-->\n" + m.group(3),
+                s, count=1, flags=re.S,
+            )
+        s, k = re.subn(r"<!--lots:start-->\n.*?<!--lots:end-->", lambda m: "<!--lots:start-->\n" + cards + "<!--lots:end-->", s, count=1, flags=re.S)
+        assert k == 1, f"{path}: lots markers not found"
+
+        # 2. JSON-LD ItemList + WebPage.dateModified
+        m = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', s, re.S)
+        data = json.loads(m.group(2))
+        for node in data["@graph"]:
+            if node.get("@type") == "ItemList" and node.get("@id", "").endswith("#stock"):
+                node["name"] = t["ld"]["list_name"]
+                node["numberOfItems"] = len(raw_lots)
+                node["itemListElement"] = [
+                    {"@type": "ListItem", "position": i + 1, "item": product_node(r, t, site, slug_urls[r["n"]], offer_extra)}
+                    for i, r in enumerate(raw_lots)
+                ]
+            if node.get("@type") == "WebPage":
+                node["dateModified"] = today
+                if "description" in node:
+                    node["description"] = MIN_PRICE_RE.sub(lambda k: k.group(1) + f"{min_per:.2f}", node["description"])
+        ld = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        s = s[: m.start(2)] + ld + s[m.end(2):]
+
+        # 3. inquiry cart lot list in the inline script
+        cart = json.dumps([{"n": r["n"], "s": cart_line(r, t["card"])} for r in raw_lots], ensure_ascii=False, separators=(",", ":"))
+        s, k = re.subn(r'("lots":)\[.*?\](,"lp":)', lambda m: m.group(1) + cart + m.group(2), s, count=1, flags=re.S)
+        assert k == 1, f"{path}: cart lot list not found"
+
+        # 4. lowest price ("ab CHF 0.66") in meta descriptions and WebPage.description
+        s = re.sub(r"<meta [^>]*>", lambda m: MIN_PRICE_RE.sub(lambda k: k.group(1) + f"{min_per:.2f}", m.group(0)), s)
+
+        if s != orig:
+            open(path, "w", encoding="utf-8").write(s)
+            changed.append(path)
+    return changed

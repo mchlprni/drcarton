@@ -1,0 +1,53 @@
+{
+  "lang": "fr",
+  "path": "/fr/",
+  "inLanguage": "fr-CH",
+  "card": {
+    "from": "dès",
+    "unit": "/ pièce",
+    "vat": "(hors TVA)",
+    "total_label": "au total pour le lot",
+    "delivery_line": "5–10 jours ouvrés",
+    "delivery_cost": "selon NPA, confirmé avant commande",
+    "labels": {
+      "deliveryTime": "Délai de livraison",
+      "deliveryCost": "Frais de livraison",
+      "quantity": "Quantité",
+      "size": "Dim.",
+      "condition": "État",
+      "location": "Lieu",
+      "type": "Type"
+    },
+    "inquire": "Demander sur WhatsApp",
+    "add": "+ Ajouter à la demande",
+    "condition_new": "Neuf",
+    "wall_double": "Double cannelure",
+    "wall_unknown": "sur demande",
+    "qty": "{q} cartons",
+    "qty_pallets": "{q} cartons ({p} palettes × {pp})",
+    "qty_per_pallet": "{q} cartons par palette ({p} palettes disponibles)",
+    "approx_qty": "~",
+    "approx_size": "env. ",
+    "dims": [
+      "L",
+      "l",
+      "H"
+    ],
+    "wa_intro": "Bonjour Dr Carton, je suis intéressé par ce lot de votre stock actuel :",
+    "wa_ask": "Est-il encore disponible ? Combien coûterait la livraison ?",
+    "wa_unit": "pièce (hors TVA)"
+  },
+  "ld": {
+    "list_name": "Stock actuel de cartons usagés et surplus",
+    "name": "Carton {size} – {place}",
+    "desc_double": "{q} cartons surplus neufs double cannelure {size} à {place}. {price}/pièce hors TVA, livraison directe en Suisse.",
+    "desc": "{q} cartons surplus neufs {size} à {place}. {price}/pièce hors TVA, livraison directe en Suisse.",
+    "category": "Cartons ondulés / cartons d’expédition",
+    "prop_volume": "Volume",
+    "prop_wall": "Cannelure",
+    "wall_double": "Double cannelure",
+    "wall_unknown": "Sur demande",
+    "unit_text": "pièce",
+    "pallets_note": "Prix par palette de {q} pièces, {p} palettes disponibles."
+  }
+}

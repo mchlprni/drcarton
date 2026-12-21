@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Builds the stock pages, guides, About page, stock feed, sitemap images and AI index files of drcarton.ch.
 
-    python3 _tools/build-pages.py        (run after node _tools/build-langs.js)
+    python3 _tools/build-pages.py        (Python 3 stdlib only, one pass)
 
-Reads the current lots from LOTDATA in index.html (the single source of the stock), then writes:
+Reads the stock from data/lots.json (the single source) and the homepage wording from
+data/i18n/<lang>.json, then writes:
+  index.html, en/ fr/ it/ rm/           lot cards, ItemList JSON-LD, inquiry cart, lowest price (see home.py)
   bestand/index.html                    stock hub (CollectionPage + OfferCatalog + AggregateOffer + DataFeed)
   bestand/<slug>/index.html             one page per lot (Product + Offer + shippingDetails + FAQPage)
   karton-preise-schweiz/, kartons-pro-palette/, kartons-lieferung-schweiz/, ueber-uns/
@@ -11,7 +13,7 @@ Reads the current lots from LOTDATA in index.html (the single source of the stoc
   sitemap.xml                           with hreflang clusters and image extensions
   llms.txt, llms-full.txt               AI search index and full structured knowledge base
   footer links on every page
-A lot that leaves LOTDATA keeps no page: delete its folder (the script lists stale ones).
+A lot that leaves data/lots.json keeps no page: delete its folder (the script lists stale ones).
 """
 import html, json, os, re, datetime
 
@@ -133,6 +135,7 @@ for r in LOTS_RAW:
     canton = r["canton"]
     double = bool(r.get("double"))
     pallets = r.get("pallets")
+    pallets_available = r.get("pallets_available")  # set when qty/total are per pallet
     ref = r.get("new_ref")
     size = f"{dims[0]} × {dims[1]} × {dims[2]} mm"
     slug = f"karton-{dims[0]}x{dims[1]}x{dims[2]}-{re.sub(r'[^a-z]+', '-', place.lower()).strip('-')}"
@@ -167,6 +170,9 @@ for r in LOTS_RAW:
             h=int(r["h"]),
             double=double,
             pallets=pallets,
+            pallets_available=pallets_available,
+            pp_de=(f" pro Palette ({pallets_available} Paletten verfügbar)" if pallets_available else ""),
+            pp_en=(f" per pallet ({pallets_available} pallets available)" if pallets_available else ""),
             vol=vol,
             fit=fit,
             new_ref=ref,
@@ -178,13 +184,13 @@ for r in LOTS_RAW:
 
 
 def lot_title(l):
-    return f"Karton {l['size']}{' Doppelwelle' if l['double'] else ''}, neu – {'ca. ' if l['approx'] else ''}{num(l['qty'])} Stück in {l['place']}"
+    return f"Karton {l['size']}{' Doppelwelle' if l['double'] else ''}, neu – {'ca. ' if l['approx'] else ''}{num(l['qty'])} Stück{' pro Palette' if l['pallets_available'] else ''} in {l['place']}"
 
 
 def lot_wa_msg(l):
     return (
         f"Hallo Dr Carton, ich interessiere mich für den Posten {l['size']} in {l['place']} "
-        f"({'ca. ' if l['approx'] else ''}{l['qty']} Stück, {chf(l['per'])}/Stück). Ist er noch verfügbar? Liefer-PLZ: …"
+        f"({'ca. ' if l['approx'] else ''}{l['qty']} Stück{l['pp_de']}, {chf(l['per'])}/Stück). Ist er noch verfügbar? Liefer-PLZ: …"
     )
 
 
@@ -262,7 +268,7 @@ def product_ld(l):
             "unitCode": "H87",
             "unitText": "Stück",
         },
-        "inventoryLevel": {"@type": "QuantitativeValue", "value": l["qty"]},
+        "inventoryLevel": {"@type": "QuantitativeValue", "value": l["qty"] * (l["pallets_available"] or 1)},
         "shippingDetails": shipping_details_ld(),
         "availableAtOrFrom": {
             "@type": "Place",
@@ -273,7 +279,7 @@ def product_ld(l):
         "@type": "Product",
         "@id": l["url"] + "#product",
         "name": lot_title(l),
-        "description": l["alt"] + f". Preis {chf(l['per'])} pro Stück exkl. MwSt., {chf0(l['total'])} für den ganzen Posten. Direktlieferung ganze Schweiz in 5–10 Werktagen.",
+        "description": l["alt"] + f". Preis {chf(l['per'])} pro Stück exkl. MwSt., {chf0(l['total'])} {'pro Palette' if l['pallets_available'] else 'für den ganzen Posten'}. Direktlieferung ganze Schweiz in 5–10 Werktagen.",
         "image": (l["img"] if l["img"].startswith("http") else SITE + l["img"]),
         "sku": f"DC-LOT-{l['n']}",
         "brand": BRAND_LD,
@@ -367,7 +373,7 @@ def faq_ld(faq):
 
 def stock_table(caption="Aktueller Bestand, Preise exkl. MwSt., Lieferung nach PLZ"):
     rows = "".join(
-        f'<tr><td><a href="/bestand/{l["slug"]}/">{l["size"]}</a></td><td>{"ca. " if l["approx"] else ""}{num(l["qty"])}</td><td>neu{", Doppelwelle" if l["double"] else ""}</td><td>{esc(l["place"])}</td><td>{chf(l["per"])}</td><td>{chf0(l["total"])}</td></tr>'
+        f'<tr><td><a href="/bestand/{l["slug"]}/">{l["size"]}</a></td><td>{"ca. " if l["approx"] else ""}{num(l["qty"])}{f" pro Palette ({l['pallets_available']} Pal.)" if l["pallets_available"] else ""}</td><td>neu{", Doppelwelle" if l["double"] else ""}</td><td>{esc(l["place"])}</td><td>{chf(l["per"])}</td><td>{chf0(l["total"])}</td></tr>'
         for l in LOTS
     )
     return f'<div class="tablewrap"><table><caption>{caption}</caption><thead><tr><th>Mass L × B × H</th><th>Menge</th><th>Zustand</th><th>Standort</th><th>pro Stück</th><th>Posten</th></tr></thead><tbody>{rows}</tbody></table></div><p class="small">Stand: {TODAY_DE}. Verfügbarkeit bestätigen wir vor jeder Bestellung, weil die Posten direkt beim Inhaber liegen.</p>'
@@ -382,7 +388,7 @@ for l in LOTS:
     dw_short = " DW" if l["double"] else ""
     title = f"Karton {l['dims'][0]}×{l['dims'][1]}×{l['dims'][2]} mm{dw_short} – {chf(l['per'])} | Dr Carton"
     desc = (
-        f"{'Ca. ' if l['approx'] else ''}{num(l['qty'])} neue Kartons {l['size']}"
+        f"{'Ca. ' if l['approx'] else ''}{num(l['qty'])} neue Kartons {l['size']}{' pro Palette' if l['pallets_available'] else ''}"
         f"{' (Doppelwelle)' if l['double'] else ''} in {l['where']}: {chf(l['per'])}/Stk. exkl. MwSt., "
         f"{chf0(l['total'])} Posten. Schweizweite Lieferung."
     )
@@ -410,13 +416,13 @@ for l in LOTS:
         else ""
     )
     body = (
-        f'<p class="lead">{"Ca. " if l["approx"] else ""}{num(l["qty"])} neue Kartons im Mass {l["size"]}{", doppelwellig" if l["double"] else ""}, Standort {esc(l["where"])}. '
-        f'Preis: <strong>{chf(l["per"])} pro Stück</strong> exkl. MwSt., {chf0(l["total"])} für den ganzen Posten.</p>'
+        f'<p class="lead">{"Ca. " if l["approx"] else ""}{num(l["qty"])} neue Kartons{" pro Palette" if l["pallets_available"] else ""} im Mass {l["size"]}{", doppelwellig" if l["double"] else ""}, Standort {esc(l["where"])}. '
+        f'Preis: <strong>{chf(l["per"])} pro Stück</strong> exkl. MwSt., {chf0(l["total"])} {"pro Palette" if l["pallets_available"] else "für den ganzen Posten"}.</p>'
         f'<figure class="lotfig"><img class="lotimg" src="{l["img"]}" alt="{esc(l["alt"])}" width="{l["w"]}" height="{l["h"]}">{WM_SVG}</figure>'
         f'<div class="cta"><a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Diesen Posten anfragen</a></div>'
         f'<h2>Daten zum Posten</h2><div class="tablewrap"><table class="facts"><tbody>'
         f'<tr><td>Mass (L × B × H)</td><td>{l["size"]}</td></tr><tr><td>Volumen</td><td>ca. {l["vol"]:.1f} Liter</td></tr>'
-        f'<tr><td>Menge</td><td>{"ca. " if l["approx"] else ""}{num(l["qty"])} Stück' + (f" auf {l['pallets']} Paletten" if l["pallets"] else "") + '</td></tr>'
+        f'<tr><td>Menge</td><td>{"ca. " if l["approx"] else ""}{num(l["qty"])} Stück' + (f" auf {l['pallets']} Paletten" if l["pallets"] else "") + l["pp_de"] + '</td></tr>'
         f'<tr><td>Zustand</td><td>neu (Restposten / Überproduktion)</td></tr><tr><td>Wellpappe</td><td>{"Doppelwelle" if l["double"] else "auf Anfrage"}</td></tr>'
         f'<tr><td>Standort</td><td>{esc(l["where"])}</td></tr><tr><td>Preis pro Stück</td><td>{chf(l["per"])} exkl. MwSt.</td></tr>'
         f'<tr><td>Preis Posten</td><td>{chf0(l["total"])} exkl. MwSt.</td></tr>{ref_row}'
@@ -460,7 +466,7 @@ for l in LOTS:
 # ---------- stock hub ----------
 lo = min(l["per"] for l in LOTS)
 hi = max(l["per"] for l in LOTS)
-total_pcs = sum(l["qty"] for l in LOTS)
+total_pcs = sum(l["qty"] * (l["pallets_available"] or 1) for l in LOTS)
 body = (
     f'<p class="lead">{len(LOTS)} Posten ({num(total_pcs)} Stück gesamt) neuer Restposten-Kartons, sofort vermittelbar: {chf(lo)} bis {chf(hi)} pro Stück exkl. MwSt., palettenweise, Lieferung in die ganze Schweiz.</p>'
     '<div class="grid">'
@@ -720,6 +726,22 @@ pages["ueber-uns/index.html"] = page(
 for p, s in pages.items():
     write(p, s)
 
+# ---------- homepages (/, /en/, /fr/, /it/, /rm/): lot cards, ItemList JSON-LD, cart, lowest price ----------
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from home import build_homepages  # noqa: E402
+
+build_homepages(
+    ROOT,
+    LOTS_RAW,
+    {l["n"]: l["url"] for l in LOTS},
+    SITE,
+    TODAY,
+    PRICE_VALID_UNTIL,
+    shipping_details_ld(),
+    RETURN_POLICY_LD,
+)
+
 # ---------- stale lot pages ----------
 live = {l["slug"] for l in LOTS}
 for name in sorted(os.listdir(os.path.join(ROOT, "bestand"))):
@@ -770,6 +792,7 @@ stock_feed = {
             "quantity": l["qty"],
             "quantity_approx": l["approx"],
             **({"pallets": l["pallets"]} if l["pallets"] else {}),
+            **({"quantity_per": "pallet", "pallets_available": l["pallets_available"]} if l["pallets_available"] else {}),
             "price_per_piece": l["per"],
             "price_lot": l["total"],
             **({"new_price_ref_chf": l["new_ref"], "savings_vs_new_pct": l["savings_pct"]} if l["new_ref"] else {}),
@@ -788,7 +811,7 @@ write("stock.json", json.dumps(stock_feed, ensure_ascii=False, indent=2) + "\n")
 def landing_tbody(approx_pfx, with_cond=False):
     rows = []
     for l in LOTS:
-        q = (approx_pfx if l["approx"] else "") + num(l["qty"])
+        q = (approx_pfx if l["approx"] else "") + num(l["qty"]) + (f" ×{l['pallets_available']} pal." if l["pallets_available"] else "")
         dim_cell = f'<a href="/bestand/{l["slug"]}/">{l["size"]}</a>'
         if with_cond:
             cond = "neu, Doppelwelle" if l["double"] else "neu"
@@ -904,7 +927,7 @@ write("sitemap.xml", "\n".join(sm_lines))
 
 # ---------- llms.txt & llms-full.txt ----------
 stock_lines = "".join(
-    f"- [{l['size']}{' double-wall' if l['double'] else ''}, {'~' if l['approx'] else ''}{num(l['qty'])} pcs, {l['where']}]({l['url']}): {chf(l['per'])}/piece, {chf0(l['total'])} for the lot (vol. {l['vol']:.1f} L)\n"
+    f"- [{l['size']}{' double-wall' if l['double'] else ''}, {'~' if l['approx'] else ''}{num(l['qty'])} pcs{l['pp_en']}, {l['where']}]({l['url']}): {chf(l['per'])}/piece, {chf0(l['total'])} for the lot (vol. {l['vol']:.1f} L)\n"
     for l in LOTS
 )
 guide_lines = "".join(f"- [{t}]({SITE}{h})\n" for h, t in NEW_LINKS if h != "/bestand/")
@@ -960,7 +983,7 @@ lot_table_md = (
     "|---|---|---:|---:|---|---|---:|---:|---|\n"
     + "".join(
         f"| DC-LOT-{l['n']} | {l['dims'][0]}×{l['dims'][1]}×{l['dims'][2]} | {l['vol']:.1f} | "
-        f"{'~' if l['approx'] else ''}{num(l['qty'])}" + (f" ({l['pallets']} pal.)" if l["pallets"] else "") + " | "
+        f"{'~' if l['approx'] else ''}{num(l['qty'])}" + (f" ({l['pallets']} pal.)" if l["pallets"] else "") + l["pp_en"] + " | "
         f"{'Double-wall' if l['double'] else 'On request'} | {l['where']} | {l['per']:.2f} | {l['total']:,.0f} | {l['url']} |\n"
         for l in LOTS
     )

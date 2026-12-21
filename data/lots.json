@@ -21,7 +21,10 @@
       "h": 403,
       "new_ref": 4.75,
       "alt_de": "280 neue Doppelwelle-Restposten-Kartons 600 × 400 × 300 mm in Dietikon ZH, flach auf Palette",
-      "alt_en": "280 new double-wall surplus cartons 600x400x300 mm in Dietikon near Zurich, flat-packed on a pallet"
+      "alt_en": "280 new double-wall surplus cartons 600x400x300 mm in Dietikon near Zurich, flat-packed on a pallet",
+      "alt_fr": "280 cartons surplus neufs double cannelure 600 × 400 × 300 mm à Dietikon ZH, à plat sur palette",
+      "alt_it": "280 scatole surplus nuove doppia onda 600 × 400 × 300 mm a Dietikon ZH, piatte su pallet",
+      "alt_rm": "280 cartuns surplus novs dubla unda 600 × 400 × 300 mm a Dietikon ZH, sin paletta"
     },
     {
       "n": 2,
@@ -43,7 +46,10 @@
       "h": 480,
       "new_ref": null,
       "alt_de": "Ca. 640 neue Doppelwelle-Restposten-Kartons 370 × 240 × 200 mm in Krinau SG, flach auf Palette",
-      "alt_en": "Approx. 640 new double-wall surplus cartons 370x240x200 mm in Krinau, flat-packed on a pallet"
+      "alt_en": "Approx. 640 new double-wall surplus cartons 370x240x200 mm in Krinau, flat-packed on a pallet",
+      "alt_fr": "Env. 640 cartons surplus neufs double cannelure 370 × 240 × 200 mm à Krinau SG, à plat sur palette",
+      "alt_it": "Ca. 640 scatole surplus nuove doppia onda 370 × 240 × 200 mm a Krinau SG, piatte su pallet",
+      "alt_rm": "Ca. 640 cartuns surplus novs dubla unda 370 × 240 × 200 mm a Krinau SG, sin paletta"
     },
     {
       "n": 3,
@@ -65,7 +71,11 @@
       "h": 1200,
       "new_ref": null,
       "alt_de": "2'000 neue Restposten-Kartons 252 × 248 × 78 mm in Unterengstringen ZH",
-      "alt_en": "2000 new surplus cartons 252x248x78 mm in Unterengstringen near Zurich"
+      "alt_en": "2000 new surplus cartons 252x248x78 mm in Unterengstringen near Zurich",
+      "alt_fr": "2'000 cartons surplus neufs 252 × 248 × 78 mm à Unterengstringen ZH",
+      "alt_it": "2'000 scatole surplus nuove 252 × 248 × 78 mm a Unterengstringen ZH",
+      "alt_rm": "2'000 cartuns surplus novs 252 × 248 × 78 mm a Unterengstringen ZH",
+      "img_pos": "center 55%"
     },
     {
       "n": 4,
@@ -87,7 +97,11 @@
       "h": 854,
       "new_ref": null,
       "alt_de": "2'250 neue Restposten-Kartons 585 × 385 × 120 mm in Wangen ZH, auf 5 Paletten",
-      "alt_en": "2250 new surplus cartons 585x385x120 mm in Wangen ZH, five pallets"
+      "alt_en": "2250 new surplus cartons 585x385x120 mm in Wangen ZH, five pallets",
+      "alt_fr": "2'250 cartons surplus neufs 585 × 385 × 120 mm à Wangen ZH, sur 5 palettes",
+      "alt_it": "2'250 scatole surplus nuove 585 × 385 × 120 mm a Wangen ZH, su 5 pallet",
+      "alt_rm": "2'250 cartuns surplus novs 585 × 385 × 120 mm a Wangen ZH, sin 5 palettas",
+      "img_pos": "center 38%"
     },
     {
       "n": 5,
@@ -109,7 +123,10 @@
       "h": 564,
       "new_ref": null,
       "alt_de": "660 neue Restposten-Kartons 390 × 290 × 130 mm in Wangen ZH",
-      "alt_en": "660 new surplus cartons 390x290x130 mm in Wangen ZH"
+      "alt_en": "660 new surplus cartons 390x290x130 mm in Wangen ZH",
+      "alt_fr": "660 cartons surplus neufs 390 × 290 × 130 mm à Wangen ZH",
+      "alt_it": "660 scatole surplus nuove 390 × 290 × 130 mm a Wangen ZH",
+      "alt_rm": "660 cartuns surplus novs 390 × 290 × 130 mm a Wangen ZH"
     },
     {
       "n": 6,
@@ -131,7 +148,10 @@
       "h": 768,
       "new_ref": null,
       "alt_de": "2'000 neue Restposten-Kartons 240 × 180 × 140 mm in Ossingen ZH, auf Palette",
-      "alt_en": "2000 new surplus cartons 240x180x140 mm in Ossingen on a pallet"
+      "alt_en": "2000 new surplus cartons 240x180x140 mm in Ossingen on a pallet",
+      "alt_fr": "2'000 cartons surplus neufs 240 × 180 × 140 mm à Ossingen ZH, sur palette",
+      "alt_it": "2'000 scatole surplus nuove 240 × 180 × 140 mm a Ossingen ZH, su pallet",
+      "alt_rm": "2'000 cartuns surplus novs 240 × 180 × 140 mm a Ossingen ZH, sin paletta"
     },
     {
       "n": 7,
@@ -148,12 +168,16 @@
       "canton": "SG",
       "double": false,
       "pallets": null,
-      "img": "https://img.ricardostatic.ch/images/708c2561-d6c3-4b60-bcfe-d05ba5b73846/t_1000x750/600stk-neue-versandkartons-370x237xh205mm-statt-990",
-      "w": 1000,
-      "h": 661,
+      "pallets_available": 27,
+      "img": "/img/lot7.webp",
+      "w": 800,
+      "h": 529,
       "new_ref": 1.65,
       "alt_de": "600 neue Restposten-Kartons 370 × 237 × 205 mm pro Palette in Necker SG, 27 Paletten verfügbar, flach auf Palette",
-      "alt_en": "600 new surplus cartons 370x237x205 mm per pallet in Necker, 27 pallets available, flat-packed on a pallet"
+      "alt_en": "600 new surplus cartons 370x237x205 mm per pallet in Necker, 27 pallets available, flat-packed on a pallet",
+      "alt_fr": "600 cartons neufs surplus 370 × 237 × 205 mm par palette à Necker, 27 palettes disponibles",
+      "alt_it": "600 scatole nuove surplus 370 × 237 × 205 mm per pallet a Necker, 27 pallet disponibili",
+      "alt_rm": "600 cartuns novs surplus 370 × 237 × 205 mm per paletta a Necker, 27 palettas disponiblas"
     }
   ]
 }

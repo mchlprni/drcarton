@@ -1,0 +1,53 @@
+{
+  "lang": "rm",
+  "path": "/rm/",
+  "inLanguage": "rm-CH",
+  "card": {
+    "from": "davent",
+    "unit": "/ toc",
+    "vat": "(excl. TPV)",
+    "total_label": "total per la partida",
+    "delivery_line": "5–10 dis da lavur",
+    "delivery_cost": "tenor il NPA, confermà avant",
+    "labels": {
+      "deliveryTime": "Temp da furniziun",
+      "deliveryCost": "Custs da furniziun",
+      "quantity": "Quantitad",
+      "size": "Mesiras",
+      "condition": "Stadi",
+      "location": "Lieu",
+      "type": "Tip"
+    },
+    "inquire": "Dumandar via WhatsApp",
+    "add": "+ Agiuntar a la dumonda",
+    "condition_new": "Novs",
+    "wall_double": "Dubla unda",
+    "wall_unknown": "sin dumonda",
+    "qty": "{q} cartuns",
+    "qty_pallets": "{q} cartuns ({p} palettas × {pp})",
+    "qty_per_pallet": "{q} cartuns per paletta ({p} palettas disponiblas)",
+    "approx_qty": "~",
+    "approx_size": "ca. ",
+    "dims": [
+      "L",
+      "W",
+      "H"
+    ],
+    "wa_intro": "Bun di Dr Carton, jau sun interessà da questa partida da Voss stock actual:",
+    "wa_ask": "È ella anc disponibla? Quant custass la furniziun?",
+    "wa_unit": "toc (excl. TPV)"
+  },
+  "ld": {
+    "list_name": "Stock actual da cartuns duvrads e surplus",
+    "name": "Cartun {size} – {place}",
+    "desc_double": "{q} cartuns surplus novs dubla unda {size} a {place}. {price}/toc excl. TPV, furniziun directa en Svizra.",
+    "desc": "{q} cartuns surplus novs {size} a {place}. {price}/toc excl. TPV, furniziun directa en Svizra.",
+    "category": "Cartuns da spediziun",
+    "prop_volume": "Volumen",
+    "prop_wall": "Unda",
+    "wall_double": "Dubla unda",
+    "wall_unknown": "Sin dumonda",
+    "unit_text": "toc",
+    "pallets_note": "Pretsch per paletta da {q} tocs, {p} palettas disponiblas."
+  }
+}

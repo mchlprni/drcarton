@@ -1,0 +1,53 @@
+{
+  "lang": "en",
+  "path": "/en/",
+  "inLanguage": "en",
+  "card": {
+    "from": "from",
+    "unit": "/ piece",
+    "vat": "(excl. VAT)",
+    "total_label": "total for the lot",
+    "delivery_line": "5–10 working days",
+    "delivery_cost": "Confirmed by postcode",
+    "labels": {
+      "deliveryTime": "Delivery time",
+      "deliveryCost": "Delivery cost",
+      "quantity": "Quantity",
+      "size": "Size",
+      "condition": "Condition",
+      "location": "Location",
+      "type": "Type"
+    },
+    "inquire": "Inquire on WhatsApp",
+    "add": "+ Add to inquiry",
+    "condition_new": "New",
+    "wall_double": "Double-wall",
+    "wall_unknown": "On request",
+    "qty": "{q} cartons",
+    "qty_pallets": "{q} cartons ({p} pallets × {pp})",
+    "qty_per_pallet": "{q} cartons per pallet ({p} pallets available)",
+    "approx_qty": "~",
+    "approx_size": "ca. ",
+    "dims": [
+      "L",
+      "W",
+      "H"
+    ],
+    "wa_intro": "Hello Dr Carton, I'm interested in this lot from your current stock:",
+    "wa_ask": "Is it still available? What would delivery cost?",
+    "wa_unit": "pcs (excl. VAT)"
+  },
+  "ld": {
+    "list_name": "Current stock of used and surplus cartons",
+    "name": "Carton {size} – {place}",
+    "desc_double": "{q} new double-wall surplus cartons {size} in {place}. {price}/piece excl. VAT, direct delivery across Switzerland.",
+    "desc": "{q} new surplus cartons {size} in {place}. {price}/piece excl. VAT, direct delivery across Switzerland.",
+    "category": "Cardboard boxes / shipping cartons",
+    "prop_volume": "Volume",
+    "prop_wall": "Wall type",
+    "wall_double": "Double-wall",
+    "wall_unknown": "On request",
+    "unit_text": "piece",
+    "pallets_note": "Price per pallet of {q} pieces, {p} pallets available."
+  }
+}
