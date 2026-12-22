@@ -220,7 +220,6 @@
     "de": "DrGlas vermittelt surplus Glas- und PET-Verpackung lotweise in der Schweiz – Flaschen, Gläser und Verschlüsse bis 50% günstiger als neu, Direktlieferung ohne Lager.",
     "en": "DrGlas brokers surplus glass and PET packaging by the lot in Switzerland – bottles, jars and caps up to 50% below new, direct delivery, no warehouse."
    },
-   "lots_first": true,
    "theme": {
     "bg": "#f4fbff",
     "ink": "#102a3a",
@@ -556,7 +555,7 @@
    "checked": "2026-12-21",
    "lots": [
     {
-     "photo": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80",
+     "photo": "/surplus-20/drdaemmung/img/lot-1.webp",
      "example": true,
      "price": "CHF 13",
      "unit": {
@@ -603,7 +602,7 @@
    "checked": "2026-12-21",
    "lots": [
     {
-     "photo": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80",
+     "photo": "/surplus-20/drtisch/img/lot-1.webp",
      "example": true,
      "price": "CHF 80",
      "unit": {
@@ -696,7 +695,7 @@
    "checked": "2026-12-21",
    "lots": [
     {
-     "photo": "https://images.unsplash.com/photo-1620626011761-996317b8d101?w=1200&q=80",
+     "photo": "/surplus-20/drlinen/img/lot-1.webp",
      "example": true,
      "price": "CHF 5",
      "unit": {
@@ -746,7 +745,7 @@
    "checked": "2026-12-21",
    "lots": [
     {
-     "photo": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=80",
+     "photo": "/surplus-20/drblech/img/lot-1.webp",
      "example": true,
      "price": "CHF 30",
      "unit": {
@@ -796,7 +795,7 @@
    "checked": "2026-12-21",
    "lots": [
     {
-     "photo": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80",
+     "photo": "/surplus-20/drgym/img/lot-1.webp",
      "example": true,
      "price": "CHF 400",
      "unit": {
@@ -843,7 +842,7 @@
    "checked": "2026-12-21",
    "lots": [
     {
-     "photo": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80",
+     "photo": "/surplus-20/drkaffeemaschine/img/lot-1.webp",
      "price": "CHF 50",
      "unit": {
       "de": "Maschine",
@@ -889,7 +888,7 @@
    "checked": "2026-12-21",
    "lots": [
     {
-     "photo": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80",
+     "photo": "/surplus-20/drworkwear/img/lot-1.webp",
      "example": true,
      "price": "CHF 70",
      "unit": {
@@ -939,7 +938,7 @@
    "checked": "2026-12-21",
    "lots": [
     {
-     "photo": "https://images.unsplash.com/photo-1578911373434-0cb395d2cbfb?w=1200&q=80",
+     "photo": "/surplus-20/drregal/img/lot-1.webp",
      "example": true,
      "price": "CHF 120",
      "unit": {
@@ -1033,7 +1032,7 @@
    "checked": "2026-12-21",
    "lots": [
     {
-     "photo": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&q=80",
+     "photo": "/surplus-20/drtopf/img/lot-1.webp",
      "example": true,
      "price": "CHF 0.60",
      "unit": {
@@ -1130,7 +1129,7 @@
    "checked": "2026-12-21",
    "lots": [
     {
-     "photo": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80",
+     "photo": "/surplus-20/drmatratze/img/lot-1.webp",
      "example": true,
      "price": "CHF 50",
      "unit": {
@@ -1224,7 +1223,7 @@
    "checked": "2026-12-21",
    "lots": [
     {
-     "photo": "https://images.unsplash.com/photo-1553413077-190dd305871c?w=1200&q=80",
+     "photo": "/surplus-20/drlagerregal/img/lot-1.webp",
      "example": true,
      "qty": {
       "de": "1 Lot",
