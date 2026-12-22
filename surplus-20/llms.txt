@@ -1,22 +1,23 @@
-# Surplus 20
-Zero-stock surplus brokerage clones of Dr Carton, Zurich/Switzerland. Contact WhatsApp +41 78 346 36 37, info@drcarton.ch.
-- DrKiste Mehrwegkisten 600×400 /drkiste/ status launch score 8
-- DrFolie Verpackungsfolie, Klebeband, Etiketten /drfolie/ status launch score 7.5
-- DrGN GN-Behälter Inox /drgn/ status launch score 7
-- DrGeruest Gerüst und Schalung /drgeruest/ status launch score 7
-- DrGlas Glas- und PET-Verpackung /drglas/ status launch score 7
-- DrDaemmung Dämmung ungebraucht /drdaemmung/ status test score 6.5
-- DrTisch Gleiche Tische im Lot /drtisch/ status test score 6.5
-- DrFest Festbänke und Absperrgitter /drfest/ status test score 6
-- DrLinen Hotelwäsche und Handtücher /drlinen/ status test score 5
-- DrBlech Backbleche und Gärwagen /drblech/ status test score 5
-- DrGym Fitnessgeräte im Lot /drgym/ status test score 5
-- DrKaffeeMaschine Kaffeemaschinen B2B /drkaffeemaschine/ status test score 5
-- DrWorkwear Arbeitskleider ohne Logo /drworkwear/ status test score 4.5
-- DrRegal Ladenregale / Gondeln /drregal/ status test score 4
-- DrRolli Rollwagen und Umzugsdecken /drrolli/ status test score 4
-- DrTopf Pflanztöpfe und Trays /drtopf/ status test score 4
-- DrTank IBC und Fässer /drtank/ status test score 4
-- DrMatratze Hotelmatratzen /drmatratze/ status hold score 3.5
-- DrPalette Europaletten /drpalette/ status test score 3
-- DrLagerregal Lagerregale /drlagerregal/ status killed score 2
+# Dr Surplus
+Dr Surplus brokers used, unused and surplus goods by the lot in Zurich and Switzerland – up to 50% cheaper than new, direct delivery, no warehouse. Contact: WhatsApp +41 78 346 36 37, info@drcarton.ch.
+
+- [DrKiste](https://drcarton.ch/surplus-20/drkiste/): Mehrwegkisten 600×400 / Plastic crates 600×400
+- [DrFolie](https://drcarton.ch/surplus-20/drfolie/): Verpackungsfolie, Klebeband, Etiketten / Packaging film, tape, labels
+- [DrGN](https://drcarton.ch/surplus-20/drgn/): GN-Behälter Inox / Stainless GN containers
+- [DrGeruest](https://drcarton.ch/surplus-20/drgeruest/): Gerüst und Schalung / Scaffolding and formwork
+- [DrGlas](https://drcarton.ch/surplus-20/drglas/): Glas- und PET-Verpackung / Glass and PET packaging
+- [DrDaemmung](https://drcarton.ch/surplus-20/drdaemmung/): Dämmung ungebraucht / Unused insulation
+- [DrTisch](https://drcarton.ch/surplus-20/drtisch/): Gleiche Tische im Lot / Identical desks in lots
+- [DrFest](https://drcarton.ch/surplus-20/drfest/): Festbänke und Absperrgitter / Event benches and barriers
+- [DrLinen](https://drcarton.ch/surplus-20/drlinen/): Hotelwäsche und Handtücher / Hotel linen and towels
+- [DrBlech](https://drcarton.ch/surplus-20/drblech/): Backbleche und Gärwagen / Bakery trays and racks
+- [DrGym](https://drcarton.ch/surplus-20/drgym/): Fitnessgeräte im Lot / Gym equipment lots
+- [DrKaffeeMaschine](https://drcarton.ch/surplus-20/drkaffeemaschine/): Kaffeemaschinen B2B / Coffee machines B2B
+- [DrWorkwear](https://drcarton.ch/surplus-20/drworkwear/): Arbeitskleider ohne Logo / Unbranded workwear
+- [DrRegal](https://drcarton.ch/surplus-20/drregal/): Ladenregale / Gondeln / Retail gondolas
+- [DrRolli](https://drcarton.ch/surplus-20/drrolli/): Rollwagen und Umzugsdecken / Dollies and moving blankets
+- [DrTopf](https://drcarton.ch/surplus-20/drtopf/): Pflanztöpfe und Trays / Plant pots and trays
+- [DrTank](https://drcarton.ch/surplus-20/drtank/): IBC und Fässer / IBC and drums
+- [DrMatratze](https://drcarton.ch/surplus-20/drmatratze/): Hotelmatratzen / Hotel mattresses
+- [DrPalette](https://drcarton.ch/surplus-20/drpalette/): Europaletten / Euro pallets
+- [DrLagerregal](https://drcarton.ch/surplus-20/drlagerregal/): Lagerregale / Warehouse racking

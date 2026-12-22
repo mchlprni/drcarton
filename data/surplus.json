@@ -1,0 +1,1253 @@
+{
+ "hub": {
+  "name": "Dr Surplus",
+  "goods": {
+   "de": "Surplus-Ware im Lot",
+   "en": "Surplus goods by the lot"
+  },
+  "headline": {
+   "de": "Ihre überschüssige Ware ist kein Abfall.",
+   "en": "Your surplus goods aren’t waste."
+  },
+  "highlight": {
+   "de": "Ihr fehlt nur der richtige Käufer.",
+   "en": "They just haven’t met the right buyer."
+  }
+ },
+ "brands": [
+  {
+   "slug": "drkiste",
+   "name": "DrKiste",
+   "status": "launch",
+   "goods": {
+    "de": "Mehrwegkisten 600×400",
+    "en": "Plastic crates 600×400"
+   },
+   "headline": {
+    "de": "Ihre Mehrwegkisten stehen im Weg?",
+    "en": "Your crates are in the way?"
+   },
+   "highlight": {
+    "de": "Wir finden den Betrieb, der sie braucht.",
+    "en": "We find the business that needs them."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "/surplus-20/drkiste/img/lot-1.webp",
+     "photo_marked": true,
+     "price": "CHF 16",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 2’400",
+     "qty": {
+      "de": "ca. 150 Kisten",
+      "en": "approx. 150 crates"
+     },
+     "size": {
+      "de": "L600 × B400 × H300 mm",
+      "en": "L600 × W400 × H300 mm"
+     },
+     "condition": {
+      "de": "Neuwertig, Restposten",
+      "en": "Like new, surplus"
+     },
+     "place": "6243 Egolzwil",
+     "type": {
+      "de": "Stapelbar",
+      "en": "Stackable"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drfolie",
+   "name": "DrFolie",
+   "status": "launch",
+   "goods": {
+    "de": "Verpackungsfolie, Klebeband, Etiketten",
+    "en": "Packaging film, tape, labels"
+   },
+   "headline": {
+    "de": "Übrige Folie, Klebeband oder Etiketten?",
+    "en": "Surplus film, tape or labels?"
+   },
+   "highlight": {
+    "de": "Wir verkaufen Ihren Restbestand weiter.",
+    "en": "We sell your leftover stock on."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "/surplus-20/drfolie/img/lot-1.webp",
+     "photo_marked": true,
+     "price": "CHF 60",
+     "unit": {
+      "de": "Rolle",
+      "en": "roll"
+     },
+     "total": "CHF 1’800",
+     "qty": {
+      "de": "30 Rollen",
+      "en": "30 rolls"
+     },
+     "size": {
+      "de": "Maschinenfolie 500 mm × 1500 m, 23 my",
+      "en": "Machine film 500 mm × 1500 m, 23 my"
+     },
+     "condition": {
+      "de": "Neu, Restposten",
+      "en": "New, surplus"
+     },
+     "place": "9223 Schweizersholz",
+     "type": {
+      "de": "Verpackung",
+      "en": "Packaging"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drgn",
+   "name": "DrGN",
+   "status": "launch",
+   "goods": {
+    "de": "GN-Behälter Inox",
+    "en": "Stainless GN containers"
+   },
+   "headline": {
+    "de": "Übrige GN-Behälter?",
+    "en": "Surplus GN containers?"
+   },
+   "highlight": {
+    "de": "Caterer und Metzger kaufen sie laufend.",
+    "en": "Caterers and butchers buy them constantly."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "/surplus-20/drgn/img/lot-1.webp",
+     "photo_marked": true,
+     "price": "CHF 15",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 765",
+     "qty": {
+      "de": "51 Behälter",
+      "en": "51 containers"
+     },
+     "size": {
+      "de": "GN 1/2 × 100 mm, Inox",
+      "en": "GN 1/2 × 100 mm, stainless"
+     },
+     "condition": {
+      "de": "Gebraucht, geprüft",
+      "en": "Used, checked"
+     },
+     "place": "8143 Stallikon",
+     "type": "Gastronorm"
+    }
+   ]
+  },
+  {
+   "slug": "drgeruest",
+   "name": "DrGeruest",
+   "status": "launch",
+   "goods": {
+    "de": "Gerüst und Schalung",
+    "en": "Scaffolding and formwork"
+   },
+   "headline": {
+    "de": "Übriges Gerüst oder Schalung?",
+    "en": "Surplus scaffolding or formwork?"
+   },
+   "highlight": {
+    "de": "Kleine Baufirmen kaufen komplette Lots.",
+    "en": "Small builders buy complete lots."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "/surplus-20/drgeruest/img/lot-1.webp",
+     "photo_marked": true,
+     "price": "CHF 10",
+     "unit": {
+      "de": "m²",
+      "en": "m²"
+     },
+     "total": "CHF 4’500",
+     "qty": {
+      "de": "ca. 450 m² Gerüst",
+      "en": "approx. 450 m² scaffolding"
+     },
+     "size": {
+      "de": "ca. 450 m², ohne Böden",
+      "en": "approx. 450 m², without decks"
+     },
+     "condition": {
+      "de": "Gebraucht, ohne Zertifizierung",
+      "en": "Used, no certification"
+     },
+     "place": "5745 Safenwil",
+     "type": {
+      "de": "Ohne Zertifizierung",
+      "en": "No certification"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drglas",
+   "name": "DrGlas",
+   "status": "launch",
+   "goods": {
+    "de": "Glas- und PET-Verpackung",
+    "en": "Glass and PET packaging"
+   },
+   "headline": {
+    "de": "Übrige Flaschen und Verpackung nach Rebranding?",
+    "en": "Surplus bottles and packaging after a rebrand?"
+   },
+   "highlight": {
+    "de": "Produzenten wollen Restlots.",
+    "en": "Producers want leftover lots."
+   },
+   "tagline": {
+    "de": "DrGlas vermittelt surplus Glas- und PET-Verpackung lotweise in der Schweiz – Flaschen, Gläser und Verschlüsse bis 50% günstiger als neu, Direktlieferung ohne Lager.",
+    "en": "DrGlas brokers surplus glass and PET packaging by the lot in Switzerland – bottles, jars and caps up to 50% below new, direct delivery, no warehouse."
+   },
+   "lots_first": true,
+   "theme": {
+    "bg": "#f4fbff",
+    "ink": "#102a3a",
+    "muted": "#4d6b7a",
+    "cta": "#0e7fb8",
+    "cta_hover": "#0a6390",
+    "line": "#cfe8f3",
+    "glow": "#eaf7fd",
+    "photo_bg": "#dff3fc"
+   },
+   "illustrations": [
+    "/surplus-20/drglas/img/step1.webp",
+    "/surplus-20/drglas/img/step2.webp",
+    "/surplus-20/drglas/img/step3.webp",
+    "/surplus-20/drglas/img/why1.webp",
+    "/surplus-20/drglas/img/why2.webp",
+    "/surplus-20/drglas/img/why3.webp",
+    "/surplus-20/drglas/img/type1.webp",
+    "/surplus-20/drglas/img/type2.webp",
+    "/surplus-20/drglas/img/type3.webp"
+   ],
+   "checked": "2026-12-22",
+   "lots": [
+    {
+     "photo": "/surplus-20/drglas/img/lot-1.webp",
+     "photo_marked": true,
+     "price": "CHF 0.35",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 1’389",
+     "qty": {
+      "de": "3’971 Flaschen",
+      "en": "3,971 bottles"
+     },
+     "size": {
+      "de": "250 ml, 150 × 55 mm, inkl. 4’500 Alu-Verschlüsse",
+      "en": "250 ml, 150 × 55 mm, incl. 4,500 alu caps"
+     },
+     "condition": {
+      "de": "Neu, Restposten",
+      "en": "New, surplus"
+     },
+     "place": "9126 Necker",
+     "type": {
+      "de": "Glasflaschen",
+      "en": "Glass bottles"
+     }
+    },
+    {
+     "photo": "/surplus-20/drglas/img/lot-2.webp",
+     "price": "CHF 0.57",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 1’282",
+     "qty": {
+      "de": "2’250 Flaschen (1 Palette)",
+      "en": "2,250 bottles (1 pallet)"
+     },
+     "size": {
+      "de": "500 ml Sirup-/Milchflaschen, inkl. Silberdeckel",
+      "en": "500 ml syrup/milk bottles, incl. silver caps"
+     },
+     "condition": {
+      "de": "Neuware",
+      "en": "New"
+     },
+     "place": "8226 Schleitheim",
+     "type": {
+      "de": "Glasflaschen",
+      "en": "Glass bottles"
+     }
+    },
+    {
+     "photo": "/surplus-20/drglas/img/lot-2.webp",
+     "price": "CHF 0.32",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 144",
+     "qty": {
+      "de": "450 Gläser",
+      "en": "450 jars"
+     },
+     "size": {
+      "de": "200 ml Einmachgläser, schwarzer Schraubdeckel",
+      "en": "200 ml preserving jars, black screw lid"
+     },
+     "condition": {
+      "de": "Neu, Restposten",
+      "en": "New, surplus"
+     },
+     "place": "8226 Schleitheim",
+     "type": {
+      "de": "Schraubgläser",
+      "en": "Screw jars"
+     }
+    },
+    {
+     "photo": "/surplus-20/drglas/img/lot-2.webp",
+     "price": "CHF 0.17",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 918",
+     "qty": {
+      "de": "5’400 Flaschen",
+      "en": "5,400 bottles"
+     },
+     "size": {
+      "de": "250 ml PET transparent, ca. 2’000 Klappdeckel inkl.",
+      "en": "250 ml clear PET, approx. 2,000 flip caps incl."
+     },
+     "condition": {
+      "de": "Neu, Restposten",
+      "en": "New, surplus"
+     },
+     "place": "9126 Necker",
+     "type": {
+      "de": "PET-Flaschen",
+      "en": "PET bottles"
+     }
+    },
+    {
+     "photo": "/surplus-20/drglas/img/lot-2.webp",
+     "price": "CHF 0.24",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 82",
+     "qty": {
+      "de": "340 Flaschen",
+      "en": "340 bottles"
+     },
+     "size": {
+      "de": "330 ml PET, 38 mm, inkl. weisse Schraubverschlüsse",
+      "en": "330 ml PET, 38 mm, incl. white screw caps"
+     },
+     "condition": {
+      "de": "Neu, unbenutzt",
+      "en": "New, unused"
+     },
+     "place": "4056 Basel",
+     "type": {
+      "de": "PET-Flaschen",
+      "en": "PET bottles"
+     }
+    },
+    {
+     "photo": "/surplus-20/drglas/img/lot-2.webp",
+     "price": "CHF 0.35",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 63",
+     "qty": {
+      "de": "179 Gläser",
+      "en": "179 jars"
+     },
+     "size": {
+      "de": "70 ml Rundglas Ø60 × 42 mm, Silberdeckel TO58",
+      "en": "70 ml round jars Ø60 × 42 mm, silver TO58 lids"
+     },
+     "condition": {
+      "de": "Neu, originalverpackt",
+      "en": "New, original packaging"
+     },
+     "place": "9320 Arbon",
+     "type": {
+      "de": "Schraubgläser",
+      "en": "Screw jars"
+     }
+    },
+    {
+     "photo": "/surplus-20/drglas/img/lot-7.webp",
+     "photo_marked": true,
+     "price": "CHF 0.45",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 97",
+     "qty": {
+      "de": "215 Flaschen",
+      "en": "215 bottles"
+     },
+     "size": {
+      "de": "100 ml Braunglas, rote Deckel, versiegelt",
+      "en": "100 ml amber glass, red caps, sealed"
+     },
+     "condition": {
+      "de": "Neu, unbenutzt",
+      "en": "New, unused"
+     },
+     "place": "1880 Bex",
+     "type": {
+      "de": "Braunglas",
+      "en": "Amber glass"
+     }
+    },
+    {
+     "photo": "/surplus-20/drglas/img/lot-8.webp",
+     "photo_marked": true,
+     "price": "CHF 0.40",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 44",
+     "qty": {
+      "de": "111 Flaschen",
+      "en": "111 bottles"
+     },
+     "size": {
+      "de": "100 ml Braunglas Sirup, ohne Deckel",
+      "en": "100 ml amber syrup bottles, no caps"
+     },
+     "condition": {
+      "de": "Neu, ohne Deckel",
+      "en": "New, no caps"
+     },
+     "place": "9400 Rorschach",
+     "type": {
+      "de": "Braunglas",
+      "en": "Amber glass"
+     }
+    },
+    {
+     "photo": "/surplus-20/drglas/img/lot-9.webp",
+     "photo_marked": true,
+     "price": "CHF 0.65",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 65",
+     "qty": {
+      "de": "100 Flaschen",
+      "en": "100 bottles"
+     },
+     "size": {
+      "de": "500 ml Braunglas PP28, Ø82 × 161 mm, Deckel auf Anfrage",
+      "en": "500 ml amber PP28, Ø82 × 161 mm, caps on request"
+     },
+     "condition": {
+      "de": "Neu, originalverpackt",
+      "en": "New, original packaging"
+     },
+     "place": "6318 Walchwil",
+     "type": {
+      "de": "Braunglas",
+      "en": "Amber glass"
+     }
+    },
+    {
+     "photo": "/surplus-20/drglas/img/lot-2.webp",
+     "price": "CHF 1.10",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 73",
+     "qty": {
+      "de": "66 Flaschen",
+      "en": "66 bottles"
+     },
+     "size": {
+      "de": "750 / 1’000 ml Glas, inkl. Deckel",
+      "en": "750 / 1,000 ml glass, incl. caps"
+     },
+     "condition": {
+      "de": "Neu",
+      "en": "New"
+     },
+     "place": "2053 Cernier",
+     "type": {
+      "de": "Glasflaschen",
+      "en": "Glass bottles"
+     }
+    },
+    {
+     "photo": "/surplus-20/drglas/img/lot-11.webp",
+     "photo_marked": true,
+     "price": "CHF 0.45",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 24",
+     "qty": {
+      "de": "54 Gläser",
+      "en": "54 jars"
+     },
+     "size": {
+      "de": "150 ml Braunglas, Alu-Deckel",
+      "en": "150 ml amber jars, alu lids"
+     },
+     "condition": {
+      "de": "Neu",
+      "en": "New"
+     },
+     "place": "6030 Ebikon",
+     "type": {
+      "de": "Braunglas",
+      "en": "Amber glass"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drdaemmung",
+   "name": "DrDaemmung",
+   "status": "test",
+   "goods": {
+    "de": "Dämmung ungebraucht",
+    "en": "Unused insulation"
+   },
+   "headline": {
+    "de": "Übrige Dämmung von der Baustelle?",
+    "en": "Leftover insulation from a build?"
+   },
+   "highlight": {
+    "de": "Ungebraucht, gleiche Masse, direkt weiter.",
+    "en": "Unused, same size, straight on."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80",
+     "example": true,
+     "price": "CHF 13",
+     "unit": {
+      "de": "m²",
+      "en": "m²"
+     },
+     "total": "CHF 1’200–1’500",
+     "qty": "100 m²",
+     "size": {
+      "de": "Platten, gleiches Mass",
+      "en": "Boards, same size"
+     },
+     "condition": {
+      "de": "Neu, Restposten",
+      "en": "New, surplus"
+     },
+     "place": {
+      "de": "Zürich / Schweiz",
+      "en": "Zurich / Switzerland"
+     },
+     "type": {
+      "de": "Baumaterial",
+      "en": "Building material"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drtisch",
+   "name": "DrTisch",
+   "status": "test",
+   "goods": {
+    "de": "Gleiche Tische im Lot",
+    "en": "Identical desks in lots"
+   },
+   "headline": {
+    "de": "50 gleiche Tische übrig?",
+    "en": "50 identical desks spare?"
+   },
+   "highlight": {
+    "de": "Schulen und Coworkings wollen genau das.",
+    "en": "Schools and coworkings want exactly that."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80",
+     "example": true,
+     "price": "CHF 80",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 4’000",
+     "qty": {
+      "de": "50 Tische",
+      "en": "50 desks"
+     },
+     "size": {
+      "de": "Gleiches Modell",
+      "en": "Same model"
+     },
+     "condition": {
+      "de": "Gebraucht, geprüft",
+      "en": "Used, checked"
+     },
+     "place": {
+      "de": "Zürich / Schweiz",
+      "en": "Zurich / Switzerland"
+     },
+     "type": {
+      "de": "Büro",
+      "en": "Office"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drfest",
+   "name": "DrFest",
+   "status": "test",
+   "goods": {
+    "de": "Festbänke und Absperrgitter",
+    "en": "Event benches and barriers"
+   },
+   "headline": {
+    "de": "Übrige Festbänke und Absperrgitter?",
+    "en": "Surplus event benches and barriers?"
+   },
+   "highlight": {
+    "de": "Vereine und Vermieter wollen sie.",
+    "en": "Clubs and rental firms want them."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "/surplus-20/drfest/img/lot-1.webp",
+     "price": "CHF 40",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 800",
+     "qty": {
+      "de": "20 Garnituren",
+      "en": "20 sets"
+     },
+     "size": {
+      "de": "Festbank 4 m, 3 Böckli",
+      "en": "4 m bench, 3 trestles"
+     },
+     "condition": {
+      "de": "Gebraucht, geprüft",
+      "en": "Used, checked"
+     },
+     "place": "4562 Biberist",
+     "type": "Event"
+    }
+   ]
+  },
+  {
+   "slug": "drlinen",
+   "name": "DrLinen",
+   "status": "test",
+   "goods": {
+    "de": "Hotelwäsche und Handtücher",
+    "en": "Hotel linen and towels"
+   },
+   "headline": {
+    "de": "Hotelwäsche übrig nach Renovation?",
+    "en": "Hotel linen spare after a renovation?"
+   },
+   "highlight": {
+    "de": "Wir finden die nächste Verwendung.",
+    "en": "We find its next use."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://images.unsplash.com/photo-1620626011761-996317b8d101?w=1200&q=80",
+     "example": true,
+     "price": "CHF 5",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 2’500",
+     "qty": {
+      "de": "500 Handtücher",
+      "en": "500 towels"
+     },
+     "size": {
+      "de": "Handtücher, Lot",
+      "en": "Towels, lot"
+     },
+     "condition": {
+      "de": "Gebraucht, gewaschen",
+      "en": "Used, laundered"
+     },
+     "place": {
+      "de": "Zürich / Schweiz",
+      "en": "Zurich / Switzerland"
+     },
+     "type": {
+      "de": "Hotelwäsche",
+      "en": "Hotel linen"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drblech",
+   "name": "DrBlech",
+   "status": "test",
+   "goods": {
+    "de": "Backbleche und Gärwagen",
+    "en": "Bakery trays and racks"
+   },
+   "headline": {
+    "de": "Übrige Backbleche und Gärwagen?",
+    "en": "Surplus bakery trays and racks?"
+   },
+   "highlight": {
+    "de": "Die nächste Bäckerei wartet.",
+    "en": "The next bakery is waiting."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=80",
+     "example": true,
+     "price": "CHF 30",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 3’000",
+     "qty": {
+      "de": "100 Bleche",
+      "en": "100 trays"
+     },
+     "size": {
+      "de": "Backbleche, Lot",
+      "en": "Bakery trays, lot"
+     },
+     "condition": {
+      "de": "Gebraucht, geprüft",
+      "en": "Used, checked"
+     },
+     "place": {
+      "de": "Zürich / Schweiz",
+      "en": "Zurich / Switzerland"
+     },
+     "type": {
+      "de": "Bäckerei",
+      "en": "Bakery"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drgym",
+   "name": "DrGym",
+   "status": "test",
+   "goods": {
+    "de": "Fitnessgeräte im Lot",
+    "en": "Gym equipment lots"
+   },
+   "headline": {
+    "de": "Fitnessgeräte aus Studio-Schliessung?",
+    "en": "Gym equipment from a studio closure?"
+   },
+   "highlight": {
+    "de": "Wir vermitteln ganze Lots direkt.",
+    "en": "We move whole lots direct."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80",
+     "example": true,
+     "price": "CHF 400",
+     "unit": {
+      "de": "Gerät",
+      "en": "machine"
+     },
+     "total": "~CHF 8’000",
+     "qty": {
+      "de": "20 Geräte",
+      "en": "20 machines"
+     },
+     "size": {
+      "de": "Studio-Lot",
+      "en": "Studio lot"
+     },
+     "condition": {
+      "de": "Gebraucht, geprüft",
+      "en": "Used, checked"
+     },
+     "place": {
+      "de": "Zürich / Schweiz",
+      "en": "Zurich / Switzerland"
+     },
+     "type": "Fitness"
+    }
+   ]
+  },
+  {
+   "slug": "drkaffeemaschine",
+   "name": "DrKaffeeMaschine",
+   "status": "test",
+   "goods": {
+    "de": "Kaffeemaschinen B2B",
+    "en": "Coffee machines B2B"
+   },
+   "headline": {
+    "de": "Kaffeemaschinen aus Büroauflösung?",
+    "en": "Coffee machines from an office clearance?"
+   },
+   "highlight": {
+    "de": "Wir matchen Lots an Büros und Hotels.",
+    "en": "We match lots to offices and hotels."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80",
+     "price": "CHF 50",
+     "unit": {
+      "de": "Maschine",
+      "en": "machine"
+     },
+     "total": "CHF 450",
+     "qty": {
+      "de": "9 Maschinen",
+      "en": "9 machines"
+     },
+     "size": {
+      "de": "Malongo EOH, neu verpackt",
+      "en": "Malongo EOH, new in box"
+     },
+     "condition": {
+      "de": "Neu, Originalverpackung",
+      "en": "New, original packaging"
+     },
+     "place": "1373 Chavornay",
+     "type": {
+      "de": "Kaffee",
+      "en": "Coffee"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drworkwear",
+   "name": "DrWorkwear",
+   "status": "test",
+   "goods": {
+    "de": "Arbeitskleider ohne Logo",
+    "en": "Unbranded workwear"
+   },
+   "headline": {
+    "de": "Arbeitskleider ohne Logo übrig?",
+    "en": "Unbranded workwear spare?"
+   },
+   "highlight": {
+    "de": "Kleine Firmen rüsten Teams günstiger aus.",
+    "en": "Small firms kit out teams for less."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80",
+     "example": true,
+     "price": "CHF 70",
+     "unit": {
+      "de": "Set",
+      "en": "set"
+     },
+     "total": "~CHF 14’000",
+     "qty": {
+      "de": "200 Sets",
+      "en": "200 sets"
+     },
+     "size": {
+      "de": "Sets, ohne Logo",
+      "en": "Sets, no logo"
+     },
+     "condition": {
+      "de": "Neu, Restposten",
+      "en": "New, surplus"
+     },
+     "place": {
+      "de": "Zürich / Schweiz",
+      "en": "Zurich / Switzerland"
+     },
+     "type": {
+      "de": "Arbeitskleider",
+      "en": "Workwear"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drregal",
+   "name": "DrRegal",
+   "status": "test",
+   "goods": {
+    "de": "Ladenregale / Gondeln",
+    "en": "Retail gondolas"
+   },
+   "headline": {
+    "de": "Ladenregale übrig nach Umbau?",
+    "en": "Shop shelving spare after a refit?"
+   },
+   "highlight": {
+    "de": "Kleine Läden wollen günstige Meter.",
+    "en": "Small shops want cheap metres."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://images.unsplash.com/photo-1578911373434-0cb395d2cbfb?w=1200&q=80",
+     "example": true,
+     "price": "CHF 120",
+     "unit": {
+      "de": "m",
+      "en": "m"
+     },
+     "total": "CHF 2’400",
+     "qty": {
+      "de": "20 m Regal",
+      "en": "20 m shelving"
+     },
+     "size": {
+      "de": "Gondeln, Lot",
+      "en": "Gondolas, lot"
+     },
+     "condition": {
+      "de": "Gebraucht, geprüft",
+      "en": "Used, checked"
+     },
+     "place": {
+      "de": "Zürich / Schweiz",
+      "en": "Zurich / Switzerland"
+     },
+     "type": {
+      "de": "Ladenbau",
+      "en": "Retail"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drrolli",
+   "name": "DrRolli",
+   "status": "test",
+   "goods": {
+    "de": "Rollwagen und Umzugsdecken",
+    "en": "Dollies and moving blankets"
+   },
+   "headline": {
+    "de": "Übrige Rollwagen und Decken?",
+    "en": "Surplus dollies and blankets?"
+   },
+   "highlight": {
+    "de": "Kleine Umzugsfirmen nehmen sie.",
+    "en": "Small movers take them."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "/surplus-20/drrolli/img/lot-1.webp",
+     "photo_marked": true,
+     "price": "CHF 30",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 15’000",
+     "qty": {
+      "de": "ca. 500 Rollwagen",
+      "en": "approx. 500 dollies"
+     },
+     "size": "35 × 60 cm, 500 kg",
+     "condition": {
+      "de": "Gebraucht, geprüft",
+      "en": "Used, checked"
+     },
+     "place": "7000 Chur",
+     "type": {
+      "de": "Umzug",
+      "en": "Moving"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drtopf",
+   "name": "DrTopf",
+   "status": "test",
+   "goods": {
+    "de": "Pflanztöpfe und Trays",
+    "en": "Plant pots and trays"
+   },
+   "headline": {
+    "de": "Pflanztöpfe übrig nach der Saison?",
+    "en": "Plant pots spare after the season?"
+   },
+   "highlight": {
+    "de": "Gärtnereien nehmen sie im Lot.",
+    "en": "Nurseries take them in lots."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&q=80",
+     "example": true,
+     "price": "CHF 0.60",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "~CHF 600",
+     "qty": {
+      "de": "1’000 Töpfe",
+      "en": "1,000 pots"
+     },
+     "size": {
+      "de": "Töpfe / Trays, Lot",
+      "en": "Pots / trays, lot"
+     },
+     "condition": {
+      "de": "Neu, Restposten",
+      "en": "New, surplus"
+     },
+     "place": {
+      "de": "Zürich / Schweiz",
+      "en": "Zurich / Switzerland"
+     },
+     "type": {
+      "de": "Gartenbau",
+      "en": "Nursery"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drtank",
+   "name": "DrTank",
+   "status": "test",
+   "goods": {
+    "de": "IBC und Fässer",
+    "en": "IBC and drums"
+   },
+   "headline": {
+    "de": "Leere IBC gesucht oder übrig?",
+    "en": "Empty IBCs wanted or spare?"
+   },
+   "highlight": {
+    "de": "Wir matchen direkt, ohne Lager.",
+    "en": "We match direct, no warehouse."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://upload.wikimedia.org/wikipedia/commons/5/59/1000L_Powder_IBCs.jpg",
+     "example": true,
+     "price": "CHF 85",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 1’020",
+     "qty": {
+      "de": "12 IBC",
+      "en": "12 IBCs"
+     },
+     "size": {
+      "de": "1000 l, Inhalt bekannt",
+      "en": "1000 l, contents known"
+     },
+     "condition": {
+      "de": "Gebraucht, geprüft",
+      "en": "Used, checked"
+     },
+     "place": {
+      "de": "Zürich / Schweiz",
+      "en": "Zurich / Switzerland"
+     },
+     "type": "IBC"
+    }
+   ]
+  },
+  {
+   "slug": "drmatratze",
+   "name": "DrMatratze",
+   "status": "hold",
+   "goods": {
+    "de": "Hotelmatratzen",
+    "en": "Hotel mattresses"
+   },
+   "headline": {
+    "de": "Hotelmatratzen übrig?",
+    "en": "Hotel mattresses spare?"
+   },
+   "highlight": {
+    "de": "Käufer zuerst — melden Sie Bestand oder Bedarf.",
+    "en": "Buyer first — tell us stock or need."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80",
+     "example": true,
+     "price": "CHF 50",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 5’000",
+     "qty": {
+      "de": "100 Matratzen",
+      "en": "100 mattresses"
+     },
+     "size": {
+      "de": "Hotel-Lot",
+      "en": "Hotel lot"
+     },
+     "condition": {
+      "de": "Gebraucht, geprüft",
+      "en": "Used, checked"
+     },
+     "place": {
+      "de": "Zürich / Schweiz",
+      "en": "Zurich / Switzerland"
+     },
+     "type": {
+      "de": "Nur mit Käufer",
+      "en": "Buyer first"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drpalette",
+   "name": "DrPalette",
+   "status": "test",
+   "goods": {
+    "de": "Europaletten",
+    "en": "Euro pallets"
+   },
+   "headline": {
+    "de": "Ihre Europaletten sind kein Abfall.",
+    "en": "Your Euro pallets aren’t waste."
+   },
+   "highlight": {
+    "de": "Ihnen fehlt nur der richtige Käufer.",
+    "en": "They just haven’t met the right buyer."
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "/surplus-20/drpalette/img/lot-1.webp",
+     "photo_marked": true,
+     "price": "CHF 12",
+     "unit": {
+      "de": "Stück",
+      "en": "piece"
+     },
+     "total": "CHF 1’440",
+     "qty": {
+      "de": "120 Paletten",
+      "en": "120 pallets"
+     },
+     "size": "1200 × 800 mm",
+     "condition": {
+      "de": "Gebraucht, geprüft",
+      "en": "Used, checked"
+     },
+     "place": "8625 Gossau ZH",
+     "type": {
+      "de": "EUR-Palette",
+      "en": "Euro pallet"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "drlagerregal",
+   "name": "DrLagerregal",
+   "status": "killed",
+   "goods": {
+    "de": "Lagerregale",
+    "en": "Warehouse racking"
+   },
+   "headline": {
+    "de": "Lagerregale: gebraucht kostet wie neu — melden Sie Lots trotzdem.",
+    "en": "Warehouse racking: used costs like new — tell us about lots anyway."
+   },
+   "highlight": {
+    "de": "",
+    "en": ""
+   },
+   "checked": "2026-12-21",
+   "lots": [
+    {
+     "photo": "https://images.unsplash.com/photo-1553413077-190dd305871c?w=1200&q=80",
+     "example": true,
+     "qty": {
+      "de": "1 Lot",
+      "en": "1 lot"
+     },
+     "size": {
+      "de": "Regal-Lot",
+      "en": "Racking lot"
+     },
+     "condition": {
+      "de": "Gebraucht",
+      "en": "Used"
+     },
+     "place": {
+      "de": "Zürich / Schweiz",
+      "en": "Zurich / Switzerland"
+     },
+     "type": {
+      "de": "Lager",
+      "en": "Warehouse"
+     }
+    }
+   ]
+  }
+ ]
+}
