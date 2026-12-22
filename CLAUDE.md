@@ -25,4 +25,12 @@ Static site on GitHub Pages (`CNAME` + `https_enforced: true`). Merging to `main
 ## CI & IndexNow
 - `.github/workflows/ci-validate.yml` runs on every PR/push: rebuilds via `build-pages.py`, validates JSON-LD/links/hreflang/`llms.txt`/`llms-full.txt`, checks that all 5 homepages (cards, JSON-LD, cart) list exactly the lots of `data/lots.json`, and pings IndexNow automatically on `main`.
 - `_config.yml` excludes `CLAUDE.md`, `README.md`, `_tools`, and `data` from public GitHub Pages output (`stock.json` is the public JSON feed).
-- `surplus-20/` is a standalone sub-site with its own `sitemap.xml`; it is hand-written, not built by `build-pages.py`, and the validator skips it.
+- `surplus-20/` has its own generator and `sitemap.xml` (see below); the main validator skips it, but CI rebuilds it and fails if the committed pages differ from the data.
+
+## Mini sites (`surplus-20/`): one engine, never hand-edit the HTML
+- Run **`python3 _tools/build-surplus.py`** after any change, commit the output. It writes the hub and all 20 brands (DE + EN), `assets/`, `sitemap.xml`, `llms.txt`.
+- **`data/surplus.json`**: brands (copy, `theme` colours, `illustrations`, `lots`). **`data/surplus-text.json`**: wording shared by all brands.
+- CSS and icon sprite come from the Dr Carton homepage (`index.html`) at build time, so a style change there reaches every mini site on the next build. Footer and language switcher follow Dr Carton.
+- Add a brand: new entry in `data/surplus.json`; optional icon at `surplus-20/<slug>/icon.svg` (used in header, footer, favicon, photo mark). Lot photos go in `surplus-20/<slug>/img/`, as files, never base64.
+- **Photo mark (Michele, 22 Dec 2026): exactly one.** Upload photos WITHOUT any name printed on them; the build adds the brand icon, or the brand name if there is no icon. `"photo_marked": true` = the name is already printed in the file, so nothing is added; remove the flag when a clean photo replaces it.
+- No "Aktuelles Lot" pill. `"example": true` keeps the "Beispiel-Lot" label: use it for every lot that is not real.
