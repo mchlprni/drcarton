@@ -335,5 +335,6 @@ h1 .hl{text-decoration:none;background:linear-gradient(100deg,transparent .5%,rg
 .wm-text{font:800 24px "Bricolage Grotesque","Archivo",sans-serif;fill:#fff;stroke:rgba(0,0,0,.45);stroke-width:.8;paint-order:stroke}
 .lot-row-size>span{white-space:normal}
 .medal img{box-shadow:none!important}
+.hero-img>img{aspect-ratio:4/3;object-fit:cover}
 .stock-note{color:var(--muted);margin:-8px 0 20px}
 .cat-card{text-decoration:none;color:inherit}

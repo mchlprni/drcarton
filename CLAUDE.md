@@ -33,4 +33,5 @@ Static site on GitHub Pages (`CNAME` + `https_enforced: true`). Merging to `main
 - CSS and icon sprite come from the Dr Carton homepage (`index.html`) at build time, so a style change there reaches every mini site on the next build. Footer and language switcher follow Dr Carton.
 - Add a brand: new entry in `data/surplus.json`; optional icon at `surplus-20/<slug>/icon.svg` (used in header, footer, favicon, photo mark). Lot photos go in `surplus-20/<slug>/img/`, as files, never base64.
 - **Photo mark (Michele, 22 Dec 2026): exactly one.** Upload photos WITHOUT any name printed on them; the build adds the brand icon, or the brand name if there is no icon. `"photo_marked": true` = the name is already printed in the file, so nothing is added; remove the flag when a clean photo replaces it.
+- **All 20 brands stay visible and share one format (Michele, 22 Dec 2026):** same sections in the same order as Dr Carton, hero photo cropped to 4:3. A brand may differ only in copy, colours, icon and pictures; do not add per-brand layout options.
 - No "Aktuelles Lot" pill. `"example": true` keeps the "Beispiel-Lot" label: use it for every lot that is not real.

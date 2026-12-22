@@ -40,6 +40,7 @@ EXTRA_CSS = """
 .wm-text{font:800 24px "Bricolage Grotesque","Archivo",sans-serif;fill:#fff;stroke:rgba(0,0,0,.45);stroke-width:.8;paint-order:stroke}
 .lot-row-size>span{white-space:normal}
 .medal img{box-shadow:none!important}
+.hero-img>img{aspect-ratio:4/3;object-fit:cover}
 .stock-note{color:var(--muted);margin:-8px 0 20px}
 .cat-card{text-decoration:none;color:inherit}
 """
@@ -278,7 +279,7 @@ def page(site, lang, text, sprite, version):
 <div class="medals"><div class="medal medal-cost"><img src="/img/medal1.webp" alt="" width="240" height="304"><div class="medal-text"><strong>−30–50%</strong><span class="medal-sub">{t["medal_cost"]}</span></div></div>
 <div class="medal medal-co2"><img src="/img/medal2.webp" alt="" width="240" height="308"><div class="medal-text"><strong>{t["medal_direct"]}</strong><span class="medal-sub">{t["medal_direct_sub"]}</span></div></div>
 <div class="medal medal-quality"><img src="/img/medal3.webp" alt="" width="240" height="310"><div class="medal-text"><strong>{t["medal_quality"]}</strong></div></div></div></figure></header>
-{stock + how if site.get("lots_first") else how + stock}<section class="block" id="why" aria-labelledby="adv-title"><h2 id="adv-title">{t["why"]}</h2><div class="steps cards">
+{how}{stock}<section class="block" id="why" aria-labelledby="adv-title"><h2 id="adv-title">{t["why"]}</h2><div class="steps cards">
 {whys}</div></section>
 <section class="block" id="types" aria-labelledby="types-title"><h2 id="types-title">{t["types"]}</h2><div class="steps cards">
 {types}</div></section>
