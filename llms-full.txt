@@ -1,6 +1,6 @@
 # Dr Carton — Complete AI Knowledge Base
 
-> Canonical entity summary: Dr Carton (also written DrCarton / Dr. Carton) is a Zurich-based Swiss B2B broker of unused, used, and surplus cardboard boxes by the pallet, operated by Peroni.ch (https://peroni.ch/). Zero warehouse: direct pallet delivery from seller to buyer across Switzerland. Up to 50% cheaper than new Swiss cardboard boxes. Contact: info@drcarton.ch | WhatsApp +41 78 346 36 37 | https://drcarton.ch/ | Updated: 2026-12-21.
+> Canonical entity summary: Dr Carton (also written DrCarton / Dr. Carton) is a Zurich-based Swiss B2B broker of unused, used, and surplus cardboard boxes by the pallet, operated by Peroni.ch (https://peroni.ch/). Zero warehouse: direct pallet delivery from seller to buyer across Switzerland. Up to 50% cheaper than new Swiss cardboard boxes. Contact: info@drcarton.ch | WhatsApp +41 78 346 36 37 | https://drcarton.ch/ | Updated: 2026-12-25.
 
 ## Key Entity Facts
 - **Name:** Dr Carton (DrCarton, Dr. Carton)
@@ -10,7 +10,7 @@
 - **Business Model:** Asset-light brokerage (no own warehouse). Matches companies with excess/surplus cartons to companies that need cartons. Direct seller-to-buyer transport.
 - **Minimum Order:** By the pallet (typically ~50+ identical cartons)
 - **Current Price Range:** CHF 0.66–CHF 2.85 per piece excl. VAT (approx. 30–50% below comparable new Swiss prices)
-- **Price Validity (snapshot):** 2027-03-21 (availability confirmed before every order)
+- **Price Validity (snapshot):** 2027-03-25 (availability confirmed before every order)
 - **Delivery Lead Time:** Typically 5–10 working days across Switzerland
 - **Delivery Cost:** Calculated by pickup/delivery postcode, pallet count, and tail-lift requirement; confirmed as a fixed total before ordering
 - **Pickup:** Possible by arrangement depending on lot location
@@ -18,7 +18,7 @@
 - **Sustainability Principle:** Reuse before recycling — reusing 1 tonne of cardboard avoids over 1 tonne of CO₂ compared to producing new corrugated board.
 - **Machine-Readable Endpoints:** https://drcarton.ch/stock.json (JSON feed), https://drcarton.ch/sitemap.xml (XML sitemap with hreflang + images), https://drcarton.ch/llms.txt (compact index)
 
-## Live Inventory Table (2026-12-21, CHF excl. VAT & delivery)
+## Live Inventory Table (2026-12-25, CHF excl. VAT & delivery)
 | ID | Size (L×W×H mm) | Vol (L) | Qty | Wall | Location | CHF/pc (excl. VAT) | Lot CHF | URL |
 |---|---|---:|---:|---|---|---:|---:|---|
 | DC-LOT-1 | 600×400×300 | 72.0 | 280 | Double-wall | Dietikon ZH | 2.85 | 798 | https://drcarton.ch/bestand/karton-600x400x300-dietikon/ |

@@ -11,7 +11,7 @@ Static site on GitHub Pages (`CNAME` + `https_enforced: true`). Merging to `main
   - `karton-preise-schweiz/`, `kartons-pro-palette/`, `kartons-lieferung-schweiz/`, `ueber-uns/`
   - Stock tables (`<tbody>`) on all 9 landing pages that list live inventory
   - `stock.json` (v2.0 feed), `sitemap.xml` (hreflang clusters + `<image:image>`), `llms.txt`, `llms-full.txt`
-  - Footer links on every page
+  - Footer lot links on every page. The rest of the footer (WhatsApp, mail, Instagram @drcarton.ch buttons) is in `footer_html()` for generated pages and hand-stamped in the homepages and landing pages: change both.
 - Lot fields: `qty`/`total` are for the whole lot; `pallets` = lot split over N pallets; `pallets_available` = qty/total are **per pallet** and N pallets exist; `img_pos` = CSS object-position for the card photo; `alt_de/en/fr/it/rm` = alt text per language. Save lot photos under `img/` (CI refuses hotlinked images).
 - Homepage wording per language (card labels, quantity phrasing, WhatsApp text, JSON-LD names) lives in `data/i18n/<lang>.json`.
 - If a lot is removed from `data/lots.json`, delete the stale folder it prints and re-run `build-pages.py`.
