@@ -171,7 +171,7 @@ def ask_card_html(t, n_lots):
     """Last cell of the grid: Dr Carton also finds what is not listed. data-more is the "show all" text (see the inline script)."""
     c = t["card"]
     return (
-        f'          <div class="lot-ask" data-more="{_esc(c["show_all"].format(n=n_lots))}"><img src="/img/step1.webp" alt="" width="800" height="667" loading="lazy"><h3>{_txt(c["other_size"])}</h3>'
+        f'          <div class="lot-ask" data-more="{_esc(c["show_all"].format(n=n_lots))}"><img src="/img/help.webp" alt="" width="1000" height="560" loading="lazy"><h3>{_txt(c["other_size"])}</h3>'
         f'<a class="btn btn-wa" href="{_wa(c["ask_text"])}" target="_blank" rel="noopener"><svg class="wa-icon" aria-hidden="true"><use href="#s10"/></svg>{_txt(c["ask"])}</a></div>\n'
     )
 
