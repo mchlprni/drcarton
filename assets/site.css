@@ -43,7 +43,7 @@ a{color:inherit;text-underline-offset:4px}
 /* Header */
 .site-head{display:flex;align-items:center;gap:var(--s24);padding:var(--s16) 0}
 .logo{display:inline-flex;align-items:center;gap:var(--s8);margin-right:auto;font:var(--heading);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
-.logo img{width:40px;height:40px;flex:none}
+.logo img{width:40px;height:40px;flex:none;border-radius:var(--r8)}
 .top{display:flex;gap:var(--s24);font-weight:600}
 .top a{display:inline-flex;align-items:center;min-height:var(--control);text-decoration:none}
 .top a:hover{text-decoration:underline}
@@ -82,7 +82,7 @@ a{color:inherit;text-underline-offset:4px}
 .hero{display:grid;grid-template-columns:7fr 5fr;gap:var(--s48);align-items:center;padding:var(--s32) 0 var(--s48)}
 .hl{background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%);padding:0 var(--s4);margin:0 calc(-1*var(--s4));box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hero-img{position:relative;margin:0}
-.hero-img>img{display:block;width:100%;height:auto;border-radius:var(--r12)}
+.hero-img>img{display:block;width:100%;height:auto;border-radius:var(--r12);background:var(--panel)}
 .surplus .hero-img>img{aspect-ratio:4/3;object-fit:cover}
 .hero-img .lot-watermark{border-radius:var(--r12)}
 .medals{position:relative;z-index:1;display:flex;justify-content:center;gap:var(--s8);margin-top:-96px}
@@ -90,7 +90,7 @@ a{color:inherit;text-underline-offset:4px}
 .medal img{display:block;width:100%;height:auto}
 .medal strong{position:absolute;left:50%;top:38.5%;transform:translate(-50%,-50%);width:64%;font:800 16px/20px var(--head);text-align:center;white-space:pre-line}
 @media (max-width:1023px){.hero{gap:var(--s32)}.medals{margin-top:-72px}.medal{width:33%;max-width:112px}.medal strong{width:72%;font:800 14px/16px var(--head)}}
-@media (max-width:719px){.hero{grid-template-columns:minmax(0,1fr);gap:var(--s24);padding:var(--s16) 0 var(--s32)}.hero-img>img{aspect-ratio:4/3;object-fit:cover;object-position:center bottom}}
+@media (max-width:719px){.hero{grid-template-columns:minmax(0,1fr);gap:var(--s24);padding:var(--s16) 0 var(--s32)}.hero-img>img{aspect-ratio:6/5;object-fit:cover}}
 
 /* Hero of the homepages: headline, drawn arrow, conversations that write themselves */
 .hero-talk{grid-template-rows:1fr auto auto 1fr;gap:0 var(--s48)}
@@ -134,7 +134,7 @@ a{color:inherit;text-underline-offset:4px}
 /* Three illustrated points: picture above on wide screens, beside the text on phones */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .step{color:inherit;text-decoration:none}
-.step img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;border-radius:var(--r12);margin-bottom:var(--s16)}
+.step img{background:var(--panel);display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;border-radius:var(--r12);margin-bottom:var(--s16)}
 .step p{text-wrap:balance}
 .step-head{display:flex;gap:var(--s12)}
 .step .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);font:var(--small);font-weight:600;line-height:24px;text-align:center}

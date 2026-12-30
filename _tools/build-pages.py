@@ -50,7 +50,7 @@ FULL_ORG = {
     "alternateName": ["DrCarton", "Dr. Carton"],
     "url": SITE + "/",
     "logo": {"@type": "ImageObject", "url": SITE + "/img/icon-512.png", "width": 512, "height": 512},
-    "image": SITE + "/og-image.png",
+    "image": SITE + "/og-image.jpg",
     "email": "info@drcarton.ch",
     "telephone": "+41783463637",
     "description": "Dr Carton matches unused, used and surplus cardboard boxes with companies that need them, by the pallet, with direct delivery in the Zurich area and across Switzerland and no warehouse in between.",
@@ -314,7 +314,7 @@ def footer_html():
     )
     return f'''<footer class="site-footer">
 <div class="footer-grid">
-<div class="footer-brand"><a class="logo" href="/" aria-label="Dr Carton"><img src="/img/logo.svg" alt="" width="42" height="42"><span>Dr Carton</span></a>
+<div class="footer-brand"><a class="logo" href="/" aria-label="Dr Carton"><img src="/img/logo.webp" alt="" width="42" height="42"><span>Dr Carton</span></a>
 <p class="footer-tagline">Gebrauchte und surplus Kartons palettenweise in Zürich und der Schweiz – bis 50% günstiger als neu, Direktlieferung ohne Lager.</p>
 <div class="footer-actions"><a class="footer-btn footer-btn-wa" href="https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20habe%20eine%20Frage%20zu%20Kartons%3A%20%E2%80%A6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.47 6.6 2.03 12.05 2.03c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.88 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>Per WhatsApp anfragen</a><a class="footer-btn footer-btn-mail" href="mailto:info@drcarton.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>info@drcarton.ch</a><a class="footer-btn footer-btn-mail" href="https://www.instagram.com/drcarton.ch/" target="_blank" rel="me noopener" aria-label="Instagram: @drcarton.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg>@drcarton.ch</a></div>
 </div>
@@ -344,13 +344,13 @@ def page(path, title, desc, h1, body, graph, og_type="website", crumbs=None):
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Dr Carton"><link rel="canonical" href="{url}">
-<link rel="icon" href="/img/logo.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon-48.png?v=2" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/json" href="/stock.json" title="Dr Carton stock feed"><link rel="alternate" type="text/plain" href="/llms.txt" title="Dr Carton AI index"><link rel="alternate" type="text/plain" href="/llms-full.txt" title="Dr Carton full AI knowledge base">
 <meta name="theme-color" content="#2e7d32"><meta name="geo.region" content="CH-ZH"><meta name="geo.placename" content="Zürich">
-<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Dr Carton"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="de_CH">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{SITE}/og-image.png">
+<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Dr Carton"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="de_CH">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{SITE}/og-image.jpg">
 <script type="application/ld+json">{ld}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Archivo:wght@400;600&display=swap"><link rel="stylesheet" href="/assets/site.css"></head>
-<body><div class="wrap"><header class="site-head"><a class="logo" href="/" aria-label="Dr Carton"><img src="/img/logo.svg" alt="" width="42" height="42"><span>Dr Carton</span></a><nav class="top"><a href="/bestand/">Bestand</a><a href="/fragen/">Fragen</a><a href="/#contact">Kontakt</a></nav></header>
+<body><div class="wrap"><header class="site-head"><a class="logo" href="/" aria-label="Dr Carton"><img src="/img/logo.webp" alt="" width="42" height="42"><span>Dr Carton</span></a><nav class="top"><a href="/bestand/">Bestand</a><a href="/fragen/">Fragen</a><a href="/#contact">Kontakt</a></nav></header>
 <main><h1>{esc(h1)}</h1>{body}
 <div class="cta"><a class="btn btn-wa" href="{wa(msg)}" target="_blank" rel="noopener">Per WhatsApp anfragen</a><a class="btn" href="mailto:info@drcarton.ch">info@drcarton.ch</a></div></main>
 {footer_html()}
@@ -578,7 +578,7 @@ def article(path, title, desc, h1, lead, sections, faq):
                 "author": ORG,
                 "publisher": ORG,
                 "mainEntityOfPage": SITE + path,
-                "image": SITE + "/og-image.png",
+                "image": SITE + "/og-image.jpg",
                 "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".lead"]},
             },
             faq_ld(faq),
@@ -708,7 +708,7 @@ body = (
     '<tr><td>Sprachen</td><td>Deutsch, Englisch, Französisch, Italienisch, Rätoromanisch</td></tr>'
     '<tr><td>Kontakt</td><td>info@drcarton.ch · WhatsApp +41 78 346 36 37</td></tr><tr><td>Hinter Dr Carton</td><td><a href="https://peroni.ch">Peroni.ch</a>, Beschaffung und Operations für Lebensmittelfirmen, Zürich</td></tr></tbody></table></div>'
     '<h2>Warum Wiederverwendung?</h2><p>Ein Karton, der weiterbenutzt wird, muss nicht neu produziert werden. Pro Tonne wiederverwendeter Kartons werden über eine Tonne CO₂ vermieden. Für Käufer heisst das: neuwertige Kartons bis 50% günstiger. Für Verkäufer: Geld statt Entsorgungskosten.</p>'
-    '<h2>Wer ist Dr. Pera?</h2><p>Dr. Pera, die grüne Birne im Arztkittel, ist unser Maskottchen: Sie „heilt“ Kartons, die sonst im Altpapier landen würden.</p>'
+    '<h2>Wer ist Dr. Pera?</h2><p>Dr. Pera, die Birne mit dem weissen Kreuz, ist unser Maskottchen: Sie „heilt“ Kartons, die sonst im Altpapier landen würden.</p>'
 )
 pages["ueber-uns/index.html"] = page(
     "/ueber-uns/",
@@ -898,7 +898,7 @@ def img_tags(imgs):
 
 
 entries = [
-    (SITE + "/", "1.0", HOME_CLUSTER, [("/img/hero.webp", "Dr. Pera – Dr Carton Zürich"), ("/og-image.png", "Dr Carton – gebrauchte Kartons Zürich")]),
+    (SITE + "/", "1.0", HOME_CLUSTER, [("/img/hero.webp", "Dr. Pera – Dr Carton Zürich"), ("/og-image.jpg", "Dr Carton – gebrauchte Kartons Zürich")]),
     (SITE + "/en/", "0.9", HOME_CLUSTER, [("/img/hero.webp", "Dr Carton – used cardboard boxes Zurich")]),
     (SITE + "/fr/", "0.9", HOME_CLUSTER, [("/img/hero.webp", "Dr Carton – cartons usagés Zurich")]),
     (SITE + "/it/", "0.9", HOME_CLUSTER, [("/img/hero.webp", "Dr Carton – scatole usate Zurigo")]),
