@@ -18,8 +18,10 @@
       "location": "Standort",
       "type": "Typ"
     },
-    "other_size": "Anderes Mass gesucht?",
-    "need": "Ich brauche Kartons",
+    "other_size": "Nicht dabei, was Sie brauchen?",
+    "ask": "Dr Carton fragen",
+    "ask_text": "Guten Tag Dr Carton,\n\n",
+    "show_all": "Alle {n} Posten zeigen",
     "condition_new": "Neu",
     "wall_double": "2-wellig",
     "wall_unknown": "auf Anfrage",

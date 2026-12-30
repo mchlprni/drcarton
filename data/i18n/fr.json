@@ -18,8 +18,10 @@
       "location": "Lieu",
       "type": "Type"
     },
-    "other_size": "Vous cherchez un autre format ?",
-    "need": "J'ai besoin de cartons",
+    "other_size": "Vous ne trouvez pas ce qu'il vous faut ?",
+    "ask": "Demander à Dr Carton",
+    "ask_text": "Bonjour Dr Carton,\n\n",
+    "show_all": "Voir les {n} lots",
     "condition_new": "Neuf",
     "wall_double": "Double cannelure",
     "wall_unknown": "sur demande",

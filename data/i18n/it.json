@@ -18,8 +18,10 @@
       "location": "Luogo",
       "type": "Tipo"
     },
-    "other_size": "Cerca un altro formato?",
-    "need": "Mi servono cartoni",
+    "other_size": "Non trovate quello che vi serve?",
+    "ask": "Chiedi a Dr Carton",
+    "ask_text": "Buongiorno Dr Carton,\n\n",
+    "show_all": "Mostra tutti i {n} lotti",
     "condition_new": "Nuovi",
     "wall_double": "Doppia onda",
     "wall_unknown": "su richiesta",

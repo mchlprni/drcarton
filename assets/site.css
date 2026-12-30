@@ -92,6 +92,18 @@ a{color:inherit;text-underline-offset:4px}
 @media (max-width:1023px){.hero{gap:var(--s32)}.medals{margin-top:-72px}.medal{width:33%;max-width:112px}.medal strong{width:72%;font:800 14px/16px var(--head)}}
 @media (max-width:719px){.hero{grid-template-columns:minmax(0,1fr);gap:var(--s24);padding:var(--s16) 0 var(--s32)}.hero-img>img{aspect-ratio:4/3;object-fit:cover;object-position:center bottom}}
 
+/* Message to Dr Carton: write here, continue on WhatsApp */
+.hero .lead{margin-top:var(--s16)}
+.ask{display:grid;gap:var(--s8);margin-top:var(--s24);padding:var(--s12);border-radius:var(--r16);background:var(--surface);box-shadow:inset 0 0 0 1px var(--ink)}
+.ask textarea{display:block;width:100%;padding:var(--s4);border:0;background:none;color:inherit;font:var(--body);resize:none;field-sizing:content;min-height:104px}
+.ask textarea::placeholder{color:var(--muted);opacity:1}
+.ask textarea:focus{outline:0}
+.ask:has(textarea:focus-visible){box-shadow:inset 0 0 0 2px var(--ink)}
+.ask .btn{justify-self:end}
+.starters{display:flex;flex-wrap:wrap;gap:var(--s8);margin-top:var(--s12)}
+.starters .btn{box-shadow:inset 0 0 0 1px var(--line);background:none}
+@media (max-width:719px){.ask .btn{justify-self:stretch}.starters .btn{flex:1 1 auto;padding:var(--s8) var(--s12)}}
+
 /* Sections */
 .block{padding:var(--section) 0}
 .block>h2{margin-bottom:var(--s24)}
@@ -132,6 +144,11 @@ a.step:hover p{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:1023px){.stock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lot-ask:nth-child(odd){grid-column:1/-1}}
 @media (min-width:600px) and (max-width:1023px){.lot-ask:nth-child(even){justify-content:flex-start;padding-top:0}.lot-ask:nth-child(even) img{display:block;width:calc(100% + var(--s48));max-width:none;height:auto;margin:0 calc(-1*var(--s24)) var(--s8);aspect-ratio:4/3;object-fit:cover}}
 @media (max-width:599px){.stock-grid{grid-template-columns:minmax(0,1fr);gap:var(--s16)}.lot-img{aspect-ratio:3/2}}
+/* Homepage: a few lots first, the rest on request, then the way to ask for anything else */
+.few .lot:nth-child(n+4){display:none}
+.lot-more{grid-column:1/-1;justify-self:start}
+@media (min-width:600px){.stock-grid.few .lot-ask{grid-column:1/-1;position:relative;min-height:240px;padding:var(--s24) var(--s24) var(--s24) calc(50% + var(--s32))}.stock-grid.few .lot-ask img{display:block;position:absolute;inset:0 auto 0 0;width:50%;max-width:none;height:100%;margin:0;aspect-ratio:auto;object-fit:cover}}
+@media (min-width:600px) and (max-width:1023px){.few .lot:nth-child(4){display:flex}}
 
 /* Contact */
 .rx{background:var(--panel);border-radius:var(--r16);padding:var(--s32)}

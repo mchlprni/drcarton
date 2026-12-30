@@ -18,8 +18,10 @@
       "location": "Location",
       "type": "Type"
     },
-    "other_size": "Need another size?",
-    "need": "I need cartons",
+    "other_size": "Can't see what you need?",
+    "ask": "Ask Dr Carton",
+    "ask_text": "Hello Dr Carton,\n\n",
+    "show_all": "Show all {n} lots",
     "condition_new": "New",
     "wall_double": "Double-wall",
     "wall_unknown": "On request",

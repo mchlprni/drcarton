@@ -18,8 +18,10 @@
       "location": "Lieu",
       "type": "Tip"
     },
-    "other_size": "Tschertgais in'autra mesira?",
-    "need": "Jau hai basegn da cartuns",
+    "other_size": "Na chattais Vus betg quai che Vus duvrais?",
+    "ask": "Dumandar Dr Carton",
+    "ask_text": "Bun di Dr Carton,\n\n",
+    "show_all": "Mussar tut las {n} partidas",
     "condition_new": "Novs",
     "wall_double": "Dubla unda",
     "wall_unknown": "sin dumonda",

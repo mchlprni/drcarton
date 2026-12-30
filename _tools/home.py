@@ -144,12 +144,12 @@ def card_html(r, t):
     )
 
 
-def ask_card_html(t):
-    """Last cell of the grid, for buyers who do not find their size."""
+def ask_card_html(t, n_lots):
+    """Last cell of the grid: Dr Carton also finds what is not listed. data-more is the "show all" text (see the inline script)."""
     c = t["card"]
     return (
-        f'          <div class="lot-ask"><img src="/img/step1.webp" alt="" width="720" height="720" loading="lazy"><h3>{_txt(c["other_size"])}</h3>'
-        f'<a class="btn btn-solid" href="#contact" data-side="need">{_txt(c["need"])}</a></div>\n'
+        f'          <div class="lot-ask" data-more="{_esc(c["show_all"].format(n=n_lots))}"><img src="/img/step1.webp" alt="" width="720" height="720" loading="lazy"><h3>{_txt(c["other_size"])}</h3>'
+        f'<a class="btn btn-wa" href="{_wa(c["ask_text"])}" target="_blank" rel="noopener"><svg class="wa-icon" aria-hidden="true"><use href="#s10"/></svg>{_txt(c["ask"])}</a></div>\n'
     )
 
 
@@ -225,7 +225,7 @@ def build_homepages(root, raw_lots, slug_urls, site, today, valid_until, shippin
         orig = s
 
         # 1. lot cards
-        cards = "".join(card_html(r, t) for r in raw_lots) + ask_card_html(t)
+        cards = "".join(card_html(r, t) for r in raw_lots) + ask_card_html(t, len(raw_lots))
         if "<!--lots:start-->" not in s:
             # first run: wrap the existing hand-written cards in markers
             s = re.sub(
