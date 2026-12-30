@@ -1,6 +1,6 @@
 {
  "de": {
-  "home_label": "Startseite", "title_tail": "Zürich/Schweiz", "desc_tail": "−30 bis −50% vs neu.",
+  "nav": ["Bestand", "Fragen", "Kontakt"], "home_label": "Startseite", "title_tail": "Zürich/Schweiz", "desc_tail": "−30 bis −50% vs neu.",
   "have": "Ich habe Ware", "need": "Ich suche Ware",
   "wa_have": "Guten Tag {name}, wir haben überschüssige Ware ({goods}). Wie wäre der Preis / der nächste Schritt?",
   "wa_need": "Guten Tag {name}, wir suchen Ware ({goods}). Wie wäre der Preis / der nächste Schritt?",
@@ -9,7 +9,7 @@
   "wa_many": "Guten Tag {name}, ich interessiere mich für diese Lots:",
   "wa_question": "Guten Tag {name}, ich habe eine Frage: …",
   "mail_subject": "{name} — Anfrage",
-  "medal_cost": "vs. neu", "medal_direct": "Direkt", "medal_direct_sub": "ohne Lager", "medal_quality": "Top-Qualität",
+ "medal_direct": "Direkt", "medal_quality": "Top-Qualität",
   "lots": "Aktuelle Lots", "example_lots": "Beispiel-Lots", "example": "Beispiel-Lot",
   "note_real": "Stand {date}. Die Verfügbarkeit bestätigen wir vor der Bestellung beim Halter.",
   "note_mixed": "Beispiel-Lots sind als solche markiert.",
@@ -25,7 +25,7 @@
   "whys": ["Bis zu 50% günstiger als neu ({goods}), bei sehr ähnlicher Qualität.", "Wiederverwendung vor Recycling: Ware bleibt im Kreislauf statt entsorgt zu werden.", "Produkte sind geprüft und sortiert. Wir prüfen jedes Lot, damit nur das Beste bei Ihnen ankommt."],
   "types": "Arten, die wir vermitteln",
   "typess": ["Wiederverwendet, einmal oder nie benutzt: {goods}.", "Neuer Überschuss aus Überproduktion oder Restposten.", "Gleiche Masse und Modelle im Lot, die wir bei Bedarf einfügen."],
-  "contact": "Kontakt", "reply": "(wir antworten in der Regel innert fünf Minuten ⏰)", "call": "Rufen Sie uns an", "email": "E-Mail",
+  "contact": "Kontakt", "reply": "Wir antworten in der Regel innert fünf Minuten.", "call": "Rufen Sie uns an", "email": "E-Mail",
   "faq": "Häufige Fragen",
   "faqs": [
    ["Wie viel kostet {goods} gebraucht?", "Bis zu 50% günstiger als neu, bei ähnlicher Qualität. Der genaue Preis hängt von Masse, Menge und Ort ab — senden Sie uns die Details, wir machen ein Angebot."],
@@ -38,7 +38,7 @@
   "product_of": "Ein Produkt von", "region": "Zürich, Schweiz", "reuse": "Wiederverwendung vor Recycling"
  },
  "en": {
-  "home_label": "Home", "title_tail": "Zurich/Switzerland", "desc_tail": "30 to 50% below new.",
+  "nav": ["Stock", "Questions", "Contact"], "home_label": "Home", "title_tail": "Zurich/Switzerland", "desc_tail": "30 to 50% below new.",
   "have": "I have goods", "need": "I need goods",
   "wa_have": "Hello {name}, we have surplus goods ({goods}). What would the price / next step be?",
   "wa_need": "Hello {name}, we need goods ({goods}). What would the price / next step be?",
@@ -47,7 +47,7 @@
   "wa_many": "Hello {name}, I am interested in these lots:",
   "wa_question": "Hello {name}, I have a question: …",
   "mail_subject": "{name} — inquiry",
-  "medal_cost": "vs. new", "medal_direct": "Direct", "medal_direct_sub": "no warehouse", "medal_quality": "Top quality",
+ "medal_direct": "Direct", "medal_quality": "Top quality",
   "lots": "Current lots", "example_lots": "Example lots", "example": "Example lot",
   "note_real": "As of {date}. We confirm availability with the holder before you order.",
   "note_mixed": "Example lots are labelled as such.",
@@ -63,7 +63,7 @@
   "whys": ["Up to 50% cheaper than new ({goods}), at very similar quality.", "Reuse before recycling: goods stay in use instead of being disposed of.", "Products are checked and sorted. We check every lot so only the best reaches you."],
   "types": "Types we broker",
   "typess": ["Reused, used once or never: {goods}.", "New surplus from overproduction or leftover stock.", "Same sizes and models by the lot, added to your order as needed."],
-  "contact": "Contact", "reply": "(we usually reply within five minutes ⏰)", "call": "Call us", "email": "Email",
+  "contact": "Contact", "reply": "We usually reply within five minutes.", "call": "Call us", "email": "Email",
   "faq": "Frequently asked questions",
   "faqs": [
    ["How much does used {goods} cost?", "Up to 50% cheaper than new, at similar quality. Exact price depends on size, quantity and place — send us the details and we will quote."],

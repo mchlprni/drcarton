@@ -27,10 +27,21 @@ Static site on GitHub Pages (`CNAME` + `https_enforced: true`). Merging to `main
 - `_config.yml` excludes `CLAUDE.md`, `README.md`, `_tools`, and `data` from public GitHub Pages output (`stock.json` is the public JSON feed).
 - `surplus-20/` has its own generator and `sitemap.xml` (see below); the main validator skips it, but CI rebuilds it and fails if the committed pages differ from the data.
 
+## Design system (30 Dec 2026)
+One stylesheet for every page and all mini sites: **`assets/site.css`**. No `<style>` blocks in pages. The two build scripts stamp its `?v=` hash, so run both after editing it.
+Use the tokens in `:root`; never type a raw spacing, font size, radius or colour in a rule.
+- **Spacing** 4 8 12 16 24 32 48. **Radius** 8 buttons and controls, 12 pictures and cards, 16 the contact panel.
+- **Type** display 64/48/40 (computer/tablet/phone), title 40/32, heading 24, lead 20/16, body 16, small 14. Bricolage Grotesque 800 for headings and prices, Archivo 400 text and 600 labels and buttons.
+- **Buttons** `.btn` outline, `.btn-solid` ink (have/need), `.btn-wa` green, only for WhatsApp; 44px high. **Icons** 24 grid, 20px, 1.75 stroke.
+- **Decoration** the yellow marker in the hero headline is the only one. No tilts, dot patterns, underlined headings, hover lifts or shadows (only the language menu floats).
+- **No borders around lots** (Michele, 19 and 30 Dec), on lot cards or picture grids like "Weitere Posten".
+- **Lot card** size, price, total, then quantity, condition, place. What is the same for every lot (delivery) is said once, under the heading. Unknown facts are left out.
+- Phones: illustrations sit beside their text; stock tables drop condition and place so prices stay visible.
+
 ## Mini sites (`surplus-20/`): one engine, never hand-edit the HTML
 - Run **`python3 _tools/build-surplus.py`** after any change, commit the output. It writes the hub and all 20 brands (DE + EN), `assets/`, `sitemap.xml`, `llms.txt`.
 - **`data/surplus.json`**: brands (copy, `theme` colours, `illustrations`, `lots`). **`data/surplus-text.json`**: wording shared by all brands.
-- CSS and icon sprite come from the Dr Carton homepage (`index.html`) at build time, so a style change there reaches every mini site on the next build. Footer and language switcher follow Dr Carton.
+- CSS is `/assets/site.css`, shared with Dr Carton; the icon sprite comes from `index.html` at build time. A brand theme changes colours only. Footer and language switcher follow Dr Carton.
 - Add a brand: new entry in `data/surplus.json`; optional icon at `surplus-20/<slug>/icon.svg` (used in header, footer, favicon, photo mark). Lot photos go in `surplus-20/<slug>/img/`, as files, never base64.
 - **Photo mark (Michele, 22 Dec 2026): exactly one.** Upload photos WITHOUT any name printed on them; the build adds the brand icon, or the brand name if there is no icon. `"photo_marked": true` = the name is already printed in the file, so nothing is added; remove the flag when a clean photo replaces it.
 - **All 20 brands stay visible and share one format (Michele, 22 Dec 2026):** same sections in the same order as Dr Carton, hero photo cropped to 4:3. A brand may differ only in copy, colours, icon and pictures; do not add per-brand layout options.
