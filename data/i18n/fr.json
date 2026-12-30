@@ -2,6 +2,40 @@
   "lang": "fr",
   "path": "/fr/",
   "inLanguage": "fr-CH",
+  "talk": {
+    "example": "Exemple de conversation avec Dr Carton",
+    "talks": [
+      [
+        "< [pallets]",
+        "< Ils nous encombrent. Quelqu'un pourrait s'en servir ?",
+        "> Sûrement. Quel format, combien, et sont-ils déjà sur palettes ?",
+        "< 400 × 300 × 300 mm, environ 800, sur palettes.",
+        "> Je les propose aujourd'hui à mon réseau et je vous tiens au courant.",
+        "- Cinq jours plus tard",
+        "> Une entreprise prend les 800. Quand pouvons-nous les chercher ?"
+      ],
+      [
+        "< Nos cartons portent le logo d'un client. Ils ne peuvent pas circuler comme ça.",
+        "> Cela arrive souvent. Je les propose seulement à des entreprises qui les utilisent dans leur entrepôt. Ou nous demandons à votre client.",
+        "< Usage interne uniquement, s'il vous plaît.",
+        "> Bien, ce sera écrit dans l'annonce. Je ne cite pas votre nom."
+      ],
+      [
+        "< Avez-vous 500 cartons, 600 × 400 × 400 mm ?",
+        "> Pas en ce moment. Je demande à mon réseau et je vous préviens.",
+        "- Trois jours plus tard",
+        "> Trouvé : 540 pièces à Zurich, utilisées une fois. Je vous envoie la photo et le prix avec livraison.",
+        "< Vous venez de sauver une de nos commandes."
+      ],
+      [
+        "> L'enlèvement est demain. Plutôt le matin ou l'après-midi ?",
+        "< Le matin, après 9 h. Mais nous n'avons pas de chariot élévateur.",
+        "> Pas de problème, le camion a un hayon. Il passe entre 9 h et 11 h.",
+        "- Le lendemain",
+        "> Enlevé et livré à l'acheteur. Merci à vous !"
+      ]
+    ]
+  },
   "card": {
     "from": "dès",
     "unit": "/ pièce",
@@ -18,8 +52,10 @@
       "location": "Lieu",
       "type": "Type"
     },
-    "other_size": "Vous cherchez un autre format ?",
-    "need": "J'ai besoin de cartons",
+    "other_size": "Vous ne trouvez pas ce qu'il vous faut ?",
+    "ask": "Demander à Dr Carton",
+    "ask_text": "Bonjour Dr Carton,\n\n",
+    "show_all": "Voir les {n} lots",
     "condition_new": "Neuf",
     "wall_double": "Double cannelure",
     "wall_unknown": "sur demande",

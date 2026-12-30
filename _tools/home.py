@@ -104,6 +104,29 @@ def cart_html(lang, intro, subject, wa, mail):
             f'</div></div></section><script src="/assets/cart.js?v={v}" defer></script>')
 
 
+def talk_html(lots, t):
+    """Hero: conversations in speech bubbles. "< " = the company, "> " = Dr Carton, "- " = time passed, [pallets] = photo of a real lot."""
+    c = t["talk"]
+    pallets = next((x for x in lots if x.get("pallets_available")), lots[0])["img"]
+
+    def msg(line):
+        who, text = line.split(" ", 1)
+        m = {"i": pallets} if text == "[pallets]" else {"t": text}
+        return dict(m, **{"<": {"me": 1}, ">": {}, "-": {"when": 1}}[who])
+
+    talks = [[msg(line) for line in talk] for talk in c["talks"]]
+    first = "".join(
+        f'<p class="{"when" if m.get("when") else "msg"}{" me" if m.get("me") else ""}{" pic" if "i" in m else ""}">'
+        + (f'<img src="{m["i"]}" alt="" width="320" height="240">' if "i" in m else _txt(m["t"])) + "</p>"
+        for m in talks[0])
+    label = c["example"] + ": " + " ".join(m["t"] for m in talks[0] if "t" in m)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    v = hashlib.md5(open(os.path.join(root, "assets", "talk.js"), "rb").read()).hexdigest()[:8]
+    return (f'<div class="talk" id="talk" role="img" aria-label="{_esc(label)}" '
+            f'data-talks="{_esc(json.dumps(talks, ensure_ascii=False, separators=(",", ":")))}">{first}</div>'
+            f'<script src="/assets/talk.js?v={v}" defer></script>')
+
+
 def card_html(r, t):
     c = t["card"]
     n = r["n"]
@@ -144,12 +167,12 @@ def card_html(r, t):
     )
 
 
-def ask_card_html(t):
-    """Last cell of the grid, for buyers who do not find their size."""
+def ask_card_html(t, n_lots):
+    """Last cell of the grid: Dr Carton also finds what is not listed. data-more is the "show all" text (see the inline script)."""
     c = t["card"]
     return (
-        f'          <div class="lot-ask"><img src="/img/step1.webp" alt="" width="720" height="720" loading="lazy"><h3>{_txt(c["other_size"])}</h3>'
-        f'<a class="btn btn-solid" href="#contact" data-side="need">{_txt(c["need"])}</a></div>\n'
+        f'          <div class="lot-ask" data-more="{_esc(c["show_all"].format(n=n_lots))}"><img src="/img/step1.webp" alt="" width="720" height="720" loading="lazy"><h3>{_txt(c["other_size"])}</h3>'
+        f'<a class="btn btn-wa" href="{_wa(c["ask_text"])}" target="_blank" rel="noopener"><svg class="wa-icon" aria-hidden="true"><use href="#s10"/></svg>{_txt(c["ask"])}</a></div>\n'
     )
 
 
@@ -225,7 +248,7 @@ def build_homepages(root, raw_lots, slug_urls, site, today, valid_until, shippin
         orig = s
 
         # 1. lot cards
-        cards = "".join(card_html(r, t) for r in raw_lots) + ask_card_html(t)
+        cards = "".join(card_html(r, t) for r in raw_lots) + ask_card_html(t, len(raw_lots))
         if "<!--lots:start-->" not in s:
             # first run: wrap the existing hand-written cards in markers
             s = re.sub(
@@ -262,6 +285,9 @@ def build_homepages(root, raw_lots, slug_urls, site, today, valid_until, shippin
         cart_bar = cart_html(lg, t["card"]["wa_intro_many"], t["card"]["mail_subject"], "41783463637", "info@drcarton.ch")
         s, k = re.subn(r"<!--cart:start-->.*?<!--cart:end-->", lambda m: "<!--cart:start-->" + cart_bar + "<!--cart:end-->", s, count=1, flags=re.S)
         assert k == 1, f"{path}: cart markers not found"
+
+        s, k = re.subn(r"<!--talk:start-->.*?<!--talk:end-->", lambda m: "<!--talk:start-->" + talk_html(raw_lots, t) + "<!--talk:end-->", s, count=1, flags=re.S)
+        assert k == 1, f"{path}: talk markers not found"
 
         # 4. lowest price ("ab CHF 0.66") in meta descriptions and WebPage.description
         s = re.sub(r"<meta [^>]*>", lambda m: MIN_PRICE_RE.sub(lambda k: k.group(1) + f"{min_per:.2f}", m.group(0)), s)

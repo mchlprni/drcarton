@@ -2,6 +2,40 @@
   "lang": "en",
   "path": "/en/",
   "inLanguage": "en",
+  "talk": {
+    "example": "Example conversation with Dr Carton",
+    "talks": [
+      [
+        "< [pallets]",
+        "< These are in our way. Could anyone use them?",
+        "> Surely. What size, how many, and are they on pallets already?",
+        "< 400 × 300 × 300 mm, about 800, on pallets.",
+        "> I'll offer them to my network today and let you know.",
+        "- Five days later",
+        "> A company is taking all 800. When can we collect them?"
+      ],
+      [
+        "< Our boxes carry a client's logo. They can't circulate like that.",
+        "> That happens a lot. I'll offer them only to companies that use them inside their warehouse. Or we ask your client.",
+        "< Internal use only, please.",
+        "> Good, the listing will say so. I won't mention your name."
+      ],
+      [
+        "< Do you have 500 boxes, 600 × 400 × 400 mm?",
+        "> Not right now. I'll ask my network and let you know.",
+        "- Three days later",
+        "> Found: 540 in Zurich, used once. I'll send the photo and the price with delivery.",
+        "< You just saved one of our orders."
+      ],
+      [
+        "> Pickup is tomorrow. Does morning or afternoon suit you?",
+        "< Morning, after 9. But we don't have a forklift.",
+        "> No problem, the truck has a tail lift. It will be there between 9 and 11.",
+        "- The next day",
+        "> Collected and delivered to the buyer. Thank you!"
+      ]
+    ]
+  },
   "card": {
     "from": "from",
     "unit": "/ piece",
@@ -18,8 +52,10 @@
       "location": "Location",
       "type": "Type"
     },
-    "other_size": "Need another size?",
-    "need": "I need cartons",
+    "other_size": "Can't see what you need?",
+    "ask": "Ask Dr Carton",
+    "ask_text": "Hello Dr Carton,\n\n",
+    "show_all": "Show all {n} lots",
     "condition_new": "New",
     "wall_double": "Double-wall",
     "wall_unknown": "On request",
