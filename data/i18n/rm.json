@@ -20,8 +20,6 @@
     },
     "other_size": "Tschertgais in'autra mesira?",
     "need": "Jau hai basegn da cartuns",
-    "inquire": "Dumandar via WhatsApp",
-    "add": "+ Agiuntar a la dumonda",
     "condition_new": "Novs",
     "wall_double": "Dubla unda",
     "wall_unknown": "sin dumonda",
@@ -36,6 +34,8 @@
       "H"
     ],
     "wa_intro": "Bun di Dr Carton, jau sun interessà da questa partida da Voss stock actual:",
+    "wa_intro_many": "Bun di Dr Carton, jau sun interessà da questas partidas da Voss stock actual:",
+    "mail_subject": "Dr Carton — dumonda davart il stock actual",
     "wa_ask": "È ella anc disponibla? Quant custass la furniziun?",
     "wa_unit": "toc (excl. TPV)"
   },

@@ -20,8 +20,6 @@
     },
     "other_size": "Cerca un altro formato?",
     "need": "Mi servono cartoni",
-    "inquire": "Chiedi su WhatsApp",
-    "add": "+ Aggiungi alla richiesta",
     "condition_new": "Nuovi",
     "wall_double": "Doppia onda",
     "wall_unknown": "su richiesta",
@@ -36,6 +34,8 @@
       "H"
     ],
     "wa_intro": "Buongiorno Dr Carton, sono interessato a questo lotto del vostro stock attuale:",
+    "wa_intro_many": "Buongiorno Dr Carton, sono interessato a questi lotti del vostro stock attuale:",
+    "mail_subject": "Dr Carton — richiesta sullo stock attuale",
     "wa_ask": "È ancora disponibile? Quanto costerebbe la consegna?",
     "wa_unit": "pezzo (IVA esclusa)"
   },

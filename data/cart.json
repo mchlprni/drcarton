@@ -1,0 +1,7 @@
+{
+  "de": {"add": "Hinzufügen", "added": "Hinzugefügt", "one": "1 Posten", "many": "{n} Posten", "inquire": "Anfragen", "close": "Schliessen", "remove": "Entfernen", "email": "E-Mail", "label": "Ihre Anfrage", "ask_many": "Sind sie noch verfügbar? Was würde die Lieferung kosten?"},
+  "en": {"add": "Add", "added": "Added", "one": "1 lot", "many": "{n} lots", "inquire": "Inquire", "close": "Close", "remove": "Remove", "email": "Email", "label": "Your inquiry", "ask_many": "Are they still available? What would delivery cost?"},
+  "fr": {"add": "Ajouter", "added": "Ajouté", "one": "1 lot", "many": "{n} lots", "inquire": "Demander", "close": "Fermer", "remove": "Retirer", "email": "E-mail", "label": "Votre demande", "ask_many": "Sont-ils encore disponibles ? Combien coûterait la livraison ?"},
+  "it": {"add": "Aggiungi", "added": "Aggiunto", "one": "1 lotto", "many": "{n} lotti", "inquire": "Chiedi", "close": "Chiudi", "remove": "Rimuovi", "email": "E-mail", "label": "La vostra richiesta", "ask_many": "Sono ancora disponibili? Quanto costerebbe la consegna?"},
+  "rm": {"add": "Agiuntar", "added": "Agiuntà", "one": "1 partida", "many": "{n} partidas", "inquire": "Dumandar", "close": "Serrar", "remove": "Allontanar", "email": "E-mail", "label": "Vossa dumonda", "ask_many": "Èn ellas anc disponiblas? Quant custass la furniziun?"}
+}

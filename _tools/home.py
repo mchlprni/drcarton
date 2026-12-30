@@ -11,6 +11,7 @@ depend on the stock are rewritten, so a lot is added, changed or retired in data
 Per-language wording lives in data/i18n/<lang>.json (card labels, quantity phrasing, WhatsApp
 text, JSON-LD names). Alt texts per language live on each lot in data/lots.json (alt_de ... alt_rm).
 """
+import hashlib
 import html
 import json
 import os
@@ -75,6 +76,34 @@ def cart_line(r, card):
     return f"{', '.join(parts)} — {_chf0(r['total'])} / {r['per']:.2f} {card['wa_unit']}"
 
 
+CART = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "cart.json"), encoding="utf-8"))
+ICON_ADD = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-plus" d="M12 5v14M5 12h14"/>'
+            '<path class="i-check" d="m5 13 4 4L19 7"/></svg>')
+
+
+def add_button(lang, size_id, ask, btn_id="", lot=""):
+    """The one button of a lot card. ask = full message if this is the only lot chosen, lot = its line in a list."""
+    return (f'<button type="button" class="btn btn-add"{f" id={chr(34)}{btn_id}{chr(34)}" if btn_id else ""} aria-pressed="false" '
+            f'aria-describedby="{size_id}"{f" data-lot={chr(34)}{_esc(lot)}{chr(34)}" if lot else ""} data-ask="{_esc(ask)}">'
+            f'{ICON_ADD}<span>{_txt(CART[lang]["add"])}</span></button>')
+
+
+def cart_html(lang, intro, subject, wa, mail):
+    """Floating cart of the homepages and surplus-20; behaviour in assets/cart.js, words in data/cart.json."""
+    c = CART[lang]
+    data = {"one": c["one"], "many": c["many"], "add": c["add"], "added": c["added"], "inquire": c["inquire"], "close": c["close"],
+            "remove": c["remove"], "intro": intro, "ask-many": c["ask_many"], "subject": subject, "wa": wa, "mail": mail}
+    attrs = " ".join(f'data-{k}="{_esc(v)}"' for k, v in data.items())
+    v = hashlib.md5(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "cart.js"), "rb").read()).hexdigest()[:8]
+    return (f'<section class="cart" id="inquiry-bar" aria-label="{_esc(c["label"])}" {attrs} hidden>'
+            f'<div class="cart-head"><span class="count" id="inquiry-count" role="status"></span>'
+            f'<button type="button" class="btn btn-solid cart-toggle" aria-expanded="false" aria-controls="cart-panel">{_txt(c["inquire"])}</button></div>'
+            f'<div class="cart-panel" id="cart-panel" hidden><ul class="cart-list"></ul><div class="cart-send">'
+            f'<a class="btn btn-wa" id="inquire-together" href="https://wa.me/{wa}" target="_blank" rel="noopener"><svg class="wa-icon" aria-hidden="true"><use href="#s10"/></svg>WhatsApp</a>'
+            f'<a class="btn" id="inquire-together-email" href="mailto:{mail}"><svg aria-hidden="true"><use href="#s16"/></svg>{_txt(c["email"])}</a>'
+            f'</div></div></section><script src="/assets/cart.js?v={v}" defer></script>')
+
+
 def card_html(r, t):
     c = t["card"]
     n = r["n"]
@@ -108,8 +137,7 @@ def card_html(r, t):
         + row("s8", "location", "place", short_place(r))
         + f'              </div>\n'
         f'              <div class="lot-actions">\n'
-        f'                <a class="btn btn-wa" id="inquire-{n}" href="{_wa(wa_text)}" target="_blank" rel="noopener"><svg class="wa-icon" aria-hidden="true"><use href="#s10"/></svg><span>{_txt(c["inquire"])}</span></a>\n'
-        f'                <button type="button" class="btn btn-add" id="add-{n}" aria-pressed="false"><span id="add-{n}-label">{_txt(c["add"])}</span></button>\n'
+        f'                {add_button(t["lang"], f"lot{n}-size", wa_text, f"add-{n}")}\n'
         f'              </div>\n'
         f'            </div>\n'
         f'          </article>\n'
@@ -230,6 +258,10 @@ def build_homepages(root, raw_lots, slug_urls, site, today, valid_until, shippin
         cart = json.dumps([{"n": r["n"], "s": cart_line(r, t["card"])} for r in raw_lots], ensure_ascii=False, separators=(",", ":"))
         s, k = re.subn(r'("lots":)\[.*?\](,"lp":)', lambda m: m.group(1) + cart + m.group(2), s, count=1, flags=re.S)
         assert k == 1, f"{path}: cart lot list not found"
+
+        cart_bar = cart_html(lg, t["card"]["wa_intro_many"], t["card"]["mail_subject"], "41783463637", "info@drcarton.ch")
+        s, k = re.subn(r"<!--cart:start-->.*?<!--cart:end-->", lambda m: "<!--cart:start-->" + cart_bar + "<!--cart:end-->", s, count=1, flags=re.S)
+        assert k == 1, f"{path}: cart markers not found"
 
         # 4. lowest price ("ab CHF 0.66") in meta descriptions and WebPage.description
         s = re.sub(r"<meta [^>]*>", lambda m: MIN_PRICE_RE.sub(lambda k: k.group(1) + f"{min_per:.2f}", m.group(0)), s)
