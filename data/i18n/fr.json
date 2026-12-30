@@ -2,31 +2,27 @@
   "lang": "fr",
   "path": "/fr/",
   "inLanguage": "fr-CH",
-  "chat": {
+  "talk": {
     "alt": "Dr Pera, une poire verte en blouse de médecin avec un stéthoscope, lève le pouce depuis un carton",
-    "who": "Dr Carton sur WhatsApp",
-    "reply": "IA, répond en général sous cinq minutes",
-    "send": "Continuer sur WhatsApp",
-    "lab": "Votre message à Dr Carton",
-    "ph": "Écrivez à Dr Carton",
-    "ex": "Exemple de conversation",
-    "next": "On continue sur WhatsApp. Je vous réponds là-bas.",
-    "greet": "Bonjour Dr Carton,",
-    "demo": [
+    "example": "Exemple de conversation avec Dr Carton",
+    "talks": [
       [
-        "Nous avons 10 palettes de cartons en trop.",
-        "Très bien. Envoyez-moi une photo, les dimensions et le lieu.",
-        "Je cherche un acheteur près de chez vous."
+        "< [pallets]",
+        "< Nous avons 10 palettes en trop.",
+        "> Merci pour la photo. Je cherche un acheteur.",
+        "> Trouvé : une boutique en ligne près de chez vous."
       ],
       [
-        "Il nous faut des cartons, {dims}.",
-        "J'ai {qty} à {place}, neufs, à CHF {per} pièce.",
-        "Où devons-nous livrer ?"
+        "< Il nous faut des cartons, {dims}.",
+        "> [lot]",
+        "> {qty} à {place}, neufs, CHF {per} pièce.",
+        "< Parfait, nous les prenons."
       ],
       [
-        "Je ne trouve pas mon format sur le site.",
-        "Pas de problème, je cherche aussi hors stock.",
-        "Quel format et combien de pièces vous faut-il ?"
+        "< Notre format n'est pas sur le site.",
+        "> Pas de problème. Quel format, combien ?",
+        "< 300 × 200 × 150 mm, 1000 pièces",
+        "> Je cherche et je reviens avec une offre."
       ]
     ]
   },

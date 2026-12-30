@@ -104,24 +104,30 @@ def cart_html(lang, intro, subject, wa, mail):
             f'</div></div></section><script src="/assets/cart.js?v={v}" defer></script>')
 
 
-def chat_html(r, t):
-    """The hero chat: Dr Carton's picture, example conversations and a field that continues on WhatsApp. r = the real lot quoted in the examples."""
-    c = t["chat"]
+def talk_html(lots, t):
+    """Hero: conversations in speech bubbles above Dr Carton. "< " = the company, "> " = Dr Carton, [lot] and [pallets] = photos of real lots."""
+    c, r = t["talk"], lots[0]
     facts = {"dims": " × ".join(str(x) for x in r["dims"]).replace(" ", "\u00a0") + "\u00a0mm", "qty": qty_text(r, t["card"]),
              "place": short_place(r), "per": f"{r['per']:.2f}"}
-    demo = [[m.format(**facts) for m in talk] for talk in c["demo"]]
+    photos = {"[lot]": r["img"], "[pallets]": next((x for x in lots if x.get("pallets_available")), r)["img"]}
+
+    def msg(line):
+        who, text = line.split(" ", 1)
+        m = {"i": photos[text]} if text in photos else {"t": text.format(**facts)}
+        return dict(m, me=1) if who == "<" else m
+
+    talks = [[msg(line) for line in talk] for talk in c["talks"]]
+    first = "".join(
+        f'<p class="msg{" me" if m.get("me") else ""}{" pic" if "i" in m else ""}">'
+        + (f'<img src="{m["i"]}" alt="" width="320" height="240">' if "i" in m else _txt(m["t"])) + "</p>"
+        for m in talks[0])
+    label = c["example"] + ": " + " ".join(m["t"] for m in talks[0] if "t" in m)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    v = hashlib.md5(open(os.path.join(root, "assets", "chat.js"), "rb").read()).hexdigest()[:8]
-    data = json.dumps({"wa": "41783463637", "greet": c["greet"], "next": c["next"], "demo": demo}, ensure_ascii=False, separators=(",", ":"))
-    first = "".join(f'<p class="msg{" me" if i == 0 else ""}">{_txt(m)}</p>' for i, m in enumerate(demo[0]))
-    return (f'<div class="chat" id="chat" data-chat="{_esc(data)}">'
-            f'<div class="chat-pic"><img id="img-hero" fetchpriority="high" decoding="async" src="/img/hero.webp" alt="{_esc(t["chat"]["alt"])}" width="1000" height="1000"></div>'
-            f'<div class="chat-head"><strong>{_txt(c["who"])}</strong><span>{_txt(c["reply"])}</span></div>'
-            f'<div class="chat-log" role="img" aria-label="{_esc(c["ex"] + ": " + " ".join(demo[0]))}">{first}</div>'
-            f'<form class="chat-form" action="https://wa.me/41783463637" target="_blank"><label class="sr" for="chat-text">{_txt(c["lab"])}</label>'
-            f'<textarea id="chat-text" name="text" rows="2" placeholder="{_esc(c["ph"])}"></textarea>'
-            f'<button type="submit" class="btn btn-wa" aria-label="{_esc(c["send"])}" title="{_esc(c["send"])}"><svg class="wa-icon" aria-hidden="true"><use href="#s10"/></svg></button></form>'
-            f'</div><script src="/assets/chat.js?v={v}" defer></script>')
+    v = hashlib.md5(open(os.path.join(root, "assets", "talk.js"), "rb").read()).hexdigest()[:8]
+    return (f'<div class="talk"><div class="talk-log" id="talk" role="img" aria-label="{_esc(label)}" '
+            f'data-talks="{_esc(json.dumps(talks, ensure_ascii=False, separators=(",", ":")))}">{first}</div>'
+            f'<img class="talk-pera" id="img-hero" fetchpriority="high" src="/img/pera.webp" alt="{_esc(c["alt"])}" width="552" height="600"></div>'
+            f'<script src="/assets/talk.js?v={v}" defer></script>')
 
 
 def card_html(r, t):
@@ -283,8 +289,8 @@ def build_homepages(root, raw_lots, slug_urls, site, today, valid_until, shippin
         s, k = re.subn(r"<!--cart:start-->.*?<!--cart:end-->", lambda m: "<!--cart:start-->" + cart_bar + "<!--cart:end-->", s, count=1, flags=re.S)
         assert k == 1, f"{path}: cart markers not found"
 
-        s, k = re.subn(r"<!--chat:start-->.*?<!--chat:end-->", lambda m: "<!--chat:start-->" + chat_html(raw_lots[0], t) + "<!--chat:end-->", s, count=1, flags=re.S)
-        assert k == 1, f"{path}: chat markers not found"
+        s, k = re.subn(r"<!--talk:start-->.*?<!--talk:end-->", lambda m: "<!--talk:start-->" + talk_html(raw_lots, t) + "<!--talk:end-->", s, count=1, flags=re.S)
+        assert k == 1, f"{path}: talk markers not found"
 
         # 4. lowest price ("ab CHF 0.66") in meta descriptions and WebPage.description
         s = re.sub(r"<meta [^>]*>", lambda m: MIN_PRICE_RE.sub(lambda k: k.group(1) + f"{min_per:.2f}", m.group(0)), s)

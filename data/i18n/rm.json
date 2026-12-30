@@ -2,31 +2,27 @@
   "lang": "rm",
   "path": "/rm/",
   "inLanguage": "rm-CH",
-  "chat": {
+  "talk": {
     "alt": "Dr Pera, ina paira verda en mantè da medi cun stetoscop, mussa il polisch ensi or d'in cartun",
-    "who": "Dr Carton sin WhatsApp",
-    "reply": "IA, respunda per ordinari entaifer tschintg minutas",
-    "send": "Vinavant sin WhatsApp",
-    "lab": "Voss messadi a Dr Carton",
-    "ph": "Scrivai a Dr Carton",
-    "ex": "Exempel d'in discurs",
-    "next": "Nus cuntinuain sin WhatsApp. Jau respund a Vus là.",
-    "greet": "Bun di Dr Carton,",
-    "demo": [
+    "example": "Exempel d'in discurs cun Dr Carton",
+    "talks": [
       [
-        "Nus avain 10 palettas cartuns da memia.",
-        "Gugent. Tramettai a mai ina fotografia, las mesiras ed il lieu.",
-        "Jau tschertg in cumprader en Vossa vischinanza."
+        "< [pallets]",
+        "< Nus avain 10 palettas da memia.",
+        "> Grazia per la fotografia. Jau tschertg in cumprader.",
+        "> Chattà: ina butia online en Vossa vischinanza."
       ],
       [
-        "Nus duvrain cartuns, {dims}.",
-        "Jau hai {qty} a {place}, novs, per CHF {per} il toc.",
-        "Nua duain nus furnir?"
+        "< Nus duvrain cartuns, {dims}.",
+        "> [lot]",
+        "> {qty} a {place}, novs, CHF {per} il toc.",
+        "< Perfetg, nus prendain quels."
       ],
       [
-        "Jau na chat betg mia mesira sin la website.",
-        "Nagin problem, jau tschertg era ordaifer il stock.",
-        "Tge mesira e quants tocs duvrais Vus?"
+        "< Nossa mesira n'è betg sin la website.",
+        "> Nagin problem. Tge mesira, quants?",
+        "< 300 × 200 × 150 mm, 1000 tocs",
+        "> Jau tschertg e turn cun in'offerta."
       ]
     ]
   },
