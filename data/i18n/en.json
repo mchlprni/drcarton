@@ -52,7 +52,7 @@
       "location": "Location",
       "type": "Type"
     },
-    "other_size": "Can't see what you need?",
+    "other_size": "Can't find what you need?",
     "ask": "Ask Dr Carton",
     "ask_text": "Hello Dr Carton,\n\n",
     "show_all": "Show all {n} lots",
