@@ -180,7 +180,7 @@ def page(site, lang, text, sprite, version):
     t, name, path = text[lang], site["name"], site["path"]
     goods = tr(site["goods"], lang)
     fill = lambda s: esc(s.format(name=name, goods=goods))
-    logo = icon_url(site) or "/img/logo.svg"
+    logo = icon_url(site) or "/img/logo.webp"
     lots = site["lots"]
     n_example = sum(bool(l.get("example")) for _, l in lots)
     all_example = n_example == len(lots)
@@ -192,15 +192,15 @@ def page(site, lang, text, sprite, version):
     note += f" {t['rows'][0]}: {t['lead']}. {t['rows'][1]}: {t['shipping']}."
 
     ill = [photo_url(x) for x in site.get("illustrations", DEFAULT_ILLUSTRATIONS)]
-    steps = "".join(f'<div class="step"><img src="{ill[i]}" alt="" width="720" height="720" loading="lazy"><div class="step-head"><div class="n">{i + 1}</div><p>{fill(s)}</p></div></div>\n'
+    steps = "".join(f'<div class="step"><img src="{ill[i]}" alt="" width="800" height="667" loading="lazy"><div class="step-head"><div class="n">{i + 1}</div><p>{fill(s)}</p></div></div>\n'
                     for i, s in enumerate(t["steps"]))
-    whys = "".join(f'<article class="step"><img src="{ill[3 + i]}" alt="" width="720" height="720" loading="lazy"><p>{fill(s)}</p></article>\n'
+    whys = "".join(f'<article class="step"><img src="{ill[3 + i]}" alt="" width="800" height="667" loading="lazy"><p>{fill(s)}</p></article>\n'
                    for i, s in enumerate(t["whys"]))
     if site.get("cards"):
         types = "".join(f'<a class="step" href="{BASE}{b["slug"]}/{LANGS[lang][2]}"><img src="{esc(photo_url(b["lots"][0]["photo"]))}" alt="" width="720" height="726" loading="lazy"><p><strong>{b["name"]}</strong> — {esc(tr(b["goods"], lang))}</p></a>\n'
                         for b in site["cards"])
     else:
-        types = "".join(f'<article class="step"><img src="{ill[6 + i]}" alt="" width="720" height="726" loading="lazy"><p>{fill(s)}</p></article>\n'
+        types = "".join(f'<article class="step"><img src="{ill[6 + i]}" alt="" width="800" height="667" loading="lazy"><p>{fill(s)}</p></article>\n'
                         for i, s in enumerate(t["typess"]))
     how = f'<section class="block" aria-labelledby="how-title"><h2 id="how-title">{t["how"]}</h2><div class="steps">\n{steps}</div></section>\n'
     cards = "".join(lot_card(i, b, l, t, lang) for i, (b, l) in enumerate(lots, 1))
@@ -235,7 +235,7 @@ def page(site, lang, text, sprite, version):
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{SITE}{path}{LANGS[lang][2]}">{alternates}<link rel="alternate" hreflang="x-default" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{SITE}{path}{LANGS[lang][2]}"><meta property="og:image" content="{esc(abs_img)}">
-<link rel="icon" href="{logo}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="{logo if logo.endswith(".svg") else "/favicon-48.png?v=2"}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Archivo:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={version["css"]}">
 {theme_css(site.get("theme"))}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -249,8 +249,8 @@ def page(site, lang, text, sprite, version):
 <div class="ctas"><a class="btn btn-solid" id="cta-have" href="{have}" target="_blank" rel="noopener">{t["have"]}</a><a class="btn" id="cta-need" href="{need}" target="_blank" rel="noopener">{t["need"]}</a></div></div>
 <figure class="hero-img"><img id="img-hero" fetchpriority="high" decoding="async" src="{esc(photo_url(hero))}" alt="{esc(goods)}" width="1000" height="1000">{hero_mark}
 <div class="medals"><div class="medal"><img src="/img/medal1.webp" alt="" width="240" height="304"><strong>−30–50%</strong></div>
-<div class="medal"><img src="/img/medal2.webp" alt="" width="240" height="308"><strong>{t["medal_direct"]}</strong></div>
-<div class="medal"><img src="/img/medal3.webp" alt="" width="240" height="310"><strong>{t["medal_quality"]}</strong></div></div></figure></header>
+<div class="medal"><img src="/img/medal2.webp" alt="" width="240" height="304"><strong>{t["medal_direct"]}</strong></div>
+<div class="medal"><img src="/img/medal3.webp" alt="" width="240" height="304"><strong>{t["medal_quality"]}</strong></div></div></figure></header>
 {how}{stock}<section class="block" id="why" aria-labelledby="adv-title"><h2 id="adv-title">{t["why"]}</h2><div class="steps">
 {whys}</div></section>
 <section class="block" id="types" aria-labelledby="types-title"><h2 id="types-title">{t["types"]}</h2><div class="steps">
