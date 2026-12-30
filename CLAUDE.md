@@ -34,6 +34,7 @@ Use the tokens in `:root`; never type a raw spacing, font size, radius or colour
 - **Type** display 64/48/40 (computer/tablet/phone), title 40/32, heading 24, lead 20/16, body 16, small 14. Bricolage Grotesque 800 for headings and prices, Archivo 400 text and 600 labels and buttons.
 - **Buttons** `.btn` outline, `.btn-solid` ink (have/need), `.btn-wa` green, only for WhatsApp; 44px high. **Icons** 24 grid, 20px, 1.75 stroke.
 - **Decoration** the yellow marker in the hero headline is the only one. No tilts, dot patterns, underlined headings, hover lifts or shadows (only the language menu floats).
+- **No borders around lots** (Michele, 19 and 30 Dec), on lot cards or picture grids like "Weitere Posten".
 - **Lot card** size, price, total, then quantity, condition, place. What is the same for every lot (delivery) is said once, under the heading. Unknown facts are left out.
 - Phones: illustrations sit beside their text; stock tables drop condition and place so prices stay visible.
 

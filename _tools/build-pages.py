@@ -358,6 +358,14 @@ def page(path, title, desc, h1, body, graph, og_type="website", crumbs=None):
 """
 
 
+def lot_tile(l):
+    """Small lot link in a .grid: size, price, place, one fact per line so nothing wraps."""
+    return (
+        f'<a href="/bestand/{l["slug"]}/"><img src="{l["img"]}" alt="{esc(l["alt"])}" loading="lazy" width="{l["w"]}" height="{l["h"]}">'
+        f'<div>{l["size"]}</div><strong>{chf(l["per"])}/Stück</strong><div>{esc(l["place"])}</div></a>'
+    )
+
+
 def faq_html(faq):
     return "<h2>Häufige Fragen</h2>" + "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
 
@@ -430,7 +438,7 @@ for l in LOTS:
         + faq_html(faq)
         + '<h2>Weitere Posten</h2><div class="grid">'
         + "".join(
-            f'<a href="/bestand/{o["slug"]}/"><img src="{o["img"]}" alt="{esc(o["alt"])}" loading="lazy" width="{o["w"]}" height="{o["h"]}"><div>{o["size"]}</div><strong>{chf(o["per"])}/Stück</strong> · {esc(o["place"])}</a>'
+            lot_tile(o)
             for o in others
         )
         + "</div>"
@@ -469,7 +477,7 @@ body = (
     f'<p class="lead">{len(LOTS)} Posten ({num(total_pcs)} Stück gesamt) neuer Restposten-Kartons, sofort vermittelbar: {chf(lo)} bis {chf(hi)} pro Stück exkl. MwSt., palettenweise, Lieferung in die ganze Schweiz.</p>'
     '<div class="grid">'
     + "".join(
-        f'<a href="/bestand/{l["slug"]}/"><img src="{l["img"]}" alt="{esc(l["alt"])}" loading="lazy" width="{l["w"]}" height="{l["h"]}"><div>{l["size"]}{" · Doppelwelle" if l["double"] else ""}</div><div>{"ca. " if l["approx"] else ""}{num(l["qty"])} Stück · {esc(l["place"])}</div><strong>{chf(l["per"])}/Stück</strong></a>'
+        lot_tile(l)
         for l in LOTS
     )
     + "</div>"
