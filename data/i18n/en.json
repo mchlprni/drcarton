@@ -18,6 +18,8 @@
       "location": "Location",
       "type": "Type"
     },
+    "other_size": "Need another size?",
+    "need": "I need cartons",
     "inquire": "Inquire on WhatsApp",
     "add": "+ Add to inquiry",
     "condition_new": "New",

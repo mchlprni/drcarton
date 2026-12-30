@@ -82,13 +82,12 @@ def card_html(r, t):
     alt = r.get("alt_" + t["lang"]) or r["alt_en"]
     pos = f' style="object-position: {r["img_pos"]}"' if r.get("img_pos") else ""
     wa_text = "\n".join([c["wa_intro"], "• " + cart_line(r, c), "", c["wa_ask"]])
-    wall = c["wall_double"] if r.get("double") else c["wall_unknown"]
+    condition = c["condition_new"] + (f", {c['wall_double'][0].lower()}{c['wall_double'][1:]}" if r.get("double") else "")
 
-    def row(icon, key, field, val, extra=""):
-        cls = ' class="icon-wide"' if icon in ("s3", "s4") else ""
+    def row(icon, key, field, val):
         return (
-            f'                <div class="lot-row{extra}"><svg{cls} aria-hidden="true"><use href="#{icon}"/></svg>'
-            f'<span><span data-label="{key}">{_txt(L[key])}</span>: <span class="val" id="lot{n}-{field}">{_txt(val)}</span></span></div>\n'
+            f'                <div class="lot-row"><svg aria-hidden="true"><use href="#{icon}"/></svg>'
+            f'<span><span class="sr">{_txt(L[key])}: </span><span id="lot{n}-{field}">{_txt(val)}</span></span></div>\n'
         )
 
     return (
@@ -98,24 +97,31 @@ def card_html(r, t):
         f'              <svg class="lot-watermark" aria-hidden="true"><rect width="100%" height="100%" fill="url(#wm-shared)"/></svg>\n'
         f'            </figure>\n'
         f'            <div class="lot-body">\n'
-        f'              <div class="lot-price"><span class="price-from" id="lot{n}-price-from">{_txt(c["from"])}</span> <strong id="lot{n}-price-per">CHF {r["per"]:.2f}</strong> '
-        f'<span class="price-unit" id="lot{n}-price-unit">{_txt(c["unit"])}</span> <span class="price-vat" id="lot{n}-price-vat">{_txt(c["vat"])}</span></div>\n'
-        f'              <p class="lot-total"><strong id="lot{n}-price-total">{_chf0(r["total"])}</strong> <span id="lot{n}-price-total-label">{_txt(c["total_label"])}</span></p>\n'
+        f'              <div>\n'
+        f'                <h3 class="lot-size" id="lot{n}-size">{_txt(size_text(r, c))}</h3>\n'
+        f'                <div class="lot-price"><span>{_txt(c["from"])}</span> <strong id="lot{n}-price-per">CHF {r["per"]:.2f}</strong> <span>{_txt(c["unit"])}</span></div>\n'
+        f'                <p class="lot-total"><span id="lot{n}-price-total">{_chf0(r["total"])}</span> {_txt(c["total_label"])} {_txt(c["vat"])}</p>\n'
+        f'              </div>\n'
         f'              <div class="lot-rows">\n'
-        + row("s3", "deliveryTime", "delivery-line", c["delivery_line"])
-        + row("s4", "deliveryCost", "delivery-cost", c["delivery_cost"])
         + row("s5", "quantity", "qty", qty_text(r, c))
-        + row("s6", "size", "size", size_text(r, c), " lot-row-size")
-        + row("s7", "condition", "condition", c["condition_new"])
+        + row("s7", "condition", "condition", condition)
         + row("s8", "location", "place", short_place(r))
-        + row("s9", "type", "type", wall)
         + f'              </div>\n'
         f'              <div class="lot-actions">\n'
-        f'                <a class="btn btn-inquire" id="inquire-{n}" href="{_wa(wa_text)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s10"/></svg><span id="inquire-{n}-label">{_txt(c["inquire"])}</span></a>\n'
+        f'                <a class="btn btn-wa" id="inquire-{n}" href="{_wa(wa_text)}" target="_blank" rel="noopener"><svg class="wa-icon" aria-hidden="true"><use href="#s10"/></svg><span>{_txt(c["inquire"])}</span></a>\n'
         f'                <button type="button" class="btn btn-add" id="add-{n}" aria-pressed="false"><span id="add-{n}-label">{_txt(c["add"])}</span></button>\n'
         f'              </div>\n'
         f'            </div>\n'
         f'          </article>\n'
+    )
+
+
+def ask_card_html(t):
+    """Last cell of the grid, for buyers who do not find their size."""
+    c = t["card"]
+    return (
+        f'          <div class="lot-ask"><img src="/img/step1.webp" alt="" width="720" height="720" loading="lazy"><h3>{_txt(c["other_size"])}</h3>'
+        f'<a class="btn btn-solid" href="#contact" data-side="need">{_txt(c["need"])}</a></div>\n'
     )
 
 
@@ -191,7 +197,7 @@ def build_homepages(root, raw_lots, slug_urls, site, today, valid_until, shippin
         orig = s
 
         # 1. lot cards
-        cards = "".join(card_html(r, t) for r in raw_lots)
+        cards = "".join(card_html(r, t) for r in raw_lots) + ask_card_html(t)
         if "<!--lots:start-->" not in s:
             # first run: wrap the existing hand-written cards in markers
             s = re.sub(

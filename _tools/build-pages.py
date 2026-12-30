@@ -296,7 +296,6 @@ def product_ld(l):
 
 
 # ---------- page template ----------
-STYLE = re.search(r"<style>(.*?)</style>", read("doppelwelle-oder-einwelle/index.html"), re.S).group(1)
 
 NEW_LINKS = [
     ("/bestand/", "Aktueller Bestand Kartons"),
@@ -309,8 +308,7 @@ NEW_LINKS = [
 
 def footer_html():
     """Proper site footer (19 Dec 2026): logo, organized link columns, WhatsApp + mail buttons.
-    Mirrors the footer stamped on every static page; CSS lives in the shared STYLE block
-    (extracted from doppelwelle-oder-einwelle/index.html)."""
+    Mirrors the footer stamped on every static page; CSS lives in assets/site.css."""
     lots = "".join(
         f'<li><a href="/bestand/{l["slug"]}/">Karton {l["size"]}</a></li>' for l in LOTS
     )
@@ -324,7 +322,7 @@ def footer_html():
 <nav class="footer-col" aria-label="Verkaufen &amp; Themen"><h2>Verkaufen &amp; Themen</h2><ul><li><a href="/kartons-verkaufen-restposten/">Kartons verkaufen / Restposten</a></li><li><a href="/kartons-entsorgen-alternative/">Kartons entsorgen? Alternative</a></li><li><a href="/kartons-zuerich-umgebung/">Kartons Zürich &amp; Umgebung</a></li><li><a href="/fragen/">Fragen &amp; Antworten</a></li><li><a href="/doppelwelle-oder-einwelle/">Doppelwelle oder Einwelle?</a></li><li><a href="/versandkarton-masse-waehlen/">Versandkarton-Masse wählen</a></li><li><a href="/kartons-pro-palette/">Kartons pro Palette</a></li><li><a href="/ueber-uns/">Über Dr Carton</a></li></ul></nav>
 <nav class="footer-col" aria-label="Aktueller Bestand"><h2>Aktueller Bestand</h2><ul><!--footer-lots-->{lots}<!--/footer-lots--><li><a href="/used-cardboard-boxes-zurich/">Used cardboard boxes Zurich</a></li><li><a href="/cartons-usages-zurich/">Cartons usagés Zurich</a></li><li><a href="/scatole-usate-zurigo/">Scatole usate Zurigo</a></li></ul></nav>
 </div>
-<div class="footer-bottom"><span>© {d.year} Dr Carton · Ein Produkt von <a href="https://peroni.ch">Peroni.ch</a> · Zürich, Schweiz · Wiederverwendung vor Recycling · Zuletzt aktualisiert: 19</span><span class="footer-langs"><a href="/" hreflang="de-CH" lang="de-CH">Deutsch</a><a href="/fr/" hreflang="fr-CH" lang="fr-CH">Français</a><a href="/it/" hreflang="it-CH" lang="it-CH">Italiano</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/rm/" hreflang="rm-CH" lang="rm-CH">Rumantsch</a></span></div>
+<div class="footer-bottom"><span>© {d.year} Dr Carton · Ein Produkt von <a href="https://peroni.ch">Peroni.ch</a> · Zürich, Schweiz · Wiederverwendung vor Recycling</span><span class="footer-langs"><a href="/" hreflang="de-CH" lang="de-CH">Deutsch</a><a href="/fr/" hreflang="fr-CH" lang="fr-CH">Français</a><a href="/it/" hreflang="it-CH" lang="it-CH">Italiano</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/rm/" hreflang="rm-CH" lang="rm-CH">Rumantsch</a></span></div>
 </footer>'''
 
 def page(path, title, desc, h1, body, graph, og_type="website", crumbs=None):
@@ -351,10 +349,10 @@ def page(path, title, desc, h1, body, graph, og_type="website", crumbs=None):
 <meta name="theme-color" content="#2e7d32"><meta name="geo.region" content="CH-ZH"><meta name="geo.placename" content="Zürich">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Dr Carton"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="de_CH">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{SITE}/og-image.png">
-<script type="application/ld+json">{ld}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Archivo:wght@400;500;600&display=swap"><style>{STYLE}</style></head>
-<body><div class="wrap"><header><a class="logo" href="/" aria-label="Dr Carton"><img src="/img/logo.svg" alt="" width="42" height="42"><span>Dr Carton</span></a><nav class="top"><a href="/bestand/">Bestand</a><a href="/fragen/">Fragen</a><a href="/#contact">Kontakt</a></nav></header>
+<script type="application/ld+json">{ld}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Archivo:wght@400;600&display=swap"><link rel="stylesheet" href="/assets/site.css"></head>
+<body><div class="wrap"><header class="site-head"><a class="logo" href="/" aria-label="Dr Carton"><img src="/img/logo.svg" alt="" width="42" height="42"><span>Dr Carton</span></a><nav class="top"><a href="/bestand/">Bestand</a><a href="/fragen/">Fragen</a><a href="/#contact">Kontakt</a></nav></header>
 <main><h1>{esc(h1)}</h1>{body}
-<div class="cta"><a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Per WhatsApp anfragen</a><a class="btn mail" href="mailto:info@drcarton.ch">info@drcarton.ch</a></div></main>
+<div class="cta"><a class="btn btn-wa" href="{wa(msg)}" target="_blank" rel="noopener">Per WhatsApp anfragen</a><a class="btn" href="mailto:info@drcarton.ch">info@drcarton.ch</a></div></main>
 {footer_html()}
 </div></body></html>
 """
@@ -419,16 +417,15 @@ for l in LOTS:
     body = (
         f'<p class="lead">{"Ca. " if l["approx"] else ""}{num(l["qty"])} neue Kartons{" pro Palette" if l["pallets_available"] else ""} im Mass {l["size"]}{", doppelwellig" if l["double"] else ""}, Standort {esc(l["where"])}. '
         f'Preis: <strong>{chf(l["per"])} pro Stück</strong> exkl. MwSt., {chf0(l["total"])} {"pro Palette" if l["pallets_available"] else "für den ganzen Posten"}.</p>'
-        f'<figure class="lotfig"><img class="lotimg" src="{l["img"]}" alt="{esc(l["alt"])}" width="{l["w"]}" height="{l["h"]}">{WM_SVG}</figure>'
-        f'<div class="cta"><a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Diesen Posten anfragen</a></div>'
-        f'<h2>Daten zum Posten</h2><div class="tablewrap"><table class="facts"><tbody>'
+        f'<div class="lot-top"><figure class="lotfig"><img class="lotimg" src="{l["img"]}" alt="{esc(l["alt"])}" width="{l["w"]}" height="{l["h"]}">{WM_SVG}</figure>'
+        f'<div><div class="cta"><a class="btn btn-wa" href="{wa(msg)}" target="_blank" rel="noopener">Diesen Posten anfragen</a></div><div class="tablewrap"><table class="facts"><tbody>'
         f'<tr><td>Mass (L × B × H)</td><td>{l["size"]}</td></tr><tr><td>Volumen</td><td>ca. {l["vol"]:.1f} Liter</td></tr>'
         f'<tr><td>Menge</td><td>{"ca. " if l["approx"] else ""}{num(l["qty"])} Stück' + (f" auf {l['pallets']} Paletten" if l["pallets"] else "") + l["pp_de"] + '</td></tr>'
         f'<tr><td>Zustand</td><td>neu (Restposten / Überproduktion)</td></tr><tr><td>Wellpappe</td><td>{"Doppelwelle" if l["double"] else "auf Anfrage"}</td></tr>'
         f'<tr><td>Standort</td><td>{esc(l["where"])}</td></tr><tr><td>Preis pro Stück</td><td>{chf(l["per"])} exkl. MwSt.</td></tr>'
         f'<tr><td>Preis Posten</td><td>{chf0(l["total"])} exkl. MwSt.</td></tr>{ref_row}'
         f'<tr><td>Lieferzeit</td><td>5–10 Werktage, ganze Schweiz</td></tr>'
-        f'<tr><td>Lieferkosten</td><td>nach PLZ, Paletten und Hebebühne, vor der Bestellung bestätigt</td></tr></tbody></table></div>'
+        f'<tr><td>Lieferkosten</td><td>nach PLZ, Paletten und Hebebühne, vor der Bestellung bestätigt</td></tr></tbody></table></div></div></div>'
         f'<h2>So bestellen Sie</h2><p>Schicken Sie uns Liefer-PLZ und gewünschte Menge per WhatsApp oder E-Mail. Wir bestätigen Verfügbarkeit und Gesamtpreis inklusive Lieferung; geliefert wird direkt vom Inhaber zu Ihnen, ohne Zwischenlager.</p>'
         + faq_html(faq)
         + '<h2>Weitere Posten</h2><div class="grid">'
@@ -553,7 +550,7 @@ pages["bestand/index.html"] = page(
 
 # ---------- guides ----------
 def article(path, title, desc, h1, lead, sections, faq):
-    body = f'<p class="lead">{lead}</p>' + "".join(f"<h2>{esc(h)}</h2>{c}" for h, c in sections) + faq_html(faq)
+    body = f'<p class="lead">{lead}</p>' + "".join(f"<h2>{esc(h)}</h2>{c if c.startswith('<') else f'<p>{c}</p>'}" for h, c in sections) + faq_html(faq)
     pub = ARTICLE_PUBLISHED.get(path, TODAY)
     pages[path.strip("/") + "/index.html"] = page(
         path,
@@ -839,7 +836,10 @@ for rel, (apx, wc) in LANDING_TABLES.items():
     assert n_rep == 1, f"Missing stock table tbody in {rel}"
     open(lp, "w", encoding="utf-8").write(new_ls)
 
-# ---------- footer lot links on every page ----------
+# ---------- footer lot links and stylesheet version on every page ----------
+import hashlib  # noqa: E402
+
+CSS_V = hashlib.md5(read("assets/site.css").encode()).hexdigest()[:8]
 # Every page carries the proper .site-footer (logo, columns, WhatsApp/mail buttons).
 # Only the lot column between the footer-lots markers is refreshed from LOTS here,
 # so localized homepages and hand-written landing pages keep their footer as-is.
@@ -847,7 +847,7 @@ for dirpath, _, files in os.walk(ROOT):
     if "/." in dirpath or "/_" in dirpath:
         continue
     for f in files:
-        if f != "index.html":
+        if f not in ("index.html", "404.html"):
             continue
         p = os.path.join(dirpath, f)
         s = open(p, encoding="utf-8").read()
@@ -859,7 +859,8 @@ for dirpath, _, files in os.walk(ROOT):
             f"<!--footer-lots-->{lots}<!--/footer-lots-->",
             s, count=1, flags=re.S,
         )
-        if n_rep and s2 != s:
+        s2 = re.sub(r'/assets/site\.css(\?v=\w+)?"', f'/assets/site.css?v={CSS_V}"', s2)
+        if s2 != s:
             open(p, "w", encoding="utf-8").write(s2)
 
 # ---------- sitemap with hreflang + image extensions ----------
