@@ -3,26 +3,36 @@
   "path": "/rm/",
   "inLanguage": "rm-CH",
   "talk": {
-    "alt": "Dr Pera, ina paira verda en mantè da medi cun stetoscop, mussa il polisch ensi or d'in cartun",
     "example": "Exempel d'in discurs cun Dr Carton",
     "talks": [
       [
         "< [pallets]",
-        "< Nus avain 10 palettas da memia.",
-        "> Grazia per la fotografia. Jau tschertg in cumprader.",
-        "> Chattà: ina butia online en Vossa vischinanza."
+        "< Quels èn en noss pass. Po insatgi duvrar els?",
+        "> Segir. Tge mesira, quants, ed èn els gia sin palettas?",
+        "< 400 × 300 × 300 mm, radund 800, sin palettas.",
+        "> Jau porsch els oz a mia rait e s'annunzia.",
+        "- Tschintg dis pli tard",
+        "> Ina firma prenda tut ils 800. Cura pudain nus prender els?"
       ],
       [
-        "< Nus duvrain cartuns, {dims}.",
-        "> [lot]",
-        "> {qty} a {place}, novs, CHF {per} il toc.",
-        "< Perfetg, nus prendain quels."
+        "< Sin noss cartuns è il logo d'in client. Uschia na dastgan els betg circular.",
+        "> Quai capita savens. Jau porsch els mo a firmas che dovran els en lur magazin. U nus dumandain Voss client.",
+        "< Mo per diever intern, per plaschair.",
+        "> Bun, quai stat en l'annunzia. Voss num na numn jau betg."
       ],
       [
-        "< Nossa mesira n'è betg sin la website.",
-        "> Nagin problem. Tge mesira, quants?",
-        "< 300 × 200 × 150 mm, 1000 tocs",
-        "> Jau tschertg e turn cun in'offerta."
+        "< Avais Vus 500 cartuns, 600 × 400 × 400 mm?",
+        "> Actualmain betg. Jau dumond en mia rait e s'annunzia.",
+        "- Trais dis pli tard",
+        "> Chattà: 540 tocs a Turitg, duvrads ina giada. Jau trametta la foto ed il pretsch cun furniziun.",
+        "< Vus avais gist salvà ina da nossas empustaziuns."
+      ],
+      [
+        "> Nus vegnin damaun per els. La damaun u il suentermezdi?",
+        "< La damaun, suenter las 9. Ma nus n'avain nagin elevatur.",
+        "> Nagin problem, il camiun ha ina plattafurma idraulica. El vegn tranter las 9 e las 11.",
+        "- Il di suenter",
+        "> Prendids e furnids al cumprader. Grazia a Vus!"
       ]
     ]
   },

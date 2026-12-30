@@ -105,28 +105,25 @@ def cart_html(lang, intro, subject, wa, mail):
 
 
 def talk_html(lots, t):
-    """Hero: conversations in speech bubbles above Dr Carton. "< " = the company, "> " = Dr Carton, [lot] and [pallets] = photos of real lots."""
-    c, r = t["talk"], lots[0]
-    facts = {"dims": " × ".join(str(x) for x in r["dims"]).replace(" ", "\u00a0") + "\u00a0mm", "qty": qty_text(r, t["card"]),
-             "place": short_place(r), "per": f"{r['per']:.2f}"}
-    photos = {"[lot]": r["img"], "[pallets]": next((x for x in lots if x.get("pallets_available")), r)["img"]}
+    """Hero: conversations in speech bubbles. "< " = the company, "> " = Dr Carton, "- " = time passed, [pallets] = photo of a real lot."""
+    c = t["talk"]
+    pallets = next((x for x in lots if x.get("pallets_available")), lots[0])["img"]
 
     def msg(line):
         who, text = line.split(" ", 1)
-        m = {"i": photos[text]} if text in photos else {"t": text.format(**facts)}
-        return dict(m, me=1) if who == "<" else m
+        m = {"i": pallets} if text == "[pallets]" else {"t": text}
+        return dict(m, **{"<": {"me": 1}, ">": {}, "-": {"when": 1}}[who])
 
     talks = [[msg(line) for line in talk] for talk in c["talks"]]
     first = "".join(
-        f'<p class="msg{" me" if m.get("me") else ""}{" pic" if "i" in m else ""}">'
+        f'<p class="{"when" if m.get("when") else "msg"}{" me" if m.get("me") else ""}{" pic" if "i" in m else ""}">'
         + (f'<img src="{m["i"]}" alt="" width="320" height="240">' if "i" in m else _txt(m["t"])) + "</p>"
         for m in talks[0])
     label = c["example"] + ": " + " ".join(m["t"] for m in talks[0] if "t" in m)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     v = hashlib.md5(open(os.path.join(root, "assets", "talk.js"), "rb").read()).hexdigest()[:8]
-    return (f'<div class="talk"><div class="talk-log" id="talk" role="img" aria-label="{_esc(label)}" '
+    return (f'<div class="talk" id="talk" role="img" aria-label="{_esc(label)}" '
             f'data-talks="{_esc(json.dumps(talks, ensure_ascii=False, separators=(",", ":")))}">{first}</div>'
-            f'<img class="talk-pera" id="img-hero" fetchpriority="high" src="/img/pera.webp" alt="{_esc(c["alt"])}" width="552" height="600"></div>'
             f'<script src="/assets/talk.js?v={v}" defer></script>')
 
 

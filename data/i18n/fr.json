@@ -3,26 +3,36 @@
   "path": "/fr/",
   "inLanguage": "fr-CH",
   "talk": {
-    "alt": "Dr Pera, une poire verte en blouse de médecin avec un stéthoscope, lève le pouce depuis un carton",
     "example": "Exemple de conversation avec Dr Carton",
     "talks": [
       [
         "< [pallets]",
-        "< Nous avons 10 palettes en trop.",
-        "> Merci pour la photo. Je cherche un acheteur.",
-        "> Trouvé : une boutique en ligne près de chez vous."
+        "< Ils nous encombrent. Quelqu'un pourrait s'en servir ?",
+        "> Sûrement. Quel format, combien, et sont-ils déjà sur palettes ?",
+        "< 400 × 300 × 300 mm, environ 800, sur palettes.",
+        "> Je les propose aujourd'hui à mon réseau et je vous tiens au courant.",
+        "- Cinq jours plus tard",
+        "> Une entreprise prend les 800. Quand pouvons-nous les chercher ?"
       ],
       [
-        "< Il nous faut des cartons, {dims}.",
-        "> [lot]",
-        "> {qty} à {place}, neufs, CHF {per} pièce.",
-        "< Parfait, nous les prenons."
+        "< Nos cartons portent le logo d'un client. Ils ne peuvent pas circuler comme ça.",
+        "> Cela arrive souvent. Je les propose seulement à des entreprises qui les utilisent dans leur entrepôt. Ou nous demandons à votre client.",
+        "< Usage interne uniquement, s'il vous plaît.",
+        "> Bien, ce sera écrit dans l'annonce. Je ne cite pas votre nom."
       ],
       [
-        "< Notre format n'est pas sur le site.",
-        "> Pas de problème. Quel format, combien ?",
-        "< 300 × 200 × 150 mm, 1000 pièces",
-        "> Je cherche et je reviens avec une offre."
+        "< Avez-vous 500 cartons, 600 × 400 × 400 mm ?",
+        "> Pas en ce moment. Je demande à mon réseau et je vous préviens.",
+        "- Trois jours plus tard",
+        "> Trouvé : 540 pièces à Zurich, utilisées une fois. Je vous envoie la photo et le prix avec livraison.",
+        "< Vous venez de sauver une de nos commandes."
+      ],
+      [
+        "> L'enlèvement est demain. Plutôt le matin ou l'après-midi ?",
+        "< Le matin, après 9 h. Mais nous n'avons pas de chariot élévateur.",
+        "> Pas de problème, le camion a un hayon. Il passe entre 9 h et 11 h.",
+        "- Le lendemain",
+        "> Enlevé et livré à l'acheteur. Merci à vous !"
       ]
     ]
   },

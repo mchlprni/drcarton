@@ -92,16 +92,15 @@ a{color:inherit;text-underline-offset:4px}
 @media (max-width:1023px){.hero{gap:var(--s32)}.medals{margin-top:-72px}.medal{width:33%;max-width:112px}.medal strong{width:72%;font:800 14px/16px var(--head)}}
 @media (max-width:719px){.hero{grid-template-columns:minmax(0,1fr);gap:var(--s24);padding:var(--s16) 0 var(--s32)}.hero-img>img{aspect-ratio:4/3;object-fit:cover;object-position:center bottom}}
 
-/* Hero of the homepages: headline, drawn arrow, conversations above Dr Carton, medals */
-.hero-talk{grid-template-rows:1fr auto auto auto 1fr;gap:0 var(--s48);padding-top:var(--s16)}
+/* Hero of the homepages: headline, drawn arrow, conversations that write themselves */
+.hero-talk{grid-template-rows:1fr auto auto 1fr;gap:0 var(--s48)}
 .hero-text{grid-row:2}
-.hint{grid-row:3;display:flex;align-items:center;justify-content:flex-end;gap:var(--s12);margin-top:var(--s24);font-weight:600}
+.hint{grid-row:3;display:flex;align-items:center;justify-content:flex-end;gap:var(--s12);margin-top:var(--s32);font-weight:600}
 .hint svg{flex:none;width:120px;height:56px;transform:scaleY(-1);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.hero-talk .medals{grid-row:4;justify-content:flex-start;margin:var(--s8) 0 0}
-.talk{grid-area:1/2/6/3;display:grid;justify-items:center}
-.talk-log{display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s8);width:100%;height:352px;padding:0 var(--s8) var(--s4);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 var(--s16));mask-image:linear-gradient(transparent,#000 var(--s16))}
-.talk-pera{width:auto;height:264px;margin-top:var(--s8)}
-.msg{position:relative;flex:none;align-self:flex-start;max-width:84%;padding:var(--s8) var(--s16);border-radius:var(--r16);background:var(--panel);font:var(--body);text-wrap:wrap}
+.talk{grid-area:1/2/5/3;display:flex;flex-direction:column;gap:var(--s8);height:480px;padding:0 var(--s8) var(--s4);overflow:hidden}
+.talk.full{-webkit-mask-image:linear-gradient(transparent,#000 var(--s48));mask-image:linear-gradient(transparent,#000 var(--s48))}
+.when{flex:none;padding:var(--s4) 0;color:var(--muted);font:var(--small);text-align:center}
+.msg{position:relative;flex:none;align-self:flex-start;max-width:84%;padding:var(--s8) var(--s16);border-radius:var(--r16);background:var(--panel);font:var(--body);text-wrap:pretty}
 .msg.me{align-self:flex-end;background:var(--cta);color:var(--on-cta)}
 .msg:not(.pic)::after{content:"";position:absolute;left:-6px;bottom:0;width:20px;height:16px;background:inherit;clip-path:path("M6 0H14V12C12 14 8 16 0 16C5 13 6 8 6 0Z")}
 .msg.me:not(.pic)::after{left:auto;right:-6px;transform:scaleX(-1)}
@@ -113,8 +112,18 @@ a{color:inherit;text-underline-offset:4px}
 .typing i:nth-child(2){animation-delay:.15s}
 .typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
-@media (min-width:1024px){.talk-log{height:384px}.msg{font:var(--lead)}}
-@media (max-width:719px){.hero-talk{grid-template-rows:none}.hero-talk .ctas .btn{padding:var(--s8)}#cta-need svg{display:none}.hero-talk :is(.hero-text,.hint,.talk,.medals){grid-area:auto}.hint{justify-content:center;margin-top:var(--s16)}.hint svg{width:72px;height:56px;transform:rotate(56deg)}.talk-log{height:296px}.msg.pic img{width:120px;height:90px}.talk-pera{height:216px}.hero-talk .medals{justify-content:center;margin-top:-48px}}
+@media (min-width:1024px){.talk .msg{font:var(--lead)}}
+@media (max-width:719px){.hero-talk{grid-template-rows:none}.hero-talk .ctas .btn{padding:var(--s8)}#cta-need svg{display:none}.hero-talk :is(.hero-text,.hint,.talk){grid-area:auto}.hint{justify-content:center;margin-top:var(--s16)}.hint svg{width:72px;height:56px;transform:rotate(56deg)}.talk{height:376px}.msg.pic img{width:144px;height:108px}}
+@media (prefers-reduced-motion:reduce){.talk{height:auto}}
+
+/* Why Dr Carton: his picture with the three medals, one reason for each */
+.why{display:grid;grid-template-columns:5fr 7fr;gap:var(--s48);align-items:center}
+.why h2{margin-bottom:var(--s16)}
+.why-list{margin:0;padding:0;list-style:none;font:var(--lead);text-wrap:pretty}
+.why-list li{padding:var(--s16) 0}
+.why-list li+li{border-top:1px solid var(--line)}
+@media (max-width:1023px){.why{gap:var(--s32)}}
+@media (max-width:719px){.why{grid-template-columns:minmax(0,1fr);gap:var(--s24)}}
 
 /* Sections */
 .block{padding:var(--section) 0}

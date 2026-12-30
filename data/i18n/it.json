@@ -3,26 +3,36 @@
   "path": "/it/",
   "inLanguage": "it-CH",
   "talk": {
-    "alt": "Dr Pera, una pera verde con camice da medico e stetoscopio, alza il pollice da dentro uno scatolone",
     "example": "Esempio di conversazione con Dr Carton",
     "talks": [
       [
         "< [pallets]",
-        "< Abbiamo 10 pallet in eccesso.",
-        "> Grazie per la foto. Cerco un compratore.",
-        "> Trovato: un negozio online vicino a voi."
+        "< Ci occupano spazio. Possono servire a qualcuno?",
+        "> Di sicuro. Che misura, quanti sono, e sono già su pallet?",
+        "< 400 × 300 × 300 mm, circa 800, su pallet.",
+        "> Li propongo oggi stesso alla mia rete e vi avviso.",
+        "- Cinque giorni dopo",
+        "> Un'azienda li prende tutti e 800. Quando possiamo ritirarli?"
       ],
       [
-        "< Ci servono cartoni, {dims}.",
-        "> [lot]",
-        "> {qty} a {place}, nuovi, CHF {per} al pezzo.",
-        "< Perfetto, li prendiamo."
+        "< I nostri cartoni hanno il logo di un cliente. Non possono girare così.",
+        "> Capita spesso. Li propongo solo ad aziende che li usano in magazzino. Oppure chiediamo al vostro cliente.",
+        "< Solo uso interno, grazie.",
+        "> Va bene, lo scrivo nell'annuncio. Il vostro nome non lo faccio."
       ],
       [
-        "< La nostra misura non è sul sito.",
-        "> Nessun problema. Che misura, quanti?",
-        "< 300 × 200 × 150 mm, 1000 pezzi",
-        "> Cerco e torno con un'offerta."
+        "< Avete 500 cartoni, 600 × 400 × 400 mm?",
+        "> Al momento no. Chiedo alla mia rete e vi avviso.",
+        "- Tre giorni dopo",
+        "> Trovati: 540 pezzi a Zurigo, usati una volta. Vi mando subito foto e prezzo con consegna.",
+        "< Ci avete appena salvato un ordine."
+      ],
+      [
+        "> Il ritiro è domani. Meglio mattina o pomeriggio?",
+        "< Mattina, dopo le 9. Però non abbiamo il muletto.",
+        "> Nessun problema, il camion ha la sponda idraulica. Arriva tra le 9 e le 11.",
+        "- Il giorno dopo",
+        "> Ritirati e consegnati al compratore. Grazie a voi!"
       ]
     ]
   },

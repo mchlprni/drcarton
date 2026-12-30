@@ -3,26 +3,36 @@
   "path": "/",
   "inLanguage": "de-CH",
   "talk": {
-    "alt": "Dr. Pera, eine grüne Birne im Arztkittel mit Stethoskop, zeigt aus einer Kartonschachtel den Daumen hoch",
     "example": "Beispiel eines Gesprächs mit Dr Carton",
     "talks": [
       [
         "< [pallets]",
-        "< Wir haben 10 Paletten übrig.",
-        "> Danke für das Foto. Ich suche einen Käufer.",
-        "> Gefunden: ein Versandhändler in Ihrer Nähe."
+        "< Die stehen bei uns im Weg. Kann die jemand brauchen?",
+        "> Bestimmt. Welches Mass, wie viele, und sind sie schon auf Paletten?",
+        "< 400 × 300 × 300 mm, etwa 800, auf Paletten.",
+        "> Ich biete sie heute in meinem Netzwerk an und melde mich.",
+        "- Fünf Tage später",
+        "> Eine Firma nimmt alle 800. Wann können wir sie abholen?"
       ],
       [
-        "< Wir brauchen Kartons, {dims}.",
-        "> [lot]",
-        "> {qty} in {place}, neu, CHF {per} pro Stück.",
-        "< Perfekt, die nehmen wir."
+        "< Auf unseren Kartons ist das Logo eines Kunden. So dürfen sie nicht in Umlauf.",
+        "> Das kommt oft vor. Ich biete sie nur Firmen an, die sie intern im Lager brauchen. Oder wir fragen Ihren Kunden.",
+        "< Nur intern, bitte.",
+        "> Gut, das steht so in der Anzeige. Ihren Namen nenne ich nicht."
       ],
       [
-        "< Unser Mass steht nicht auf der Website.",
-        "> Kein Problem. Welches Mass, wie viele?",
-        "< 300 × 200 × 150 mm, 1000 Stück",
-        "> Ich suche und melde mich mit einem Angebot."
+        "< Haben Sie 500 Kartons, 600 × 400 × 400 mm?",
+        "> Im Moment nicht. Ich frage in meinem Netzwerk und gebe Ihnen Bescheid.",
+        "- Drei Tage später",
+        "> Gefunden: 540 Stück in Zürich, einmal benutzt. Foto und Preis mit Lieferung schicke ich gleich.",
+        "< Sie haben uns gerade eine Bestellung gerettet."
+      ],
+      [
+        "> Die Abholung ist morgen. Passt es Ihnen am Morgen oder am Nachmittag?",
+        "< Am Morgen, nach 9. Aber wir haben keinen Stapler.",
+        "> Kein Problem, der Lastwagen hat eine Hebebühne. Er kommt zwischen 9 und 11 Uhr.",
+        "- Am nächsten Tag",
+        "> Abgeholt und beim Käufer angekommen. Danke Ihnen!"
       ]
     ]
   },
