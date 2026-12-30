@@ -23,7 +23,7 @@
   "whys": ["Bis zu 50% günstiger als neu ({goods}), bei sehr ähnlicher Qualität.", "Wiederverwendung vor Recycling: Ware bleibt im Kreislauf statt entsorgt zu werden.", "Produkte sind geprüft und sortiert. Wir prüfen jedes Lot, damit nur das Beste bei Ihnen ankommt."],
   "types": "Arten, die wir vermitteln",
   "typess": ["Wiederverwendet, einmal oder nie benutzt: {goods}.", "Neuer Überschuss aus Überproduktion oder Restposten.", "Gleiche Masse und Modelle im Lot, die wir bei Bedarf einfügen."],
-  "contact": "Kontakt", "reply": "Wir antworten in der Regel innert fünf Minuten.", "call": "Rufen Sie uns an", "email": "E-Mail",
+  "contact": "Kontakt", "reply": "Wir antworten möglichst rasch.", "call": "Rufen Sie uns an", "email": "E-Mail",
   "faq": "Häufige Fragen",
   "faqs": [
    ["Wie viel kostet {goods} gebraucht?", "Bis zu 50% günstiger als neu, bei ähnlicher Qualität. Der genaue Preis hängt von Masse, Menge und Ort ab — senden Sie uns die Details, wir machen ein Angebot."],
@@ -59,7 +59,7 @@
   "whys": ["Up to 50% cheaper than new ({goods}), at very similar quality.", "Reuse before recycling: goods stay in use instead of being disposed of.", "Products are checked and sorted. We check every lot so only the best reaches you."],
   "types": "Types we broker",
   "typess": ["Reused, used once or never: {goods}.", "New surplus from overproduction or leftover stock.", "Same sizes and models by the lot, added to your order as needed."],
-  "contact": "Contact", "reply": "We usually reply within five minutes.", "call": "Call us", "email": "Email",
+  "contact": "Contact", "reply": "We aim to reply quickly.", "call": "Call us", "email": "Email",
   "faq": "Frequently asked questions",
   "faqs": [
    ["How much does used {goods} cost?", "Up to 50% cheaper than new, at similar quality. Exact price depends on size, quantity and place — send us the details and we will quote."],
