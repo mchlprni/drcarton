@@ -113,7 +113,7 @@ a{color:inherit;text-underline-offset:4px}
 .typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
 @media (min-width:1024px){.talk .msg{font:var(--lead)}}
-@media (max-width:719px){.hero-talk{grid-template-rows:none}.hero-talk .ctas .btn{padding:var(--s8)}#cta-need svg{display:none}.hero-talk :is(.hero-text,.hint,.talk){grid-area:auto}.hint{justify-content:center;margin-top:var(--s16)}.hint svg{width:72px;height:56px;transform:rotate(56deg)}.talk{height:376px}.msg.pic img{width:144px;height:108px}}
+@media (max-width:719px){.hero-talk{grid-template-rows:none}.hero-talk .ctas .btn{padding:var(--s8)}#cta-need svg{display:none}.hero-talk :is(.hero-text,.hint,.talk){grid-area:auto}.hint{justify-content:center;margin:var(--s16) 0 var(--s8)}.hint svg{width:72px;height:56px;transform:rotate(56deg)}.talk{height:376px}.msg.pic img{width:144px;height:108px}}
 @media (prefers-reduced-motion:reduce){.talk{height:auto}}
 
 /* Why Dr Carton: his picture with the three medals, one reason for each */
