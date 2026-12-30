@@ -20,8 +20,6 @@
     },
     "other_size": "Anderes Mass gesucht?",
     "need": "Ich brauche Kartons",
-    "inquire": "Per WhatsApp anfragen",
-    "add": "+ Zur Anfrage hinzufügen",
     "condition_new": "Neu",
     "wall_double": "2-wellig",
     "wall_unknown": "auf Anfrage",
@@ -36,6 +34,8 @@
       "H"
     ],
     "wa_intro": "Guten Tag Dr Carton, ich interessiere mich für diese Partie aus Ihrem aktuellen Bestand:",
+    "wa_intro_many": "Guten Tag Dr Carton, ich interessiere mich für diese Partien aus Ihrem aktuellen Bestand:",
+    "mail_subject": "Dr Carton — Anfrage zum aktuellen Bestand",
     "wa_ask": "Ist sie noch verfügbar? Was würde die Lieferung kosten?",
     "wa_unit": "Stück (exkl. MwSt.)"
   },

@@ -20,8 +20,6 @@
     },
     "other_size": "Need another size?",
     "need": "I need cartons",
-    "inquire": "Inquire on WhatsApp",
-    "add": "+ Add to inquiry",
     "condition_new": "New",
     "wall_double": "Double-wall",
     "wall_unknown": "On request",
@@ -36,6 +34,8 @@
       "H"
     ],
     "wa_intro": "Hello Dr Carton, I'm interested in this lot from your current stock:",
+    "wa_intro_many": "Hello Dr Carton, I'm interested in these lots from your current stock:",
+    "mail_subject": "Dr Carton — inquiry about current stock",
     "wa_ask": "Is it still available? What would delivery cost?",
     "wa_unit": "pcs (excl. VAT)"
   },

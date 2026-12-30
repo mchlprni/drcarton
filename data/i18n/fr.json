@@ -20,8 +20,6 @@
     },
     "other_size": "Vous cherchez un autre format ?",
     "need": "J'ai besoin de cartons",
-    "inquire": "Demander sur WhatsApp",
-    "add": "+ Ajouter à la demande",
     "condition_new": "Neuf",
     "wall_double": "Double cannelure",
     "wall_unknown": "sur demande",
@@ -36,6 +34,8 @@
       "H"
     ],
     "wa_intro": "Bonjour Dr Carton, je suis intéressé par ce lot de votre stock actuel :",
+    "wa_intro_many": "Bonjour Dr Carton, je suis intéressé par ces lots de votre stock actuel :",
+    "mail_subject": "Dr Carton — demande sur le stock actuel",
     "wa_ask": "Est-il encore disponible ? Combien coûterait la livraison ?",
     "wa_unit": "pièce (hors TVA)"
   },

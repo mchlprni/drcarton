@@ -22,6 +22,8 @@ import os
 import re
 from urllib.parse import quote
 
+from home import add_button, cart_html
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "surplus-20")
 SITE, BASE = "https://drcarton.ch", "/surplus-20/"
@@ -32,7 +34,7 @@ DEFAULT_ILLUSTRATIONS = [f"/img/{n}{i}.webp" for n in ("step", "adv", "type") fo
 HUB_BRANDS = ["drkiste", "drfolie", "drgn", "drgeruest", "drglas", "drpalette"]  # shown as lots and cards
 PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
 
-SITE_JS = """(function(){var d=document,B=d.body.dataset,el=function(i){return d.getElementById(i)};
+SITE_JS = """(function(){var d=document,el=function(i){return d.getElementById(i)};
 /* language switcher: same behaviour as the Dr Carton homepage */
 var bn=el("lang-btn"),mn=el("lang-menu"),it=[].slice.call(mn.querySelectorAll("a"));
 function open(o){mn.hidden=!o;bn.setAttribute("aria-expanded",String(o))}
@@ -44,16 +46,6 @@ mn.addEventListener("keydown",function(e){var i=it.indexOf(d.activeElement),n=it
 if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();it[(i+(e.key==="ArrowDown"?1:-1)+n)%n].focus()}
 else if(e.key==="Home"){e.preventDefault();it[0].focus()}else if(e.key==="End"){e.preventDefault();it[n-1].focus()}
 else if(e.key==="Tab")open(false)});
-/* inquiry cart */
-var btns=[].slice.call(d.querySelectorAll(".btn-add")),bar=el("inquiry-bar");
-function upd(){var on=btns.filter(function(b){return b.getAttribute("aria-pressed")==="true"});
-bar.hidden=!on.length;d.body.classList.toggle("has-inquiry",!!on.length);
-el("inquiry-count").textContent=B.selected.replace("{n}",on.length);
-var t=B.intro+"\\n"+on.map(function(b){return"\\u2022 "+b.dataset.lot}).join("\\n");
-el("inquire-together").href="https://wa.me/"+B.wa+"?text="+encodeURIComponent(t);
-el("inquire-together-email").href="mailto:"+B.mail+"?subject="+encodeURIComponent(B.subject)+"&body="+encodeURIComponent(t)}
-btns.forEach(function(b){b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";
-b.setAttribute("aria-pressed",String(on));b.firstElementChild.textContent=on?B.added:B.add;upd()})});
 })();
 """
 
@@ -135,12 +127,11 @@ def lot_card(n, brand, lot, t, lang):
     ask = t["wa_example" if example else "wa_lot"].format(name=brand["name"], lot=line)
     return f"""<article class="lot" id="lot-{n}">
 <figure class="lot-img">{badge}<img class="lot-photo" src="{esc(photo_url(lot['photo']))}" alt="{esc(alt)}" width="640" height="480" loading="lazy">{mark}</figure>
-<div class="lot-body"><div><h3 class="lot-size">{esc(size)}</h3>
+<div class="lot-body"><div><h3 class="lot-size" id="lot-{n}-size">{esc(size)}</h3>
 {price}<p class="lot-total">{total_html}</p></div>
 <div class="lot-rows">
 {rows}</div>
-<div class="lot-actions"><a class="btn btn-wa" href="{wa(ask)}" target="_blank" rel="noopener">{use("s10", "wa-icon")}<span>{t["ask_wa"]}</span></a>
-<button type="button" class="btn btn-add" data-lot="{esc(brand['name'] + ': ' + line)}" aria-pressed="false"><span>{t["add"]}</span></button></div>
+<div class="lot-actions">{add_button(lang, f"lot-{n}-size", ask, lot=brand["name"] + ": " + line)}</div>
 </div></article>
 """
 
@@ -177,8 +168,11 @@ def theme_css(th):
     if not th:
         return ""
     # a brand changes colours only: every other token is the same on all sites
-    return (f"<style>:root{{--bg:{th['bg']};--ink:{th['ink']};--muted:{th['muted']};--cta:{th['cta']};"
-            f"--cta-hover:{th['cta_hover']};--line:{th['line']};--panel:{th['glow']}}}</style>\n")
+    # and only in light mode, where dark mode keeps the brand's own green or blue, lightened to stay readable
+    dark = "".join(f"--{k}:color-mix(in srgb,{th[v]} {p}%,#fff);" for k, v, p in (("cta", "cta", 55), ("cta-hover", "cta", 40)))
+    return (f"<style>@media not (prefers-color-scheme:dark){{:root{{--bg:{th['bg']};--ink:{th['ink']};--muted:{th['muted']};--cta:{th['cta']};"
+            f"--cta-hover:{th['cta_hover']};--line:{th['line']};--panel:{th['glow']}}}}}"
+            f"@media (prefers-color-scheme:dark){{:root{{{dark}}}}}</style>\n")
 
 
 def page(site, lang, text, sprite, version):
@@ -235,9 +229,6 @@ def page(site, lang, text, sprite, version):
     subject = t["mail_subject"].format(name=name)
     alternates = "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}{path}{sub}">' for k, (_, _, sub) in LANGS.items())
     have, need = (wa(t[k].format(name=name, goods=goods)) for k in ("wa_have", "wa_need"))
-    data = {"add": t["add"], "added": t["added"], "selected": t["selected"], "intro": t["wa_many"].format(name=name),
-            "subject": subject, "wa": WA, "mail": MAIL}
-    body_data = " ".join(f'data-{k}="{esc(v)}"' for k, v in data.items())
     return f"""<!doctype html>
 <!-- generated by _tools/build-surplus.py from data/surplus.json: do not edit by hand -->
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -248,7 +239,7 @@ def page(site, lang, text, sprite, version):
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Archivo:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={version["css"]}">
 {theme_css(site.get("theme"))}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head><body class="surplus" {body_data}>
+</head><body class="surplus">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>{patterns}</defs>{sprite}</svg>
 <div class="wrap">
 <nav class="site-head"><a class="logo" id="brand" href="{path}{LANGS[lang][2]}" aria-label="{name} {t['home_label']}"><img src="{logo}" alt="" width="40" height="40"><span>{name}</span></a>
@@ -274,10 +265,7 @@ def page(site, lang, text, sprite, version):
 {faqs}</section>
 {footer(site, t, lang, logo, lots_col)}
 </div>
-<div class="inquiry-bar" id="inquiry-bar" hidden><div class="inquiry-bar-inner"><span class="count" id="inquiry-count"></span><div class="inquiry-actions">
-<a class="btn btn-wa" id="inquire-together" href="#" target="_blank" rel="noopener">{use("s10", "wa-icon")}<span>{t["ask_wa"]}</span></a>
-<a class="btn" id="inquire-together-email" href="#">{use("s16")}<span>{t["ask_mail"]}</span></a>
-</div></div></div>
+{cart_html(lang, t["wa_many"].format(name=name), subject, WA, MAIL)}
 <script src="{BASE}assets/site.js?v={version["js"]}"></script>
 </body></html>
 """

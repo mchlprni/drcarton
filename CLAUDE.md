@@ -33,8 +33,10 @@ Use the tokens in `:root`; never type a raw spacing, font size, radius or colour
 - **Spacing** 4 8 12 16 24 32 48. **Radius** 8 buttons and controls, 12 pictures and cards, 16 the contact panel.
 - **Type** display 64/48/40 (computer/tablet/phone), title 40/32, heading 24, lead 20/16, body 16, small 14. Bricolage Grotesque 800 for headings and prices, Archivo 400 text and 600 labels and buttons.
 - **Buttons** `.btn` outline, `.btn-solid` ink (have/need), `.btn-wa` green, only for WhatsApp; 44px high. **Icons** 24 grid, 20px, 1.75 stroke.
-- **Decoration** the yellow marker in the hero headline is the only one. No tilts, dot patterns, underlined headings, hover lifts or shadows (only the language menu floats).
+- **Decoration** the yellow marker in the hero headline is the only one. No tilts, dot patterns, underlined headings, hover lifts or shadows (only the language menu and the cart float).
 - **No borders around lots** (Michele, 19 and 30 Dec), on lot cards or picture grids like "Weitere Posten".
+- **Cart (Michele, 30 Dec)** a lot card has one button, "Hinzufügen" / "✓ Hinzugefügt", never WhatsApp. Chosen lots go into the floating cart (max 480px wide, centred, 16px from the edges on phones); only there people pick WhatsApp or e-mail. One-line button texts. Behaviour `assets/cart.js`, words `data/cart.json`, markup `cart_html()`/`add_button()` in `_tools/home.py`, shared with surplus-20.
+- **Dark mode** follows the device, through the tokens only: `--on-cta` is the text on green. Brand themes set their light colours in light mode only.
 - **Lot card** size, price, total, then quantity, condition, place. What is the same for every lot (delivery) is said once, under the heading. Unknown facts are left out.
 - Phones: illustrations sit beside their text; stock tables drop condition and place so prices stay visible.
 
