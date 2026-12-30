@@ -104,6 +104,26 @@ def cart_html(lang, intro, subject, wa, mail):
             f'</div></div></section><script src="/assets/cart.js?v={v}" defer></script>')
 
 
+def chat_html(r, t):
+    """The hero chat: Dr Carton's picture, example conversations and a field that continues on WhatsApp. r = the real lot quoted in the examples."""
+    c = t["chat"]
+    facts = {"dims": " × ".join(str(x) for x in r["dims"]).replace(" ", "\u00a0") + "\u00a0mm", "qty": qty_text(r, t["card"]),
+             "place": short_place(r), "per": f"{r['per']:.2f}"}
+    demo = [[m.format(**facts) for m in talk] for talk in c["demo"]]
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    v = hashlib.md5(open(os.path.join(root, "assets", "chat.js"), "rb").read()).hexdigest()[:8]
+    data = json.dumps({"wa": "41783463637", "greet": c["greet"], "next": c["next"], "demo": demo}, ensure_ascii=False, separators=(",", ":"))
+    first = "".join(f'<p class="msg{" me" if i == 0 else ""}">{_txt(m)}</p>' for i, m in enumerate(demo[0]))
+    return (f'<div class="chat" id="chat" data-chat="{_esc(data)}">'
+            f'<div class="chat-pic"><img id="img-hero" fetchpriority="high" decoding="async" src="/img/hero.webp" alt="{_esc(t["chat"]["alt"])}" width="1000" height="1000"></div>'
+            f'<div class="chat-head"><strong>{_txt(c["who"])}</strong><span>{_txt(c["reply"])}</span></div>'
+            f'<div class="chat-log" role="img" aria-label="{_esc(c["ex"] + ": " + " ".join(demo[0]))}">{first}</div>'
+            f'<form class="chat-form" action="https://wa.me/41783463637" target="_blank"><label class="sr" for="chat-text">{_txt(c["lab"])}</label>'
+            f'<textarea id="chat-text" name="text" rows="2" placeholder="{_esc(c["ph"])}"></textarea>'
+            f'<button type="submit" class="btn btn-wa" aria-label="{_esc(c["send"])}" title="{_esc(c["send"])}"><svg class="wa-icon" aria-hidden="true"><use href="#s10"/></svg></button></form>'
+            f'</div><script src="/assets/chat.js?v={v}" defer></script>')
+
+
 def card_html(r, t):
     c = t["card"]
     n = r["n"]
@@ -262,6 +282,9 @@ def build_homepages(root, raw_lots, slug_urls, site, today, valid_until, shippin
         cart_bar = cart_html(lg, t["card"]["wa_intro_many"], t["card"]["mail_subject"], "41783463637", "info@drcarton.ch")
         s, k = re.subn(r"<!--cart:start-->.*?<!--cart:end-->", lambda m: "<!--cart:start-->" + cart_bar + "<!--cart:end-->", s, count=1, flags=re.S)
         assert k == 1, f"{path}: cart markers not found"
+
+        s, k = re.subn(r"<!--chat:start-->.*?<!--chat:end-->", lambda m: "<!--chat:start-->" + chat_html(raw_lots[0], t) + "<!--chat:end-->", s, count=1, flags=re.S)
+        assert k == 1, f"{path}: chat markers not found"
 
         # 4. lowest price ("ab CHF 0.66") in meta descriptions and WebPage.description
         s = re.sub(r"<meta [^>]*>", lambda m: MIN_PRICE_RE.sub(lambda k: k.group(1) + f"{min_per:.2f}", m.group(0)), s)

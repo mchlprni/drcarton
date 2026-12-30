@@ -2,6 +2,34 @@
   "lang": "rm",
   "path": "/rm/",
   "inLanguage": "rm-CH",
+  "chat": {
+    "alt": "Dr Pera, ina paira verda en mantè da medi cun stetoscop, mussa il polisch ensi or d'in cartun",
+    "who": "Dr Carton sin WhatsApp",
+    "reply": "IA, respunda per ordinari entaifer tschintg minutas",
+    "send": "Vinavant sin WhatsApp",
+    "lab": "Voss messadi a Dr Carton",
+    "ph": "Scrivai a Dr Carton",
+    "ex": "Exempel d'in discurs",
+    "next": "Nus cuntinuain sin WhatsApp. Jau respund a Vus là.",
+    "greet": "Bun di Dr Carton,",
+    "demo": [
+      [
+        "Nus avain 10 palettas cartuns da memia.",
+        "Gugent. Tramettai a mai ina fotografia, las mesiras ed il lieu.",
+        "Jau tschertg in cumprader en Vossa vischinanza."
+      ],
+      [
+        "Nus duvrain cartuns, {dims}.",
+        "Jau hai {qty} a {place}, novs, per CHF {per} il toc.",
+        "Nua duain nus furnir?"
+      ],
+      [
+        "Jau na chat betg mia mesira sin la website.",
+        "Nagin problem, jau tschertg era ordaifer il stock.",
+        "Tge mesira e quants tocs duvrais Vus?"
+      ]
+    ]
+  },
   "card": {
     "from": "davent",
     "unit": "/ toc",

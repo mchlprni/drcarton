@@ -2,6 +2,34 @@
   "lang": "de",
   "path": "/",
   "inLanguage": "de-CH",
+  "chat": {
+    "alt": "Dr. Pera, eine grüne Birne im Arztkittel mit Stethoskop, zeigt aus einer Kartonschachtel den Daumen hoch",
+    "who": "Dr Carton auf WhatsApp",
+    "reply": "KI, antwortet meist innert fünf Minuten",
+    "send": "Weiter auf WhatsApp",
+    "lab": "Ihre Nachricht an Dr Carton",
+    "ph": "Schreiben Sie Dr Carton",
+    "ex": "Beispiel eines Gesprächs",
+    "next": "Weiter geht es auf WhatsApp. Dort antworte ich Ihnen.",
+    "greet": "Guten Tag Dr Carton,",
+    "demo": [
+      [
+        "Wir haben 10 Paletten Kartons übrig.",
+        "Gerne. Schicken Sie mir ein Foto, die Masse und den Ort.",
+        "Ich suche einen Käufer in Ihrer Nähe."
+      ],
+      [
+        "Wir brauchen Kartons, {dims}.",
+        "Ich habe {qty} in {place}, neu, zu CHF {per} pro Stück.",
+        "Wohin sollen wir liefern?"
+      ],
+      [
+        "Ich finde mein Mass nicht auf der Website.",
+        "Kein Problem, ich suche auch ausserhalb des Bestands.",
+        "Welches Mass und wie viele Stück brauchen Sie?"
+      ]
+    ]
+  },
   "card": {
     "from": "ab",
     "unit": "/ Stück",

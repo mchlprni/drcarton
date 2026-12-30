@@ -19,7 +19,7 @@ Static site on GitHub Pages (`CNAME` + `https_enforced: true`). Merging to `main
 ## Homepages (`index.html`, `/en/`, `/fr/`, `/it/`, `/rm/`)
 - Each language URL is pre-rendered static HTML with its own full JSON-LD graph (`Organization`, `WebSite`, `WebPage` with `speakable`, `Service`, `ItemList`/`Product`/`Offer` with `priceValidUntil` + `priceSpecification` + `shippingDetails`, `FAQPage`).
 - Shared `<symbol>` / `<pattern>` SVG sprite (`data/watermark.svg` + repeated icons) uses `width="0" height="0" style="position:absolute;overflow:hidden"` (never `hidden`!) so patterns render reliably across Safari, Chrome, and Firefox.
-- Interactive JS is slimmed to **~4 KB per page** (message box, lots shown on request, keyboard-accessible language switcher). Zero 5-language dictionaries shipped to browsers.
+- Interactive JS is slimmed to **~4 KB per page** (lots shown on request, keyboard-accessible language switcher). Zero 5-language dictionaries shipped to browsers.
 - HTTPS is enforced at the GitHub Pages edge (`https_enforced: true`) — no inline HTTP→HTTPS `<script>` redirects needed.
 
 ## CI & IndexNow
@@ -33,9 +33,9 @@ Use the tokens in `:root`; never type a raw spacing, font size, radius or colour
 - **Spacing** 4 8 12 16 24 32 48. **Radius** 8 buttons and controls, 12 pictures and cards, 16 the contact panel.
 - **Type** display 64/48/40 (computer/tablet/phone), title 40/32, heading 24, lead 20/16, body 16, small 14. Bricolage Grotesque 800 for headings and prices, Archivo 400 text and 600 labels and buttons.
 - **Buttons** `.btn` outline, `.btn-solid` ink (have/need), `.btn-wa` green, only for WhatsApp; 44px high. **Icons** 24 grid, 20px, 1.75 stroke.
-- **Decoration** the yellow marker in the hero headline is the only one. No tilts, dot patterns, underlined headings, hover lifts or shadows (only the language menu and the cart float).
+- **Decoration** the yellow marker in the hero headline is the only one. No tilts, dot patterns, underlined headings, hover lifts or shadows (only the language menu, the cart and the hero chat float).
 - **No borders around lots** (Michele, 19 and 30 Dec), on lot cards or picture grids like "Weitere Posten".
-- **Talking comes first (Michele, 30 Dec)** Dr Carton is an AI companies talk to on WhatsApp; he also finds what is not listed. The homepages must not look like a shop: hero = message box (`.ask`) that continues on WhatsApp, two starter buttons that fill it in, then a few lots (3, tablet 4; "Alle Posten zeigen" opens the rest) and "Nicht dabei, was Sie brauchen?".
+- **Talking comes first (Michele, 30 Dec)** Dr Carton is an AI companies talk to on WhatsApp; he also finds what is not listed. The homepages must not look like a shop. Hero: the "Ihre ungenutzten Kartons sind kein Abfall" headline (Michele wants to keep it), beside it the chat (`.chat`): example conversations write themselves, the field below is real and continues on WhatsApp. Texts in `data/i18n/<lang>.json` under `chat` (the lot quoted is the first real lot), markup `chat_html()` in `_tools/home.py`, behaviour `assets/chat.js`. The examples stop as soon as someone writes. Then a few lots (3, tablet 4; "Alle Posten zeigen" opens the rest) and "Nicht dabei, was Sie brauchen?".
 - **Cart (Michele, 30 Dec)** a lot card has one button, "Danach fragen" / "✓ Ausgewählt", never WhatsApp. Chosen lots go into the floating cart (max 480px wide, centred, 16px from the edges on phones); only there people pick WhatsApp or e-mail. One-line button texts. Behaviour `assets/cart.js`, words `data/cart.json`, markup `cart_html()`/`add_button()` in `_tools/home.py`, shared with surplus-20.
 - **Dark mode** follows the device, through the tokens only: `--on-cta` is the text on green. Brand themes set their light colours in light mode only.
 - **Lot card** size, price, total, then quantity, condition, place. What is the same for every lot (delivery) is said once, under the heading. Unknown facts are left out.

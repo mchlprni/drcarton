@@ -2,6 +2,34 @@
   "lang": "fr",
   "path": "/fr/",
   "inLanguage": "fr-CH",
+  "chat": {
+    "alt": "Dr Pera, une poire verte en blouse de médecin avec un stéthoscope, lève le pouce depuis un carton",
+    "who": "Dr Carton sur WhatsApp",
+    "reply": "IA, répond en général sous cinq minutes",
+    "send": "Continuer sur WhatsApp",
+    "lab": "Votre message à Dr Carton",
+    "ph": "Écrivez à Dr Carton",
+    "ex": "Exemple de conversation",
+    "next": "On continue sur WhatsApp. Je vous réponds là-bas.",
+    "greet": "Bonjour Dr Carton,",
+    "demo": [
+      [
+        "Nous avons 10 palettes de cartons en trop.",
+        "Très bien. Envoyez-moi une photo, les dimensions et le lieu.",
+        "Je cherche un acheteur près de chez vous."
+      ],
+      [
+        "Il nous faut des cartons, {dims}.",
+        "J'ai {qty} à {place}, neufs, à CHF {per} pièce.",
+        "Où devons-nous livrer ?"
+      ],
+      [
+        "Je ne trouve pas mon format sur le site.",
+        "Pas de problème, je cherche aussi hors stock.",
+        "Quel format et combien de pièces vous faut-il ?"
+      ]
+    ]
+  },
   "card": {
     "from": "dès",
     "unit": "/ pièce",

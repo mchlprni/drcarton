@@ -2,6 +2,34 @@
   "lang": "it",
   "path": "/it/",
   "inLanguage": "it-CH",
+  "chat": {
+    "alt": "Dr Pera, una pera verde con camice da medico e stetoscopio, alza il pollice da dentro uno scatolone",
+    "who": "Dr Carton su WhatsApp",
+    "reply": "IA, di solito risponde entro cinque minuti",
+    "send": "Continua su WhatsApp",
+    "lab": "Il vostro messaggio a Dr Carton",
+    "ph": "Scrivete a Dr Carton",
+    "ex": "Esempio di conversazione",
+    "next": "Continuiamo su WhatsApp. Vi rispondo lì.",
+    "greet": "Buongiorno Dr Carton,",
+    "demo": [
+      [
+        "Abbiamo 10 pallet di cartoni in eccesso.",
+        "Bene. Mandatemi una foto, le misure e il luogo.",
+        "Cerco un compratore vicino a voi."
+      ],
+      [
+        "Ci servono cartoni, {dims}.",
+        "Ho {qty} a {place}, nuovi, a CHF {per} al pezzo.",
+        "Dove dobbiamo consegnare?"
+      ],
+      [
+        "Non trovo la mia misura sul sito.",
+        "Nessun problema, cerco anche fuori dallo stock.",
+        "Che misura e quanti pezzi vi servono?"
+      ]
+    ]
+  },
   "card": {
     "from": "da",
     "unit": "/ pezzo",

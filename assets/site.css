@@ -92,17 +92,32 @@ a{color:inherit;text-underline-offset:4px}
 @media (max-width:1023px){.hero{gap:var(--s32)}.medals{margin-top:-72px}.medal{width:33%;max-width:112px}.medal strong{width:72%;font:800 14px/16px var(--head)}}
 @media (max-width:719px){.hero{grid-template-columns:minmax(0,1fr);gap:var(--s24);padding:var(--s16) 0 var(--s32)}.hero-img>img{aspect-ratio:4/3;object-fit:cover;object-position:center bottom}}
 
-/* Message to Dr Carton: write here, continue on WhatsApp */
-.hero .lead{margin-top:var(--s16)}
-.ask{display:grid;gap:var(--s8);margin-top:var(--s24);padding:var(--s12);border-radius:var(--r16);background:var(--surface);box-shadow:inset 0 0 0 1px var(--ink)}
-.ask textarea{display:block;width:100%;padding:var(--s4);border:0;background:none;color:inherit;font:var(--body);resize:none;field-sizing:content;min-height:104px}
-.ask textarea::placeholder{color:var(--muted);opacity:1}
-.ask textarea:focus{outline:0}
-.ask:has(textarea:focus-visible){box-shadow:inset 0 0 0 2px var(--ink)}
-.ask .btn{justify-self:end}
-.starters{display:flex;flex-wrap:wrap;gap:var(--s8);margin-top:var(--s12)}
-.starters .btn{box-shadow:inset 0 0 0 1px var(--line);background:none}
-@media (max-width:719px){.ask .btn{justify-self:stretch}.starters .btn{flex:1 1 auto;padding:var(--s8) var(--s12)}}
+/* Hero of the homepages: headline, chat with Dr Carton, medals */
+.hero-talk{grid-template-rows:1fr auto auto 1fr;gap:var(--s32) var(--s48)}
+.hero-talk .hero-text{grid-row:2}
+.hero-talk .chat{grid-area:1/2/5/3}
+.hero-talk .medals{grid-row:3;justify-content:flex-start;margin:0}
+.chat{overflow:hidden;border-radius:var(--r16);background:var(--surface);box-shadow:var(--float)}
+.chat-pic{overflow:hidden;aspect-ratio:2/1}
+.chat-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+.chat-head{display:grid;padding:var(--s12) var(--s16)}
+.chat-head span{color:var(--muted);font:var(--small)}
+.chat-log{display:flex;flex-direction:column;gap:var(--s8);height:232px;padding:var(--s16);overflow:hidden;background:var(--panel)}
+.msg{align-self:flex-start;max-width:84%;padding:var(--s8) var(--s12);border-radius:var(--s4) var(--r12) var(--r12);background:var(--surface);overflow-wrap:anywhere;white-space:pre-line;animation:msg .2s ease-out}
+.msg.me{align-self:flex-end;border-radius:var(--r12) var(--s4) var(--r12) var(--r12);background:color-mix(in srgb,var(--cta) 24%,var(--surface))}
+.typing{display:flex;gap:var(--s4);padding:var(--s16) var(--s12)}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes msg{from{opacity:0;transform:translateY(8px)}}
+@keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.chat-form{display:flex;align-items:flex-end;gap:var(--s8);padding:var(--s12)}
+.chat-form textarea{flex:1;min-width:0;height:64px;padding:var(--s8) var(--s12);border:0;border-radius:var(--r8);background:var(--surface);box-shadow:inset 0 0 0 1px var(--muted);color:inherit;font:var(--body);resize:none}
+.chat-form textarea::placeholder{color:var(--muted);opacity:1}
+.chat-form .btn{flex:none;width:var(--control);height:var(--control);padding:0;border-radius:50%}
+@media (max-width:1023px){.hero-talk{gap:var(--s24) var(--s32)}.chat-log{height:264px}}
+@media (max-width:719px){.hero-talk{grid-template-rows:none}.hero-talk :is(.hero-text,.chat,.medals){grid-area:auto}.hero-talk .medals{justify-content:center}
+  .chat{display:grid;grid-template-columns:auto minmax(0,1fr)}.chat-pic{width:56px;height:56px;margin:var(--s12) 0 var(--s12) var(--s12);border-radius:50%}.chat-pic img{width:200%;max-width:none;height:200%;margin:-44% 0 0 -52%}.chat-head{align-self:center;padding:var(--s12)}.chat-log,.chat-form{grid-column:1/-1}}
 
 /* Sections */
 .block{padding:var(--section) 0}
@@ -250,4 +265,4 @@ main+.site-footer{margin-top:0}
 .cart-send{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8)}
 body.has-inquiry{padding-bottom:96px}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
