@@ -9,6 +9,7 @@ Static site on GitHub Pages (`CNAME` + `https_enforced: true`). Merging to `main
   - Homepages `/`, `/en/`, `/fr/`, `/it/`, `/rm/` (via `_tools/home.py`): lot cards between `<!--lots:start-->`/`<!--lots:end-->`, the `ItemList` in the JSON-LD, the inquiry-cart lot list, the lowest price in the meta descriptions. Never hand-edit those parts.
   - `bestand/` (hub with `OfferCatalog` + `AggregateOffer` + `DataFeed`) and one page per lot (`bestand/karton-LxBxH-place/`)
   - `karton-preise-schweiz/`, `kartons-pro-palette/`, `kartons-lieferung-schweiz/`, `ueber-uns/`
+  - `kartonschachteln-kaufen/` and the photo grids between `<!--lots-grid-->` markers on the "used boxes" landing pages
   - Stock tables (`<tbody>`) on all 9 landing pages that list live inventory
   - `stock.json` (v2.0 feed), `sitemap.xml` (hreflang clusters + `<image:image>`), `llms.txt`, `llms-full.txt`
   - Footer lot links on every page. The rest of the footer (WhatsApp, mail, Instagram @drcarton.ch buttons) is in `footer_html()` for generated pages and hand-stamped in the homepages and landing pages: change both.
@@ -21,6 +22,12 @@ Static site on GitHub Pages (`CNAME` + `https_enforced: true`). Merging to `main
 - Shared `<symbol>` / `<pattern>` SVG sprite (`data/watermark.svg` + repeated icons) uses `width="0" height="0" style="position:absolute;overflow:hidden"` (never `hidden`!) so patterns render reliably across Safari, Chrome, and Firefox.
 - Interactive JS is slimmed to **~4 KB per page** (lots shown on request, keyboard-accessible language switcher). Zero 5-language dictionaries shipped to browsers.
 - HTTPS is enforced at the GitHub Pages edge (`https_enforced: true`) — no inline HTTP→HTTPS `<script>` redirects needed.
+
+## Which page is for which search (31 Dec 2026, one page per search, so they don't compete)
+- "gebrauchte kartons (kaufen) zürich" → `gebrauchte-kartons-kaufen-zuerich/`, the first query that brought clicks. Keep its title, H1 and URL; EN/FR/IT versions are its hreflang twins.
+- "gebrauchte kartons kaufen (schweiz)", "versandkartons gebraucht" → `versandkartons-gebraucht-schweiz/` · "kartonschachteln kaufen" → `kartonschachteln-kaufen/` · "umzugskartons gebraucht", "zügelkartons" → `umzugskartons-zuerich/` · "gebrauchte kartons verkaufen / abgeben" → `kartons-verkaufen-restposten/` · "karton restposten" → `bestand/`.
+- No copies of a page per city. Say plainly that listed lots are new surplus and used boxes come on request.
+- On hand-written landing pages the `FAQPage` JSON-LD must repeat the visible questions word for word.
 
 ## CI & IndexNow
 - `.github/workflows/ci-validate.yml` runs on every PR/push: rebuilds via `build-pages.py`, validates JSON-LD/links/hreflang/`llms.txt`/`llms-full.txt`, checks that all 5 homepages (cards, JSON-LD, cart) list exactly the lots of `data/lots.json`, and pings IndexNow automatically on `main`.

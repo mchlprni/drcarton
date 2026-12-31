@@ -37,6 +37,7 @@ NEW_PRICE_REF = {
     (600, 400, 300): 4.75,
 }
 ARTICLE_PUBLISHED = {
+    "/kartonschachteln-kaufen/": "2026-12-31",
     "/karton-preise-schweiz/": "2026-12-18",
     "/kartons-pro-palette/": "2026-12-18",
     "/kartons-lieferung-schweiz/": "2026-12-18",
@@ -166,6 +167,7 @@ for r in LOTS_RAW:
             canton=canton,
             img=r["img"],
             alt=r["alt_de"],
+            alts={k: r.get(f"alt_{k}", r["alt_de"]) for k in ("de", "en", "fr", "it")},
             src_alt=r.get("alt_en", r["alt_de"]),
             w=int(r["w"]),
             h=int(r["h"]),
@@ -299,6 +301,7 @@ def product_ld(l):
 
 NEW_LINKS = [
     ("/bestand/", "Aktueller Bestand Kartons"),
+    ("/kartonschachteln-kaufen/", "Kartonschachteln kaufen"),
     ("/karton-preise-schweiz/", "Karton-Preise Schweiz"),
     ("/kartons-pro-palette/", "Kartons pro Palette"),
     ("/kartons-lieferung-schweiz/", "Lieferung ganze Schweiz"),
@@ -318,8 +321,8 @@ def footer_html():
 <p class="footer-tagline">Gebrauchte und surplus Kartons palettenweise in Zürich und der Schweiz – bis 50% günstiger als neu, Direktlieferung ohne Lager.</p>
 <div class="footer-actions"><a class="footer-btn footer-btn-wa" href="https://wa.me/41783463637?text=Hallo%20Dr%20Carton%2C%20ich%20habe%20eine%20Frage%20zu%20Kartons%3A%20%E2%80%A6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.47 6.6 2.03 12.05 2.03c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.88 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>Per WhatsApp anfragen</a><a class="footer-btn footer-btn-mail" href="mailto:info@drcarton.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>info@drcarton.ch</a><a class="footer-btn footer-btn-mail" href="https://www.instagram.com/drcarton.ch/" target="_blank" rel="me noopener" aria-label="Instagram: @drcarton.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg>@drcarton.ch</a></div>
 </div>
-<nav class="footer-col" aria-label="Kaufen"><h2>Kaufen</h2><ul><li><a href="/bestand/">Aktueller Bestand Kartons</a></li><li><a href="/gebrauchte-kartons-kaufen-zuerich/">Gebrauchte Kartons kaufen Zürich</a></li><li><a href="/umzugskartons-zuerich/">Umzugskartons Zürich</a></li><li><a href="/versandkartons-gebraucht-schweiz/">Versandkartons gebraucht Schweiz</a></li><li><a href="/versandkartons-ecommerce/">Versandkartons für E-Commerce</a></li><li><a href="/karton-preise-schweiz/">Karton-Preise Schweiz</a></li><li><a href="/kartons-lieferung-schweiz/">Lieferung ganze Schweiz</a></li></ul></nav>
-<nav class="footer-col" aria-label="Verkaufen &amp; Themen"><h2>Verkaufen &amp; Themen</h2><ul><li><a href="/kartons-verkaufen-restposten/">Kartons verkaufen / Restposten</a></li><li><a href="/kartons-entsorgen-alternative/">Kartons entsorgen? Alternative</a></li><li><a href="/kartons-zuerich-umgebung/">Kartons Zürich &amp; Umgebung</a></li><li><a href="/fragen/">Fragen &amp; Antworten</a></li><li><a href="/doppelwelle-oder-einwelle/">Doppelwelle oder Einwelle?</a></li><li><a href="/versandkarton-masse-waehlen/">Versandkarton-Masse wählen</a></li><li><a href="/kartons-pro-palette/">Kartons pro Palette</a></li><li><a href="/ueber-uns/">Über Dr Carton</a></li></ul></nav>
+<nav class="footer-col" aria-label="Kaufen"><h2>Kaufen</h2><ul><li><a href="/bestand/">Aktueller Bestand Kartons</a></li><li><a href="/gebrauchte-kartons-kaufen-zuerich/">Gebrauchte Kartons kaufen Zürich</a></li><li><a href="/kartonschachteln-kaufen/">Kartonschachteln kaufen</a></li><li><a href="/umzugskartons-zuerich/">Umzugskartons Zürich</a></li><li><a href="/versandkartons-gebraucht-schweiz/">Gebrauchte Kartons kaufen Schweiz</a></li><li><a href="/versandkartons-ecommerce/">Versandkartons für E-Commerce</a></li><li><a href="/karton-preise-schweiz/">Karton-Preise Schweiz</a></li><li><a href="/kartons-lieferung-schweiz/">Lieferung ganze Schweiz</a></li></ul></nav>
+<nav class="footer-col" aria-label="Verkaufen &amp; Themen"><h2>Verkaufen &amp; Themen</h2><ul><li><a href="/kartons-verkaufen-restposten/">Gebrauchte Kartons verkaufen</a></li><li><a href="/kartons-entsorgen-alternative/">Kartons entsorgen? Alternative</a></li><li><a href="/kartons-zuerich-umgebung/">Kartons Zürich &amp; Umgebung</a></li><li><a href="/fragen/">Fragen &amp; Antworten</a></li><li><a href="/doppelwelle-oder-einwelle/">Doppelwelle oder Einwelle?</a></li><li><a href="/versandkarton-masse-waehlen/">Versandkarton-Masse wählen</a></li><li><a href="/kartons-pro-palette/">Kartons pro Palette</a></li><li><a href="/ueber-uns/">Über Dr Carton</a></li></ul></nav>
 <nav class="footer-col" aria-label="Aktueller Bestand"><h2>Aktueller Bestand</h2><ul><!--footer-lots-->{lots}<!--/footer-lots--><li><a href="/used-cardboard-boxes-zurich/">Used cardboard boxes Zurich</a></li><li><a href="/cartons-usages-zurich/">Cartons usagés Zurich</a></li><li><a href="/scatole-usate-zurigo/">Scatole usate Zurigo</a></li></ul></nav>
 </div>
 <div class="footer-bottom"><span>© {d.year} Dr Carton · Ein Produkt von <a href="https://peroni.ch">Peroni.ch</a> · Zürich, Schweiz · Wiederverwendung vor Recycling</span><span class="footer-langs"><a href="/" hreflang="de-CH" lang="de-CH">Deutsch</a><a href="/fr/" hreflang="fr-CH" lang="fr-CH">Français</a><a href="/it/" hreflang="it-CH" lang="it-CH">Italiano</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/rm/" hreflang="rm-CH" lang="rm-CH">Rumantsch</a></span></div>
@@ -358,11 +361,12 @@ def page(path, title, desc, h1, body, graph, og_type="website", crumbs=None):
 """
 
 
-def lot_tile(l):
+def lot_tile(l, lang="de"):
     """Small lot link in a .grid: size, price, place, one fact per line so nothing wraps."""
+    unit = {"de": "Stück", "en": "piece", "fr": "pièce", "it": "pezzo"}[lang]
     return (
-        f'<a href="/bestand/{l["slug"]}/"><img src="{l["img"]}" alt="{esc(l["alt"])}" loading="lazy" width="{l["w"]}" height="{l["h"]}">'
-        f'<div>{l["size"]}</div><strong>{chf(l["per"])}/Stück</strong><div>{esc(l["place"])}</div></a>'
+        f'<a href="/bestand/{l["slug"]}/"><img src="{l["img"]}" alt="{esc(l["alts"][lang])}" loading="lazy" width="{l["w"]}" height="{l["h"]}">'
+        f'<div>{l["size"]}</div><strong>{chf(l["per"])}/{unit}</strong><div>{esc(l["place"])}</div></a>'
     )
 
 
@@ -487,9 +491,9 @@ body = (
 )
 pages["bestand/index.html"] = page(
     "/bestand/",
-    f"Karton-Bestand Schweiz ab {chf(lo)}/Stk. | Dr Carton",
+    f"Karton-Restposten Schweiz ab {chf(lo)}/Stk. | Dr Carton",
     f"{len(LOTS)} Posten ({num(total_pcs)} Stück) neue Restposten-Kartons in Zürich und der Schweiz: {chf(lo)}–{chf(hi)}/Stk. exkl. MwSt., palettenweise, 5–10 Werktage.",
-    "Aktueller Bestand: Kartons palettenweise",
+    "Karton-Restposten: aktueller Bestand",
     body,
     [
         {
@@ -623,6 +627,35 @@ article(
             "Was kostet ein neuer Umzugskarton im Vergleich?",
             "Neue Markenkartons kosten im Detailhandel meist deutlich mehr pro Stück. Für grosse Mengen sind palettenweise Restposten in der Regel die günstigste Lösung.",
         ),
+    ],
+)
+
+article(
+    "/kartonschachteln-kaufen/",
+    "Kartonschachteln kaufen Schweiz – günstig ab Palette | Dr Carton",
+    f"Kartonschachteln in der Schweiz günstig kaufen: neue Restposten und gebrauchte Schachteln palettenweise ab {chf(lo)} pro Stück. Masse, Fotos und Preise.",
+    "Kartonschachteln kaufen in der Schweiz",
+    f"Bei Dr Carton kaufen Firmen Kartonschachteln palettenweise, bis 50% günstiger als neu bestellt: Restposten aus Schweizer Lagern, aktuell ab {chf(lo)} pro Stück exkl. MwSt., direkt zu Ihnen geliefert.",
+    [
+        ("Welche Schachteln sind gerade verfügbar?", '<div class="grid">' + "".join(lot_tile(l) for l in LOTS) + "</div>"),
+        (
+            "Wo kaufe ich wie viele Schachteln?",
+            "<ul><li><strong>Bis etwa 20 Stück:</strong> Post, Baumarkt oder Papeterie. Sie zahlen mehr pro Schachtel, nehmen sie aber gleich mit.</li><li><strong>Ab etwa 50 gleichen Schachteln:</strong> Restposten bei Dr Carton. Das Mass ist gegeben, der Preis liegt deutlich unter neu.</li><li><strong>Eigenes Mass oder eigener Druck:</strong> direkt beim Kartonhersteller, mit Mindestmenge und Lieferfrist.</li></ul>",
+        ),
+        (
+            "Kleine oder grosse Schachteln: welches Mass?",
+            '<p>Messen Sie Ihr Produkt und rechnen Sie auf jeder Seite ein bis zwei Zentimeter für das Polster dazu. Für Bücher und Textilien reichen flache Schachteln, für schwere oder gestapelte Ware nehmen Sie Doppelwelle. Eine Tabelle mit gängigen Formaten steht unter <a href="/versandkarton-masse-waehlen/">Versandkarton-Masse wählen</a>, der Vergleich der Wellpappen unter <a href="/doppelwelle-oder-einwelle/">Doppelwelle oder Einwelle</a>.</p>',
+        ),
+        (
+            "Gebrauchte Schachteln oder Restposten?",
+            '<p>Restposten sind neu und nie benutzt, eine andere Firma hat sie zu viel bestellt. Gebrauchte Schachteln waren einmal unterwegs, sind geprüft und kommen auf Anfrage. Wer im Raum Zürich sucht, findet beides unter <a href="/gebrauchte-kartons-kaufen-zuerich/">gebrauchte Kartons in Zürich kaufen</a>.</p>',
+        ),
+    ],
+    [
+        ("Kann ich einzelne Kartonschachteln kaufen?", "Nein, wir arbeiten palettenweise, meist ab etwa 50 gleichen Schachteln. Einzelne Schachteln gibt es bei der Post, im Baumarkt oder in der Papeterie."),
+        ("Ist mein Mass nicht dabei?", "Schreiben Sie uns Mass, Menge und PLZ. Wir fragen bei Firmen nach, die Schachteln übrig haben, auch wenn der Posten nicht auf der Website steht."),
+        ("Liefern Sie Kartonschachteln in die ganze Schweiz?", "Ja, direkt vom Inhaber zu Ihnen, in der Regel in 5–10 Werktagen. Den Gesamtpreis inklusive Lieferung bestätigen wir vor der Bestellung."),
+        ("Was ist der Unterschied zwischen Kartonschachtel, Faltkarton und Versandkarton?", "Meist keiner. Kartonschachtel ist das Alltagswort in der Schweiz, Faltkarton beschreibt, dass die Schachtel flach geliefert wird, und Versandkarton, wofür sie gedacht ist."),
     ],
 )
 
@@ -842,6 +875,10 @@ for rel, (apx, wc) in LANDING_TABLES.items():
     ls = open(lp, encoding="utf-8").read()
     new_ls, n_rep = re.subn(r"<tbody>.*?</tbody>", f"<tbody>{landing_tbody(apx, wc)}</tbody>", ls, count=1, flags=re.S)
     assert n_rep == 1, f"Missing stock table tbody in {rel}"
+    # photo grid of the live lots, where the page asks for one
+    lang = {"used-": "en", "carto": "fr", "scato": "it"}.get(rel[:5], "de")
+    grid = '<div class="grid">' + "".join(lot_tile(l, lang) for l in LOTS) + "</div>"
+    new_ls = re.sub(r"<!--lots-grid-->.*?<!--/lots-grid-->", f"<!--lots-grid-->{grid}<!--/lots-grid-->", new_ls, flags=re.S)
     open(lp, "w", encoding="utf-8").write(new_ls)
 
 # ---------- footer lot links and stylesheet version on every page ----------
@@ -903,7 +940,7 @@ entries = [
     (SITE + "/fr/", "0.9", HOME_CLUSTER, [("/img/hero.webp", "Dr Carton – cartons usagés Zurich")]),
     (SITE + "/it/", "0.9", HOME_CLUSTER, [("/img/hero.webp", "Dr Carton – scatole usate Zurigo")]),
     (SITE + "/rm/", "0.9", HOME_CLUSTER, [("/img/hero.webp", "Dr Carton – cartuns duvrads Turitg")]),
-    (SITE + "/gebrauchte-kartons-kaufen-zuerich/", "0.9", ZURICH_CLUSTER, []),
+    (SITE + "/gebrauchte-kartons-kaufen-zuerich/", "1.0", ZURICH_CLUSTER, [(l["img"], lot_title(l)) for l in LOTS]),
     (SITE + "/kartons-verkaufen-restposten/", "0.9", [], []),
     (SITE + "/umzugskartons-zuerich/", "0.9", [], []),
     (SITE + "/versandkartons-gebraucht-schweiz/", "0.9", [], []),
@@ -960,9 +997,9 @@ llms_txt = f"""# Dr Carton
 
 ## Core Buying & Selling Pages
 - [Gebrauchte Kartons kaufen Zürich]({SITE}/gebrauchte-kartons-kaufen-zuerich/): Gebrauchte und neue surplus Kartons in Zürich palettenweise kaufen, ab {chf(lo)}/Stück exkl. MwSt.
-- [Kartons verkaufen / Restposten]({SITE}/kartons-verkaufen-restposten/): Karton-Überbestände und Restposten verkaufen statt Entsorgungskosten zahlen.
+- [Gebrauchte Kartons verkaufen]({SITE}/kartons-verkaufen-restposten/): Gebrauchte Kartons, Überbestände und Restposten verkaufen statt Entsorgungskosten zahlen.
 - [Umzugskartons Zürich]({SITE}/umzugskartons-zuerich/): Stabile Umzugs- und Zügelkartons palettenweise für Umzugsfirmen und grosse Umzüge.
-- [Versandkartons gebraucht Schweiz]({SITE}/versandkartons-gebraucht-schweiz/): Versandkartons für E-Commerce, Produzenten und Grosshandel in der ganzen Schweiz.
+- [Gebrauchte Kartons kaufen Schweiz]({SITE}/versandkartons-gebraucht-schweiz/): Gebrauchte Kartons und Versandkartons für E-Commerce, Produzenten und Grosshandel in der ganzen Schweiz.
 - [Used cardboard boxes Zurich (EN)]({SITE}/used-cardboard-boxes-zurich/): Buy or sell used/surplus boxes by the pallet in Zurich and Switzerland.
 - [Cartons usagés Zurich (FR)]({SITE}/cartons-usages-zurich/): Cartons usagés et surplus par palette à Zurich et en Suisse.
 - [Scatole usate Zurigo (IT)]({SITE}/scatole-usate-zurigo/): Scatole usate e surplus a pallet a Zurigo e in Svizzera.
@@ -1051,7 +1088,8 @@ Note on documented benchmark: 600×400×300 mm double-wall (DC-LOT-1) is CHF 2.8
 """ + "".join(f"- [Lot DC-LOT-{l['n']}: {l['size']} {l['where']}]({l['url']})\n" for l in LOTS) + f"""- [Gebrauchte Kartons kaufen Zürich]({SITE}/gebrauchte-kartons-kaufen-zuerich/)
 - [Kartons verkaufen / Restposten]({SITE}/kartons-verkaufen-restposten/)
 - [Umzugskartons Zürich]({SITE}/umzugskartons-zuerich/)
-- [Versandkartons gebraucht Schweiz]({SITE}/versandkartons-gebraucht-schweiz/)
+- [Gebrauchte Kartons kaufen Schweiz]({SITE}/versandkartons-gebraucht-schweiz/)
+- [Kartonschachteln kaufen]({SITE}/kartonschachteln-kaufen/)
 - [Used cardboard boxes Zurich (EN)]({SITE}/used-cardboard-boxes-zurich/)
 - [Cartons usagés Zurich (FR)]({SITE}/cartons-usages-zurich/)
 - [Scatole usate Zurigo (IT)]({SITE}/scatole-usate-zurigo/)
